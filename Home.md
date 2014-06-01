@@ -13,6 +13,8 @@ Module | Replaces
 
 These new primitives have most all the behavior of their old counterparts, but with two important distinctions. 
 
+###Centering###
+
 First, in place of `center` is a new attribute, `anchor`. This attribute specifies where the axis of rotation is to be placed relative to the object. The `anchor` attribute is given as a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates the anchor is to be centered along an axis. By default, `anchor` is [0,0,-1], indicating the bottom center of the object.
 
 The following statements are equivalent:
@@ -29,23 +31,33 @@ The following statements are equivalent:
     sphere(50, center=false);
     ball(50, anchor=[0,0,0]);
 
-the ability to align themselves, and any child object, relative to their own size.  
+###Alignment###
+The second distinction among these new primitives allows for the creation of child objects. By default, a child object is positioned with its origin at the center of its parent:  
 
-So this:  
+	box(50, anchor=[0,0,-1])
+	sphere(d=55, center=true);
 
-	translate([0,0,cube_height/2]){  
-		cube(cube_height, center=true);  
-	  
-		translate([cube_height/2,0,0])  
-		rotate([0,90,0])  
-		cylinder(d=cube_height/4, h=cube_height);  
-	}  
+![Box with a sphere as its child](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children1.png)
 
-becomes this:  
+this however can be changed using of a second operation, [[align]]:
 
-	box(50, anchor=[0,0,-1])  
-	align([1,0,0], tilt=true)  
-	rod(d=$parent_size.x/4, h=$parent_size.z);  
+	box(50, anchor=[0,0,-1])
+	align([0,0,1])
+	sphere(d=60);
+
+![Box with a sphere as its child](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children2.png)
+
+when combined with the anchor parameter, this can easily let one stack objects end-to-end:
+
+	box(50, anchor=[0,0,-1])
+	align([0,0,1])
+	ball(50, anchor=[0,0,-1])
+	align([0,0,1])
+	rod(50, anchor=[0,0,-1]);
+
+![Box with a sphere as its child](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children3.png)
+
+###Miscellaneous###
 
 The library also provides a number of helper functions relevant to generating printable models
 
