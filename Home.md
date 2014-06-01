@@ -2,7 +2,16 @@
 
 This OpenSCAD library adds functionality to size, position, and orient objects relative to other geometric primitives.   
 
-To do so, the library introduces a new set of modules to replace the default geometric primitives in OpenSCAD. These new primitives have the ability to align themselves, and any child object, relative to their own size.  
+To do so, the library introduces a new set of modules to replace the default geometric primitives in OpenSCAD:
+
+Module | Replaces
+--------- | --------------
+[[box]] | [cube](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#cube)
+[[rod]] | [cylinder](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#cylinder)
+[[ball]] | [sphere](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#sphere)
+[[space]] | 
+
+These new primitives have the ability to align themselves, and any child object, relative to their own size.  
 
 So this:  
 
@@ -42,3 +51,5 @@ Module | Description
 [[mirrored]] | form bilaterally symmetric objects using the mirror() function 
 [[rotated]] | form radially symmetric objects by repeated calls to rotate() 
 [[translated]] | form repeating patterns by repeated calls to translate() 
+
+For more information, check out the upcoming [wiki](https://github.com/davidson16807/relativity.scad/wiki)!
