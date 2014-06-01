@@ -57,6 +57,21 @@ when combined with the anchor parameter, this can easily allow for stacking obje
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children3.png)
 
+To allow for readable code, relativity.scad comes with a few constants representing commonly used values for the `align` operator:
+
+	top = [0,0,1];
+	center=[0,0,0];
+	bottom = [0,0,-1];
+
+With the help of these constants, the code above can be rewritten:
+
+	box(50, anchor=bottom)
+	align(top)
+	ball(50, anchor=bottom)
+	align(top)
+	rod(50, anchor=bottom);
+
+###Orientation
 Child objects by default will maintain the same z-axis orientation as their parent objects
 
 	box(50, anchor=[0,0,-1])
@@ -65,9 +80,22 @@ Child objects by default will maintain the same z-axis orientation as their pare
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children4.png)
 
-This, however, can be changed with the use of another parameter, `tilt`. When `tilt == true`, the top (+z-axis) of a child object will point away from its parent. 
+This, however, can be changed with the use of another parameter, `tilt`. When `tilt == true`, the z-axis of a child object will point away from its parent. 
+
+	box(50, anchor=[0,0,-1])
+	align([0,1,0],tilt=true)
+	rod(d=50, h=50, anchor=[0,0,-1]);
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/tilt.png)
+
+Alternatively, the [[orient]] function can be used to point the top of a child object in any arbitrary direction. Sometimes rotation using `orient` can be more intuitive than using `rotate`
+
+	box(50, anchor=[0,0,-1])
+	align([0,1,0])
+	orient([0,1,1])
+	rod(d=50, h=50, anchor=[0,0,-1]);
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/orient.png)
 
 ###Miscellaneous###
 
