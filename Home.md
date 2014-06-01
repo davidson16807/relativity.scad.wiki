@@ -45,9 +45,9 @@ this however can be changed using of a second operation, [[align]]:
 	align([0,0,1])
 	sphere(d=60);
 
-![Box with a sphere as its child](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children2.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children2.png)
 
-when combined with the anchor parameter, this can easily let one stack objects end-to-end:
+when combined with the anchor parameter, this can easily allow for stacking objects end-to-end:
 
 	box(50, anchor=[0,0,-1])
 	align([0,0,1])
@@ -55,7 +55,19 @@ when combined with the anchor parameter, this can easily let one stack objects e
 	align([0,0,1])
 	rod(50, anchor=[0,0,-1]);
 
-![Box with a sphere as its child](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children3.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children3.png)
+
+Child objects by default will maintain the same z-axis orientation as their parent objects
+
+	box(50, anchor=[0,0,-1])
+	align([0,1,0])
+	rod(d=50, h=50, anchor=[0,-1,0]);
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children4.png)
+
+This, however, can be changed with the use of another parameter, `tilt`. When `tilt == true`, the top (+z-axis) of a child object will point away from its parent. 
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/tilt.png)
 
 ###Miscellaneous###
 
