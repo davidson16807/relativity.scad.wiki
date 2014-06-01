@@ -11,7 +11,25 @@ Module | Replaces
 [[ball]] | [sphere](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#sphere)
 [[space]] | 
 
-These new primitives have the ability to align themselves, and any child object, relative to their own size.  
+These new primitives have most all the behavior of their old counterparts, but with two important distinctions. 
+
+First, in place of `center` is a new attribute, `anchor`. This attribute specifies where the axis of rotation is to be placed relative to the object. The `anchor` attribute is given as a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates the anchor is to be centered along an axis. By default, `anchor` is [0,0,-1], indicating the bottom center of the object.
+
+The following statements are equivalent:
+
+    cube(50, center=false);
+    box(50, anchor=[-1,-1,-1]);
+
+    cube(50, center=true);
+    box(50, anchor=[0,0,0]);
+
+    cylinder(50, center=false);
+    rod(50, anchor=[0,0,-1]);
+
+    sphere(50, center=false);
+    ball(50, anchor=[0,0,0]);
+
+the ability to align themselves, and any child object, relative to their own size.  
 
 So this:  
 
