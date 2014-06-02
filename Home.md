@@ -18,7 +18,7 @@ Module | Replaces
 [[ball]] | [sphere](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#sphere)
 [[space]] | 
 
-These new primitives have most all the behavior of their old counterparts, but with two important distinctions. 
+All the original geometry primitives are still there if you need them, and you can decide how much or how little to use them. The new primitives have most all the behavior of their old counterparts, but with two important distinctions. 
 
 ### Centering
 
@@ -106,7 +106,7 @@ Alternatively, the [[orient]] function can be used to point the top of a child o
 
 ### Sizing
 
-relativity.scad exposes a dynamic variable, `$parent_sizing`, in case there are any unforseen circumstances where something needs to be done relative to a parent object. This can be used, for instance, when setting the size of a child in a fractal object. 
+relativity.scad exposes a dynamic variable, `$parent_sizing`, in case there are any unforseen circumstances where something needs to be done relative to a parent object. This can also be used when setting the size of a child, say, when creating a fractal: 
 
 	box([50,50,50])
 	align(top)
@@ -126,12 +126,30 @@ To ease the use of `$parent_size`, geometric primitives for `rod` and `ball` acc
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/parent_size2.png)
 
-An interesting consequence of this means you can pass `rod` and `ball` different values for x,y, and z:
+An interesting consequence to this means you can pass `rod` and `ball` different values for x,y, and z:
 
+	rod([50,50,50])
+	align(top)
+	rod([$parent_size.x*.5, $parent_size.y*.7, $parent_size.z*.9])
+	align(top)
+	rod([$parent_size.x*.5, $parent_size.y*.7, $parent_size.z*.9]);
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/parent_size3.png)
 
+Another, more unfortunate side effect means `rod` currently does not currently support multiple diameters/radii through the `d1` and `d2` parameters. This may change as need arises, but for now you can still use the original `cylinder` primitive when circumstances call for it.
 
-relativity.scad also supports sizing child objects relative to their parents. 
+In the examples above, we often create a child object that has the same shape as it parent but with a slightly smaller size. relativity.scad also offers an additional module, `parent()` for these circumstances. When invoked as a child, the `parent()` module creates an object with the same size and shape as its parent.  Size can be optionally supplied if one only wants to copy the shape.
+
+	ball(d=50)
+	align(top)
+	parent(anchor=bottom)
+	align(top)
+	parent(.5*$parent_size, anchor=bottom);
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/parent1.png)
+
+The [[tree demo]] provides a good example for the `parent()` and `$parent_size` functionality.
+
 ### Miscellaneous
 
 The library also provides a number of helper functions relevant to generating printable models
