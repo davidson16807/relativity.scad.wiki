@@ -69,13 +69,13 @@ To allow for readable code, relativity.scad comes with a few constants represent
 	center=[0,0,0];
 	bottom = [0,0,-1];
 
-With the help of these constants, the code above can be rewritten:
+As mentioned, the `align` parameter defaults to `bottom`. All told, the code above can be rewritten:
 
-	box(50, anchor=bottom)
+	box(50)
 	align(top)
-	ball(50, anchor=bottom)
+	ball(50)
 	align(top)
-	rod(50, anchor=bottom);
+	rod(50);
 
 ###Orientation
 Child objects by default will maintain the same z-axis orientation as their parent objects
