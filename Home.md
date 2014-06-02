@@ -127,5 +127,3 @@ Module | Description
 [[mirrored]] | form bilaterally symmetric objects using the mirror() function 
 [[rotated]] | form radially symmetric objects by repeated calls to rotate() 
 [[translated]] | form repeating patterns by repeated calls to translate() 
-
-For more information, check out the upcoming [wiki](https://github.com/davidson16807/relativity.scad/wiki)!
