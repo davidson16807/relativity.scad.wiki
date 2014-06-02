@@ -1,5 +1,11 @@
 ##The OpenSCAD General Library of Relativity##
 
+###Table of Contents
+[Centering](#centering)
+[Alignment](#alignment)
+[Orientation](#orientation)
+[Miscellaneous](#miscellaneous)
+
 This OpenSCAD library adds functionality to size, position, and orient objects relative to other geometric primitives.   
 
 To do so, the library introduces a new set of modules to replace the default geometric primitives in OpenSCAD:
