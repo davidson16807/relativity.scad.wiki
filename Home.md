@@ -6,6 +6,7 @@
 [Orientation](#orientation)  
 [Scaling](#scaling)  
 [Miscellaneous](#miscellaneous)  
+[Demos](#demos)
 
 This OpenSCAD library adds functionality to size, position, and orient objects relative to other geometric primitives.   
 
@@ -174,3 +175,11 @@ Module | Description
 [[mirrored]] | form bilaterally symmetric objects using the mirror() function 
 [[rotated]] | form radially symmetric objects by repeated calls to rotate() 
 [[translated]] | form repeating patterns by repeated calls to translate() 
+
+### Demos
+
+* [[Stepper Motor]]
+* [[Smartrap Motor Mount]]
+* [[Flower]]
+* [[Tree]]
+* [[Centipede]]
