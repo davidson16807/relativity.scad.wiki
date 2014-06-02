@@ -4,6 +4,7 @@
 [Centering](#centering)  
 [Alignment](#alignment)  
 [Orientation](#orientation)  
+[Scaling](#scaling)  
 [Miscellaneous](#miscellaneous)  
 
 This OpenSCAD library adds functionality to size, position, and orient objects relative to other geometric primitives.   
@@ -19,7 +20,7 @@ Module | Replaces
 
 These new primitives have most all the behavior of their old counterparts, but with two important distinctions. 
 
-###Centering###
+### Centering
 
 First, in place of `center` is a new attribute, `anchor`. This attribute specifies where the axis of rotation is to be placed relative to the object. The `anchor` attribute is given as a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates the anchor is to be centered along an axis. By default, `anchor` is [0,0,-1], indicating the bottom center of the object.
 
@@ -37,7 +38,7 @@ The following statements are equivalent:
     sphere(50, center=false);
     ball(50, anchor=[0,0,0]);
 
-###Alignment###
+### Alignment
 The second distinction among these new primitives allows for the creation of child objects. By default, a child object is positioned with its origin at the center of its parent:  
 
 	box(50, anchor=[0,0,-1])
@@ -77,7 +78,7 @@ As mentioned, the `align` parameter defaults to `bottom`. All told, the code abo
 	align(top)
 	rod(50);
 
-###Orientation
+### Orientation
 Child objects by default will maintain the same z-axis orientation as their parent objects
 
 	box(50, anchor=[0,0,-1])
@@ -103,7 +104,35 @@ Alternatively, the [[orient]] function can be used to point the top of a child o
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/orient.png)
 
-###Miscellaneous###
+### Sizing
+
+relativity.scad exposes a dynamic variable, `$parent_sizing`, in case there are any unforseen circumstances where something needs to be done relative to a parent object. This can be used, for instance, when setting the size of a child in a fractal object. 
+
+	box([50,50,50])
+	align(top)
+	box(0.8*$parent_size)
+	align(top)
+	box(0.8*$parent_size);
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/parent_size1.png)
+
+To ease the use of `$parent_size`, geometric primitives for `rod` and `ball` accept `size` as their first parameter argument, much like `cube` and `box`. 
+
+	rod([50,50,50])
+	align(top)
+	rod(0.8*$parent_size)
+	align(top)
+	rod(0.8*$parent_size);
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/parent_size2.png)
+
+An interesting consequence of this means you can pass `rod` and `ball` different values for x,y, and z:
+
+
+
+
+relativity.scad also supports sizing child objects relative to their parents. 
+### Miscellaneous
 
 The library also provides a number of helper functions relevant to generating printable models
 
