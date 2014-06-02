@@ -1,5 +1,3 @@
-##The OpenSCAD General Library of Relativity##
-
 ###Table of Contents
 [Centering](#centering)
 [Alignment](#alignment)
