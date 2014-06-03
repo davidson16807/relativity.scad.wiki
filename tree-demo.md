@@ -60,3 +60,20 @@ Except these branches are all pointed in one direction. We don't want that, so f
 		branch();
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/tree6.png)
+
+Almost done. We can make it even easier to add branches if we use recursion. Make sure to add an end condition, or you'll crash OpenSCAD!
+
+	module branch(n){
+		if(n>0)
+		align(top)
+		rotate([0,0,90])
+		mirrored([1,0,0])
+		rotate([0,15,0])
+		scale([0.8, 0.8, 0.8])
+		parent(anchor=bottom)
+		branch(n-1);
+	}
+	*rod(d=20, h=100)
+	branch(5);
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/tree7.png)
