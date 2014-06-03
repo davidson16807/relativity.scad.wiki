@@ -1,6 +1,6 @@
 ##Tree Demo
 
-In this demo, we'll use our newfound abilities to align and scale objects relative to one another to create a fractal pattern: a tree. 
+In this demo, we'll use our newfound library to create a tree. 
 
 Let's start with the trunk. 
 
@@ -17,7 +17,7 @@ Now let's stick a branch on it. We'll use `parent` to copy the shape and size of
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/tree2.png)
 
-Most real trees have more than one branch, though, so we'll rotate and mirror it.
+Most real trees have more than one branch, though, so let's rotate and mirror it.
 
 	rod(d=20, h=100)
 		align(top)
@@ -27,3 +27,36 @@ Most real trees have more than one branch, though, so we'll rotate and mirror it
 		parent(anchor=bottom);
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/tree4.png)
+
+If we make a module, it'll real easy to add even more branches.
+
+	module branch(){
+		align(top)
+		mirrored([1,0,0])
+		rotate([0,15,0])
+		scale([0.8, 0.8, 0.8])
+		parent(anchor=bottom)
+		children();
+	}
+	rod(d=20, h=100)
+		branch()
+		branch();
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/tree5.png)
+
+Except these branches are all pointed in one direction. We don't want that, so for each iteration let's rotate the frame of reference.
+
+	module branch(){
+		align(top)
+		rotate([0,0,90])
+		mirrored([1,0,0])
+		rotate([0,15,0])
+		scale([0.8, 0.8, 0.8])
+		parent(anchor=bottom)
+		children();
+	}
+	rod(d=20, h=100)
+		branch()
+		branch();
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/tree6.png)
