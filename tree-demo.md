@@ -10,4 +10,6 @@ Let's start with the trunk.
 
 Now let's stick a branch on it. We'll use `parent` to copy the shape and size of the trunk. From there, we just scale it down some.
 
-*rod(d=20, h=100)
+	rod(d=20, h=100)
+		scale([0.8, 0.8, 0.8])
+		parent(anchor=bottom)
