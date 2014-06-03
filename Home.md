@@ -181,5 +181,5 @@ Module | Description
 * [[Stepper Motor]]
 * [[Smartrap Motor Mount]]
 * [[Flower]]
-* [[Tree]]
+* [[Tree|tree demo]]
 * [[Centipede]]
