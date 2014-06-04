@@ -10,7 +10,7 @@ We need a box that's 42mm x 42mm in size.
 
 	box([42,42,42], anchor=[0,0,-1]);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/motor1.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor1.png)
 
 Stack on top of that a clearance for gears that's 22mm in diameter and set it to whatever height sounds reasonable.
 
@@ -18,7 +18,7 @@ Stack on top of that a clearance for gears that's 22mm in diameter and set it to
 	align(top)
 	rod(d=22,h=10);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/motor2.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor2.png)
 
 Now the screws. Screws are set 31mm apart, so position a rod at half this distance from the center along the x and y axes.
 
@@ -31,7 +31,7 @@ Now the screws. Screws are set 31mm apart, so position a rod at half this distan
 		rod(d=3,h=7);
 	}
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/motor3.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor3.png)
 
 We'll mirror these across x and y to complete the set. 
 
@@ -46,7 +46,7 @@ We'll mirror these across x and y to complete the set.
 		rod(d=3,h=7);
 	}
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/motor4.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor4.png)
 
 We now have a pretty functional model for most practical purposes. Well, that was easy. Feels like this tutorial should have gone on longer. For the hell of it, let's add some caps to our screws.
 
@@ -63,7 +63,7 @@ We now have a pretty functional model for most practical purposes. Well, that wa
 			rod(d=6,h=2);
 	}
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/motor5.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor5.png)
 
 Since we plan to use this motor in other projects, it's also a good idea to wrap this in a module for easy reuse. We'll abstract away the few values that aren't hard set by the specifications. Also note were we put `children()` - this will allow us to position things relative to the motor in a manner that makes the most sense to us.
 
