@@ -45,7 +45,7 @@ The second distinction among these new primitives allows for the creation of chi
 	box(50, anchor=[0,0,-1])
 	sphere(d=55, center=true);
 
-![Box with a sphere as its child](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children1.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children1.png)
 
 this however can be changed using of a second operation, [[align]]:
 
@@ -53,7 +53,7 @@ this however can be changed using of a second operation, [[align]]:
 	align([0,0,1])
 	sphere(d=60);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children2.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children2.png)
 
 when combined with the anchor parameter, this can easily allow for stacking objects end-to-end:
 
@@ -63,7 +63,7 @@ when combined with the anchor parameter, this can easily allow for stacking obje
 	align([0,0,1])
 	rod(50, anchor=[0,0,-1]);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children3.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children3.png)
 
 To allow for readable code, relativity.scad comes with a few constants representing commonly used values for the `align` operator:
 
@@ -86,7 +86,7 @@ Child objects by default will maintain the same z-axis orientation as their pare
 	align([0,1,0])
 	rod(d=50, h=50, anchor=[0,-1,0]);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/children4.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children4.png)
 
 This, however, can be changed with the use of another parameter, `tilt`. When `tilt == true`, the z-axis of a child object will point away from its parent. 
 
@@ -94,7 +94,7 @@ This, however, can be changed with the use of another parameter, `tilt`. When `t
 	align([0,1,0],tilt=true)
 	rod(d=50, h=50, anchor=[0,0,-1]);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/tilt.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/tilt.png)
 
 Alternatively, the [[orient]] function can be used to point the top of a child object in any arbitrary direction. Sometimes rotation using `orient` can be more intuitive than using `rotate`
 
@@ -103,7 +103,7 @@ Alternatively, the [[orient]] function can be used to point the top of a child o
 	orient([0,1,1])
 	rod(d=50, h=50, anchor=[0,0,-1]);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/orient.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/orient.png)
 
 ### Sizing
 
@@ -115,7 +115,7 @@ relativity.scad exposes a dynamic variable, `$parent_sizing`, in case there are 
 	align(top)
 	box(0.8*$parent_size);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/parent_size1.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/parent_size1.png)
 
 To ease the use of `$parent_size`, geometric primitives for `rod` and `ball` accept `size` as their first parameter argument, much like `cube` and `box`. 
 
@@ -125,7 +125,7 @@ To ease the use of `$parent_size`, geometric primitives for `rod` and `ball` acc
 	align(top)
 	rod(0.8*$parent_size);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/parent_size2.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/parent_size2.png)
 
 An interesting consequence to this means you can pass `rod` and `ball` different values for x,y, and z:
 
@@ -135,7 +135,7 @@ An interesting consequence to this means you can pass `rod` and `ball` different
 	align(top)
 	rod([$parent_size.x*.5, $parent_size.y*.7, $parent_size.z*.9]);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/parent_size3.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/parent_size3.png)
 
 Another, more unfortunate side effect means `rod` currently does not currently support multiple diameters/radii through the `d1` and `d2` parameters. This may change as need arises, but for now you can still use the original `cylinder` primitive when circumstances call for it.
 
@@ -147,7 +147,7 @@ In the examples above, we often create a child object that has the same shape as
 	align(top)
 	parent(.5*$parent_size, anchor=bottom);
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/parent1.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/parent1.png)
 
 The [[tree demo]] provides a good example for the `parent()` and `$parent_size` functionality.
 
