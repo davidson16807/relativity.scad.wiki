@@ -86,5 +86,3 @@ Since we plan to use this motor in other projects, it's also a good idea to wrap
 			}
 		}
 	}
-
-We can wrap things 
