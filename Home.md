@@ -158,15 +158,11 @@ The library also provides a number of helper functions relevant to generating pr
 
 Module | Description
 --------- | --------------
-[[minkowski_difference]] | subtracts one child object from the perimeter of another 
-[[buffer]] | adds to an object's perimeter along the xy plane 
-[[erode]] | subtracts from an object's perimeter along the xy plane 
-[[wrap]] | returns  an object that wraps around a given child along the xy lane 
-[[hollow]] | hollows out an object along the xy plane 
+[[construct]] | extends `union()` to consider positive and negative spaces
 [[slice]] | returns a 3d slice of the object with a given height 
 [[bed]] | projects an object and extrudes a 3d object from it; good for aking printable beds 
-[[mill]] | like difference(), but removes any overhang that may obstruct ttempts to mill or print an object 
-[[bridge]] | like hull(), but excludes the hulls for individual child bjects to allow combining detailed geometries 
+[[mill]] | like `difference()`, but removes any overhang that may obstruct ttempts to mill or print an object 
+[[bridge]] | like `hull()`, but excludes the hulls for individual child bjects to allow combining detailed geometries 
 [[bridged]] | variant of bridge() that includes child objects in the result 
 
 as well as functions relevant to generating repeated patterns:
