@@ -5,7 +5,7 @@
             rod(d=30, h=60, $show=$negative);
     }
 
-![https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/construct.png]
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/construct.png)
 
 `construct()` is relativity.scad's effort to implement constructive solid geometry that considers positive and negative spaces. 
 
@@ -14,7 +14,7 @@ Its behavior rides upon the functionality exposed by the `$show` parameter in re
     box(50, $show=false)
         rod(d=30, h=60, $show=true);
 
-![https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/show.png]
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/show.png)
 
 `construct()` simply introduces two special variables that can be used with `$show`: `$positive` and `$negative`. When `$show==$positive`, the object is shown as positive space, and when `$show==$negative`, the object is shown as negative space. `construct()` internally finds the difference of the children made when setting these variables set to different values.
 
