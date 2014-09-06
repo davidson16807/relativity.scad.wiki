@@ -160,10 +160,10 @@ Module | Description
 --------- | --------------
 [[construct]] | extends `union()` to consider positive and negative spaces
 [[slice]] | returns a 3d slice of the object with a given height 
-[[bed]] | projects an object and extrudes a 3d object from it; good for aking printable beds 
-[[mill]] | like `difference()`, but removes any overhang that may obstruct ttempts to mill or print an object 
-[[bridge]] | like `hull()`, but excludes the hulls for individual child bjects to allow combining detailed geometries 
-[[bridged]] | variant of bridge() that includes child objects in the result 
+[[bed]] | projects an object and extrudes a 3d object from it; good for making printable beds 
+[[mill]] | like `difference()`, but removes any overhang that may obstruct attempts to mill or print an object 
+[[bridge]] | like `hull()`, but excludes the hulls for individual child objects to allow combining detailed geometries 
+[[bridged]] | variant of `bridge()` that includes child objects in the result 
 
 as well as functions relevant to generating repeated patterns:
 
