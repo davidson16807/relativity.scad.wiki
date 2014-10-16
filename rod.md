@@ -1,7 +1,6 @@
-
 `rod` is intended as a replacement for the `cylinder` module. 
 
-    module rod(size, h, d, r, anchor=bottom, visible=true)
+    module rod(size, h, d, r, anchor=$inward)
 
 parameters `h`, `d`, and `r` are equivalent to their counterparts within the `cylinder` module. Cylinder also offers an additional parameter, `size` that operates much like the `size` parameter of the `box` module - `size.x` and `size.y` define diameters along the x and y axes, and `size.z` defines the height. This is done in order to standardize parameters across the relativity.scad primitives. 
 
@@ -46,12 +45,3 @@ relativity.scad also offers a wrapper for the `translate` module, called `align`
 	rod(d=10,h=10, anchor=[0,0,-1]);
 	cylinder(d=10,h=10, center=false);
 
-### Visibility
-
-`rod` also offers a parameter called `visible`. This parameter controls whether a geometric primitive will be rendered. Child modules will still be rendered in the event you set `visible=false`. This is particularly useful for aligning objects up against non-printed parts, e.g. bearings:
-
-	module bearing(visible=true) 
-		rod(d=22,h=7, , visible=visible) children();
-
-	bearing(visible=false) 
-		align(x) box(10)
