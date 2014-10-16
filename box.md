@@ -1,6 +1,6 @@
 `box` is intended to be a complete replacement for the `cube` module. 
 
-    module box(size, anchor=bottom, visible = true)
+    module box(size, anchor=$inward)
 
 ### Alignment
 
@@ -46,13 +46,3 @@ Here, a value of "1" indicates that `sphere` is translated along the z axis by a
     
     box(10, anchor=[-1,-1,-1]);
     cube(10, center=false);
-
-### Visibility
-
-`box` also offers a parameter called `visible`. This parameter controls whether a geometric primitive will be rendered. Child modules will still be rendered in the event you set `visible=false`. This is particularly useful for aligning objects up against non-printed parts, e.g. motors: 
-
-	module motor(visible=true) 
-		box(42, visible=visible) children();
-
-	motor(visible=false) 
-		align(x) box(10)
