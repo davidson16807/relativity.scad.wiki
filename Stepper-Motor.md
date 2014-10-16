@@ -52,10 +52,9 @@ We now have a pretty functional model for most practical purposes. Well, that wa
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor5.png)
 
-Add some screw slots, too. Here we need to perform a difference, but we can't just call `difference` because the screw slots are going to be the children of the screw heads. Instead, we'll assign the screw slots as negative space and use the [[construct]] module to take the difference between positive and negative spaces.
+Add some screw slots, too. Here we need to perform a difference, but we can't just call `difference` because the screw slots are going to be the children of the screw heads. Instead, we'll assign the screw slots as negative space and use relativity's [[CSG operations]] to take the difference between positive and negative spaces.
 
-	construct()
-	box(42)
+	box(42, $class="+")
 	align(top)
 	{
 		rod(d=22,h=10);
@@ -64,15 +63,16 @@ Add some screw slots, too. Here we need to perform a difference, but we can't ju
 		translated(31*x, [-1,1]/2) 
 		rod(d=3,h=7)
 		align(top)
+		differed("+","-")
 		rod(d=6,h=2)
 		align(top)
-		box([4,1,1], anchor=top, $show=$negative);
+		box([4,1,1], anchor=top, $class="-");
 	}
 
 Let's make it a Philip's screw. We'll use `rotated` to take the slot above and apply it in two different directions.
 
-	construct()
-	box(42)
+
+	box(42, $class="+")
 	align(top)
 	{
 		rod(d=22,h=10);
@@ -81,18 +81,18 @@ Let's make it a Philip's screw. We'll use `rotated` to take the slot above and a
 		translated(31*x, [-1,1]/2) 
 		rod(d=3,h=7)
 		align(top)
+		differed("+","-")
 		rod(d=6,h=2)
 		align(top)
 		rotated(90*z, [0,1])
-		box([4,1,1], anchor=top, $show=$negative);
+		box([4,1,1], anchor=top, $class="-");
 	}
 
 ##Rotor
 
 Still not enough detail? Let's flesh out the rotor. Shorten the cylinder we modeled for the gear clearance and add a 5mm rotor shaft. 
 
-	construct()
-	box(42)
+	box(42, $class="+")
 	align(top)
 	{
 		rod(d=22,h=1)
@@ -103,17 +103,17 @@ Still not enough detail? Let's flesh out the rotor. Shorten the cylinder we mode
 		translated(31*x, [-1,1]/2) 
 		rod(d=3,h=7)
 		align(top)
+		differed("+","-")
 		rod(d=6,h=2)
 		align(top)
 		rotated(90*z, [0,1])
-		box([4,1,1], anchor=top, $show=$negative);
+		box([4,1,1], anchor=top, $class="-");
 	}
 
 Stick a gear on top.
 
 
-	construct()
-	box(42)
+	box(42, $class="+")
 	align(top)
 	{
 		rod(d=22,h=1)
@@ -126,8 +126,35 @@ Stick a gear on top.
 		translated(31*x, [-1,1]/2) 
 		rod(d=3,h=7)
 		align(top)
+		differed("+","-")
 		rod(d=6,h=2)
 		align(top)
 		rotated(90*z, [0,1])
-		box([4,1,1], anchor=top, $show=$negative);
+		box([4,1,1], anchor=top, $class="-");
+	}
+
+Now add some gear teeth
+
+	box(42, $class="+")
+	align(top)
+	{
+		rod(d=22,h=1)
+		align(top)
+		rod(d=5, h=10)
+		align(top)
+		differed("+","-")
+		rod(d=15, h=8)
+		rotated(360/20*z, [1:20])
+		align(x)
+		align(bottom)
+		rod(d=1.75, anchor=$outward, $class="-");
+		
+		translated(31*y, [-1,1]/2) 
+		translated(31*x, [-1,1]/2) 
+		rod(d=3,h=7)
+		align(top)
+		rod(d=6,h=2)
+		align(top)
+		rotated(90*z, [0,1])
+		box([4,1,1], anchor=top, $class="-");
 	}
