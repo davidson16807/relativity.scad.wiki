@@ -20,69 +20,114 @@ Stack on top of that a clearance for gears that's 22mm in diameter and set it to
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor2.png)
 
-Now the screws. Screws are set 31mm apart, so position a rod at half this distance from the center along the x and y axes.
+Now the screws. Screws are set 31mm apart, so position a rod at half this distance from the center along the x and y axes. We'll use `translated` to do it in all four corners of the motor.
 
 	box(42)
 	align(top)
 	{
 		rod(d=22,h=10);
 		
-		translate([15.5,15.5,0]) 
-		rod(d=3,h=7);
-	}
-
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor3.png)
-
-We'll mirror these across x and y to complete the set. 
-
-	box(42)
-	align(top)
-	{
-		rod(d=22,h=10);
-		
-		mirrored([1,0,0])
-		mirrored([0,1,0])
-		translate([15.5,15.5,0]) 
+		translated(31*y, [-1,1]/2) 
+		translated(31*x, [-1,1]/2) 
 		rod(d=3,h=7);
 	}
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor4.png)
 
-We now have a pretty functional model for most practical purposes. Well, that was easy. Feels like this tutorial should have gone on longer. For the hell of it, let's add some caps to our screws.
+##Screw Heads
+
+We now have a pretty functional model for most practical purposes. Well, that was easy. Feels like this tutorial should have gone on longer. For the hell of it, let's put some heads on our screws.
 
 	box(42)
 	align(top)
 	{
 		rod(d=22,h=10);
 		
-		mirrored([1,0,0])
-		mirrored([0,1,0])
-		translate([15.5,15.5,0]) 
+		translated(31*y, [-1,1]/2) 
+		translated(31*x, [-1,1]/2) 
 		rod(d=3,h=7)
-			align([0,0,1])
-			rod(d=6,h=2);
+		align(top)
+		rod(d=6,h=2);
 	}
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor5.png)
 
-Since we plan to use this motor in other projects, it's also a good idea to wrap this in a module for easy reuse. We'll abstract away the few values that aren't hard set by the specifications. Also note were we put `children()` - this will allow us to position things relative to the motor in a manner that makes the most sense to us.
+Add some screw slots, too. Here we need to perform a difference, but we can't just call `difference` because the screw slots are going to be the children of the screw heads. Instead, we'll assign the screw slots as negative space and use the [[construct]] module to take the difference between positive and negative spaces.
 
-	module motor(gear_height=10, screw_length=7, 
-		anchor=bottom){
-		box(42, anchor=anchor)
-		{
-			children();
-	
-			align(top)
-			{
-				rod(d=22,h=gear_height);
-				
-				mirrored([1,0,0])
-				mirrored([0,1,0])
-				translate([15.5,15.5,0]) 
-				rod(d=3,h=screw_length)
-					align([0,0,1])
-					rod(d=6,h=2);
-			}
-		}
+	construct()
+	box(42)
+	align(top)
+	{
+		rod(d=22,h=10);
+		
+		translated(31*y, [-1,1]/2) 
+		translated(31*x, [-1,1]/2) 
+		rod(d=3,h=7)
+		align(top)
+		rod(d=6,h=2)
+		align(top)
+		box([4,1,1], anchor=top, $show=$negative);
+	}
+
+Let's make it a Philip's screw. We'll use `rotated` to take the slot above and apply it in two different directions.
+
+	construct()
+	box(42)
+	align(top)
+	{
+		rod(d=22,h=10);
+		
+		translated(31*y, [-1,1]/2) 
+		translated(31*x, [-1,1]/2) 
+		rod(d=3,h=7)
+		align(top)
+		rod(d=6,h=2)
+		align(top)
+		rotated(90*z, [0,1])
+		box([4,1,1], anchor=top, $show=$negative);
+	}
+
+##Rotor
+
+Still not enough detail? Let's flesh out the rotor. Shorten the cylinder we modeled for the gear clearance and add a 5mm rotor shaft. 
+
+	construct()
+	box(42)
+	align(top)
+	{
+		rod(d=22,h=1)
+		align(top)
+		rod(d=5, h=10);
+		
+		translated(31*y, [-1,1]/2) 
+		translated(31*x, [-1,1]/2) 
+		rod(d=3,h=7)
+		align(top)
+		rod(d=6,h=2)
+		align(top)
+		rotated(90*z, [0,1])
+		box([4,1,1], anchor=top, $show=$negative);
+	}
+
+Stick a gear on top.
+
+
+	construct()
+	box(42)
+	align(top)
+	{
+		rod(d=22,h=1)
+		align(top)
+		rod(d=5, h=10)
+		align(top)
+		rod(d=15, h=8);
+		
+		translated(31*y, [-1,1]/2) 
+		translated(31*x, [-1,1]/2) 
+		rod(d=3,h=7)
+		align(top)
+		rod(d=6,h=2)
+		align(top)
+		rotated(90*z, [0,1])
+		box([4,1,1], anchor=top, $show=$negative);
 	}
