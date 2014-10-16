@@ -22,7 +22,7 @@ All the original geometry primitives are still there if you need them, and you c
 
 ### Centering
 
-First, in place of `center` is a new attribute, `anchor`. This attribute specifies where the axis of rotation is to be placed relative to the object. The `anchor` attribute is given as a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates the anchor is to be centered along an axis. By default, `anchor` is [0,0,-1], indicating the bottom center of the object.
+First, in place of `center` is a new attribute, `anchor`. This attribute specifies where the axis of rotation is to be placed relative to the object. The `anchor` attribute is given as a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates the anchor is to be centered along an axis. 
 
 The following statements are equivalent:
 
@@ -42,15 +42,15 @@ The following statements are equivalent:
 The second distinction among these new primitives allows for the creation of child objects. By default, a child object is positioned with its origin at the center of its parent:  
 
 	box(50, anchor=[0,0,-1])
-	sphere(d=55, center=true);
+	    sphere(d=55, center=true);
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children1.png)
 
 this however can be changed using of a second operation, [[align]]:
 
 	box(50, anchor=[0,0,-1])
-	align([0,0,1])
-	sphere(d=60);
+	    align([0,0,1])
+	    sphere(d=60);
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children2.png)
 
@@ -71,8 +71,11 @@ To allow for readable code, relativity.scad comes with a few constants represent
 	bottom = [0,0,-1];
         x = [1,0,0];
         y = [0,1,0];
+        z = [0,0,1];
+        
+There are also two special variables that are exposed by the `align()` module, `$inward` and `$outward`. `$inward` points towards the center of a parent object, while `$outward` points away from it.
 
-As mentioned, the `align` parameter defaults to `bottom`. All told, the code above can be rewritten:
+The `anchor` parameter defaults to `$inward`. This makes it really easy to stack objects end-to-end. All told, the code above can be rewritten:
 
 	box(50)
 	align(top)
@@ -100,7 +103,7 @@ This, however, can be changed with the use of another module, `orient`. The [[or
 
 ### Sizing
 
-relativity.scad exposes a dynamic variable, `$parent_sizing`, in case there are any unforseen circumstances where something needs to be done relative to a parent object. This can also be used when setting the size of a child, say, when creating a fractal: 
+relativity.scad exposes a dynamic variable, `$parent_size`, in case there are any unforseen circumstances where something needs to be done relative to a parent object. This can also be used when setting the size of a child, say, when creating a fractal: 
 
 	box([50,50,50])
 	align(top)
@@ -130,9 +133,9 @@ An interesting consequence to this means you can pass `rod` and `ball` different
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/parent_size3.png)
 
-Another, more unfortunate side effect means `rod` currently does not currently support multiple diameters/radii through the `d1` and `d2` parameters. This may change as need arises, but for now you can still use the original `cylinder` primitive when circumstances call for it.
+Another, more unfortunate side effect means `rod` does not currently support multiple diameters/radii through the `d1` and `d2` parameters. This may change as need arises, but for now you can still use the original `cylinder` primitive when circumstances call for it.
 
-In the examples above, we often create a child object that has the same shape as it parent but with a slightly smaller size. relativity.scad also offers an additional module, `parent()` for these circumstances. When invoked as a child, the `parent()` module creates an object with the same size and shape as its parent.  Size can be optionally supplied if one only wants to copy the shape.
+In the examples above, we often create a child object that has the same shape as its parent but with a slightly smaller size. relativity.scad also offers an additional module, `parent()` for these circumstances. When invoked as a child, the `parent()` module creates an object with the same size and shape as its parent.  Size can be optionally supplied if one only wants to copy the shape.
 
 	ball(d=50)
 	align(top)
