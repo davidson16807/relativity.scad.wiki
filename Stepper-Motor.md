@@ -118,7 +118,7 @@ Still not enough detail? Let's flesh out the rotor. Shorten the cylinder we mode
 	{
 		rod(d=22,h=1)
 		align(top)
-		rod(d=5, h=10);
+		rod(d=5, h=20);
 		
 		translated(31*y, [-1,1]/2) 
 		translated(31*x, [-1,1]/2) 
@@ -142,9 +142,37 @@ Stick a gear on top.
 	{
 		rod(d=22,h=1)
 		align(top)
-		rod(d=5, h=10)
+		rod(d=5, h=20)
 		align(top)
 		rod(d=15, h=8);
+		
+		translated(31*y, [-1,1]/2) 
+		translated(31*x, [-1,1]/2) 
+		rod(d=3,h=7)
+		align(top)
+		differed("+","-")
+		hulled("+")
+		rod(d=6,h=1.5)
+		align(top)
+		rod(d=5,h=1)
+		align(top)
+		rotated(90*z, [0,1])
+		box([4,1,1], anchor=top, $class="-");
+	}
+
+Drill a hole through the gear and stick it on the shaft
+
+	box(42, $class="+")
+	align(top)
+	{
+		rod(d=22,h=1)
+		align(top)
+		rod(d=5, h=20)
+		align(top)
+		translate(2*up)
+		differed("+","-")
+		rod(d=15, h=8, anchor=$outward)
+		rod(d=5, $class="-");
 		
 		translated(31*y, [-1,1]/2) 
 		translated(31*x, [-1,1]/2) 
@@ -169,12 +197,16 @@ Now add some gear teeth
 		align(top)
 		rod(d=5, h=10)
 		align(top)
+		translate(2*up)
 		differed("+","-")
-		rod(d=15, h=8)
-		rotated(360/20*z, [1:20])
-		align(x)
-		align(bottom)
-		rod(d=1.75, anchor=$outward, $class="-");
+		rod(d=15, h=8, anchor=$outward){
+			rod(d=5, $class="-");
+			
+			rotated(360/20*z, [1:20])
+			align(x)
+			align(bottom)
+			rod(d=1.75, anchor=$outward, $class="-");
+		}
 		
 		translated(31*y, [-1,1]/2) 
 		translated(31*x, [-1,1]/2) 
