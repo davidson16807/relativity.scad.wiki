@@ -1,7 +1,6 @@
-
 `ball` is intended as a replacement for the `sphere` module. 
 
-    module ball(size, d, r, anchor=bottom, visible=true)
+    module ball(size, d, r, anchor=$inward)
 
 parameters `d`, and `r` are equivalent to their counterparts within the `sphere` module. Ball also offers an additional parameter, `size` that operates much like the `size` parameter of the `box` module. The size parameter lets you define seperate diameters for each of the 3 axes. This is done in order to standardize parameters across the relativity.scad primitives. 
 
@@ -43,13 +42,3 @@ relativity.scad also offers a wrapper for the `translate` module, called `align`
 	sphere(d=10, center=false);
 
 Also, unlike the `center` parameter that's exposed by sphere, `anchor` is actually good for something :)
-
-### Visibility
-
-`ball` also offers a parameter called `visible`. This parameter controls whether a geometric primitive will be rendered. Child modules will still be rendered in the event you set `visible=false`. This is particularly useful for aligning objects up against non-printed parts:
-
-	module nonprinted(visible=true) 
-		ball(d=10,visible=visible) children();
-
-	nonprinted(visible=false) 
-		align(x) box(10)
