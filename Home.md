@@ -42,7 +42,7 @@ The following statements are equivalent:
 The second distinction among these new primitives allows for the creation of child objects. By default, a child object is positioned with its origin at the center of its parent:  
 
 	box(50, anchor=[0,0,-1])
-	    sphere(d=55, center=true);
+	    sphere(d=55);
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children1.png)
 
@@ -69,13 +69,13 @@ To allow for readable code, relativity.scad comes with a few constants represent
 	top = [0,0,1];
 	center=[0,0,0];
 	bottom = [0,0,-1];
-        x = [1,0,0];
-        y = [0,1,0];
-        z = [0,0,1];
+	x = [1,0,0];
+	y = [0,1,0];
+	z = [0,0,1];
         
 There are also two special variables that are exposed by the `align()` module, `$inward` and `$outward`. `$inward` points towards the center of a parent object, while `$outward` points away from it.
 
-The `anchor` parameter defaults to `$inward`. This makes it really easy to stack objects end-to-end. All told, the code above can be rewritten:
+The `anchor` parameter defaults to `$inward`. This is meant to facilitate stacking objects. All told, the code above can be rewritten:
 
 	box(50)
 	align(top)
@@ -92,7 +92,7 @@ Child objects by default will maintain the same z-axis orientation as their pare
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children4.png)
 
-This, however, can be changed with the use of another module, `orient`. The [[orient]] will redirect the top of a child object to face a given direction. Sometimes rotation using `orient` can be more intuitive than using `rotate`
+This, however, can be changed with the use of another module, `orient`. The [[orient]] module will redirect the top of a child object to face a given direction. Sometimes rotation using `orient` can be more intuitive than using `rotate`
 
 	box(50, anchor=[0,0,-1])
 	align([0,1,0])
@@ -103,7 +103,7 @@ This, however, can be changed with the use of another module, `orient`. The [[or
 
 ### Sizing
 
-relativity.scad exposes a dynamic variable, `$parent_size`, in case there are any unforseen circumstances where something needs to be done relative to a parent object. This can also be used when setting the size of a child, say, when creating a fractal: 
+relativity.scad exposes a dynamic variable, `$parent_size`, in case there are any unforeseen circumstances where something needs to be done relative to a parent object. This can also be used when setting the size of a child, say, when creating a fractal: 
 
 	box([50,50,50])
 	align(top)
