@@ -88,6 +88,25 @@ Let's make it a Philip's screw. We'll use `rotated` to take the slot above and a
 		box([4,1,1], anchor=top, $class="-");
 	}
 
+Round out the screw heads. We'll split the screw head into two cylinders of different size, then use `hulled("+")` to take the hull on just the positive space. 
+ 
+	box(42, $class="+")
+	align(top)
+	{
+		rod(d=22,h=10);
+		
+		translated(31*y, [-1,1]/2) 
+		translated(31*x, [-1,1]/2) 
+		rod(d=3,h=7)
+		align(top)
+		differed("+","-")
+		hulled("+")
+		rod(d=6,h=2)
+		align(top)
+		rotated(90*z, [0,1])
+		box([4,1,1], anchor=top, $class="-");
+	}
+
 ##Rotor
 
 Still not enough detail? Let's flesh out the rotor. Shorten the cylinder we modeled for the gear clearance and add a 5mm rotor shaft. 
