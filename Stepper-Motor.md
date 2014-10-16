@@ -304,3 +304,5 @@ Other models have a fillet on their sides, so we'll add that too.
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
 	}
+
+And there we have it - a finely detailed motor in under 50 lines of code.
