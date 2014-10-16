@@ -2,7 +2,7 @@ relativity.scad uses parent-child relationships to express alignments between ob
 
 Enter the CSG operations. 
 
-##differed
+##`differed`
 
 `differed()` takes two arguments: the first argument gives the class name for objects representing positive space, the second argument gives the class name for objects representing negative space. 
 
@@ -15,16 +15,16 @@ Enter the CSG operations.
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/construct.png)
 
-##hull
+##`hull`
 
 `hull()` takes a single argument expressing an object class. `hull()` finds all primitives with that class and performs a hull operation over them.
 
-##intersected
+##`intersected`
 `intersected()` takes a single argument expressing an object class. `intersected()` finds all primitives with that class and performs an intersection between them.
 
-##A note on classes
+##Object Classes
 
-The class of an object can be assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. Just like any other special variable, $class is inherited from a parent unless explicitly stated otherwise.
+Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. Just like any other special variable, $class is inherited from a parent unless explicitly stated in the module, itself.
  
 Classes will be something familiar to anyone who's spent some time in html, css, or jquery - on its own, a class doesn't affect the render in any way. It's only through modules like `differed()` that a class gets its meaning. 
 
