@@ -89,15 +89,7 @@ Child objects by default will maintain the same z-axis orientation as their pare
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children4.png)
 
-This, however, can be changed with the use of another parameter, `tilt`. When `tilt == true`, the z-axis of a child object will point away from its parent. 
-
-	box(50, anchor=[0,0,-1])
-	align([0,1,0],tilt=true)
-	rod(d=50, h=50, anchor=[0,0,-1]);
-
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/tilt.png)
-
-Alternatively, the [[orient]] function can be used to point the top of a child object in any arbitrary direction. Sometimes rotation using `orient` can be more intuitive than using `rotate`
+This, however, can be changed with the use of another module, `orient`. The [[orient]] will redirect the top of a child object to face a given direction. Sometimes rotation using `orient` can be more intuitive than using `rotate`
 
 	box(50, anchor=[0,0,-1])
 	align([0,1,0])
