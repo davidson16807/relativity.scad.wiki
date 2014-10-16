@@ -1,0 +1,31 @@
+relativity.scad uses parent-child relationships to express alignments between objects in space. However, the same sorts of relationship are used by the builtin openscad modules to express CSG operations like difference, intersection, and hull. This causes a problem when you want to, say, take the difference between a parent object and its child. 
+
+Enter the CSG operations. 
+
+##differed
+
+`differed()` takes two arguments: the first argument gives the class name for objects representing positive space, the second argument gives the class name for objects representing negative space. 
+
+`differed()` is best demonstrated by example:
+
+    differed("positive space", "negative space"){
+        box(50, $class="positive space")
+            rod(d=30, h=60, $class="negative space");
+    }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/construct.png)
+
+##hull
+
+`hull()` takes a single argument expressing an object class. `hull()` finds all primitives with that class and performs a hull operation over them.
+
+##intersected
+`intersected()` takes a single argument expressing an object class. `intersected()` finds all primitives with that class and performs an intersection between them.
+
+##A note on classes
+
+The class of an object can be assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. Just like any other special variable, $class is inherited from a parent unless explicitly stated otherwise.
+ 
+Classes will be something familiar to anyone who's spent some time in html, css, or jquery - on its own, a class doesn't affect the render in any way. It's only through modules like `differed()` that a class gets its meaning. 
+
+Some people might expect this means they can search for objects much like in jquery, using selector tags such as "." or "#". While this is a really cool idea, it is presently unimplemented. So far class selection is determined using OpenSCAD's built in `search()` function. This means you will have to watch out when targeting similarly named classes, e.g. "screwhead" will turn up as a result in a search for a class called "screw".
