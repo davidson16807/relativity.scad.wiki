@@ -160,7 +160,7 @@ Stick a gear on top.
 		box([4,1,1], anchor=top, $class="-");
 	}
 
-Drill a hole through the gear and stick it on the shaft
+Drill a hole in the gear and slide the shaft through it
 
 	box(42, $class="+")
 	align(top)
