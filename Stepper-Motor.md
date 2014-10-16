@@ -94,14 +94,16 @@ Round out the screw heads. We'll split the screw head into two cylinders of diff
 	align(top)
 	{
 		rod(d=22,h=10);
-		
+
 		translated(31*y, [-1,1]/2) 
 		translated(31*x, [-1,1]/2) 
 		rod(d=3,h=7)
 		align(top)
 		differed("+","-")
 		hulled("+")
-		rod(d=6,h=2)
+		rod(d=6,h=1.5)
+		align(top)
+		rod(d=5,h=1)
 		align(top)
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
@@ -123,7 +125,10 @@ Still not enough detail? Let's flesh out the rotor. Shorten the cylinder we mode
 		rod(d=3,h=7)
 		align(top)
 		differed("+","-")
-		rod(d=6,h=2)
+		hulled("+")
+		rod(d=6,h=1.5)
+		align(top)
+		rod(d=5,h=1)
 		align(top)
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
@@ -146,7 +151,10 @@ Stick a gear on top.
 		rod(d=3,h=7)
 		align(top)
 		differed("+","-")
-		rod(d=6,h=2)
+		hulled("+")
+		rod(d=6,h=1.5)
+		align(top)
+		rod(d=5,h=1)
 		align(top)
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
@@ -172,7 +180,11 @@ Now add some gear teeth
 		translated(31*x, [-1,1]/2) 
 		rod(d=3,h=7)
 		align(top)
-		rod(d=6,h=2)
+		differed("+","-")
+		hulled("+")
+		rod(d=6,h=1.5)
+		align(top)
+		rod(d=5,h=1)
 		align(top)
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
