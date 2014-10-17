@@ -8,7 +8,7 @@ So let's start with the specs:
 
 We need a box that's 42mm x 42mm in size.
 
-	box([42,42,42], anchor=[0,0,-1]);
+	box(42);
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor1.png)
 
