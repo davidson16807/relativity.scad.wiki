@@ -307,7 +307,7 @@ align(top)
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor13.png)
 
-Other models have a fillet on their sides, so we'll add that too.
+Other models have a chamfer on their sides, so we'll add that too.
 
 <pre>
 differed("+","-")
