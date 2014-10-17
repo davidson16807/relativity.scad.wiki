@@ -290,54 +290,52 @@ Some models have a shallow well around the rotor. Let's draw that!
 
 Other models have a fillet on their sides, so we'll add that too.
 
+	differed("+","-")
+	box(42, $class="+"){
+		
+		align([-y,y])
+		align([-x,x])
+		rotate(45*z)
+		box([5,5,indeterminate], $class="-", anchor=center)
+		box([10,10,20], anchor=center);
 
-differed("+","-")
-box(42, $class="+"){
-	
-	align([-y,y])
-	align([-x,x])
-	rotate(45*z)
-	box([5,5,indeterminate], $class="-", anchor=center)
-	box([10,10,20], anchor=center);
+		align(top)
+		{
 
-	align(top)
-	{
+		    rod(d=35,h=0.25, anchor=$outward, $class="-")
+		    align(bottom)
+		    rod(d=22,h=2, anchor=$outward, $class="+")
+		    align(top)
+		    rod(d=5, h=10)
+		    align(top)
+		    translate(2*up)
+		    differed("+","-")
+		    rod(d=15, h=8, anchor=$outward){
+			rod(d=5, $class="-");
 
-	    rod(d=35,h=0.25, anchor=$outward, $class="-")
-	    align(bottom)
-	    rod(d=22,h=2, anchor=$outward, $class="+")
-	    align(top)
-	    rod(d=5, h=10)
-	    align(top)
-	    translate(2*up)
-	    differed("+","-")
-	    rod(d=15, h=8, anchor=$outward){
-		rod(d=5, $class="-");
+			align(bottom)
+			rod(d=17, h=1);
 
-		align(bottom)
-		rod(d=17, h=1);
+			rotated(360/20*z, [1:20])
+			align(x)
+			align(bottom)
+			rod(d=1.75, anchor=$outward, $class="-");
+		    }
 
-		rotated(360/20*z, [1:20])
-		align(x)
-		align(bottom)
-		rod(d=1.75, anchor=$outward, $class="-");
-	    }
-
-	    translated(31*y, [-1,1]/2) 
-	    translated(31*x, [-1,1]/2) 
-	    rod(d=3,h=7)
-	    align(top)
-	    differed("+","-")
-	    hulled("+")
-	    rod(d=6,h=1.5)
-	    align(top)
-	    rod(d=5,h=1)
-	    align(top)
-	    rotated(90*z, [0,1])
-	    box([4,1,1], anchor=top, $class="-");
+		    translated(31*y, [-1,1]/2) 
+		    translated(31*x, [-1,1]/2) 
+		    rod(d=3,h=7)
+		    align(top)
+		    differed("+","-")
+		    hulled("+")
+		    rod(d=6,h=1.5)
+		    align(top)
+		    rod(d=5,h=1)
+		    align(top)
+		    rotated(90*z, [0,1])
+		    box([4,1,1], anchor=top, $class="-");
+		}
 	}
-}
-
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor14.png)
 
