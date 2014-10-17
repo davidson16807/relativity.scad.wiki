@@ -169,10 +169,7 @@ align(top)
 	rod(d=5, h=20)
 	align(top)
 	<b>
-	translate(2*up)
-	differed("+","-")
-	rod(d=15, h=8, anchor=$outward)
-	rod(d=5, $class="-");
+	rod(d=15, h=8);
 	</b>
 	translated(31*y, [-1,1]/2) 
 	translated(31*x, [-1,1]/2) 
@@ -193,29 +190,21 @@ align(top)
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor10.png)
 
 Drill a hole in the gear and slide the shaft through it
+
 <pre>
 box(42, $class="+")
 align(top)
 {
 	rod(d=22,h=1)
 	align(top)
-	rod(d=5, h=10)
+	rod(d=5, h=20)
 	align(top)
+	<b>
 	translate(2*up)
 	differed("+","-")
-	rod(d=15, h=8, anchor=$outward){
-		rod(d=5, $class="-");
-		<b>
-		align(bottom)
-		rod(d=17, h=1);
-		
-		rotated(360/20*z, [1:20])
-		align(x)
-		align(bottom)
-		rod(d=1.75, anchor=$outward, $class="-");
-		</b>
-	}
-	
+	rod(d=15, h=8, anchor=$outward)
+	rod(d=5, $class="-");
+	</b>
 	translated(31*y, [-1,1]/2) 
 	translated(31*x, [-1,1]/2) 
 	rod(d=3,h=7)
