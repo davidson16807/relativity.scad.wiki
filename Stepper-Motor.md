@@ -188,7 +188,7 @@ Drill a hole in the gear and slide the shaft through it
 		box([4,1,1], anchor=top, $class="-");
 	}
 
-Now add some gear teeth
+Now add some gear teeth and a belt catch
 
 	box(42, $class="+")
 	align(top)
@@ -201,6 +201,9 @@ Now add some gear teeth
 		differed("+","-")
 		rod(d=15, h=8, anchor=$outward){
 			rod(d=5, $class="-");
+
+			align(bottom)
+			rod(d=17, h=1);
 			
 			rotated(360/20*z, [1:20])
 			align(x)
@@ -240,6 +243,9 @@ Some models have a shallow well around the rotor. Let's draw that!
 		differed("+","-")
 		rod(d=15, h=8, anchor=$outward){
 			rod(d=5, $class="-");
+	    
+			align(bottom)
+			rod(d=17, h=1);
 			
 			rotated(360/20*z, [1:20])
 			align(x)
@@ -284,6 +290,9 @@ Other models have a fillet on their sides, so we'll add that too.
 		differed("+","-")
 		rod(d=15, h=8, anchor=$outward){
 			rod(d=5, $class="-");
+	    
+			align(bottom)
+			rod(d=17, h=1);
 			
 			rotated(360/20*z, [1:20])
 			align(x)
