@@ -69,6 +69,8 @@ Add some screw slots, too. Here we need to perform a difference, but we can't ju
 		box([4,1,1], anchor=top, $class="-");
 	}
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor6.png)
+
 Let's make it a Philip's screw. We'll use `rotated` to take the slot above and apply it in two different directions.
 
 
@@ -87,6 +89,8 @@ Let's make it a Philip's screw. We'll use `rotated` to take the slot above and a
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
 	}
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor7.png)
 
 Round out the screw heads. We'll split the screw head into two cylinders of different size, then use `hulled("+")` to take the hull on just the positive space. 
  
@@ -108,6 +112,8 @@ Round out the screw heads. We'll split the screw head into two cylinders of diff
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
 	}
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor8.png)
 
 ##Rotor
 
@@ -134,6 +140,9 @@ Still not enough detail? Let's flesh out the rotor. Shorten the cylinder we mode
 		box([4,1,1], anchor=top, $class="-");
 	}
 
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor9.png)
+
 Stick a gear on top.
 
 
@@ -159,6 +168,9 @@ Stick a gear on top.
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
 	}
+
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor10.png)
 
 Drill a hole in the gear and slide the shaft through it
 
@@ -187,6 +199,9 @@ Drill a hole in the gear and slide the shaft through it
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
 	}
+
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor11.png)
 
 Now add some gear teeth and a belt catch
 
@@ -224,6 +239,9 @@ Now add some gear teeth and a belt catch
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
 	}
+
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor12.png)
 
 #Decorations
 
@@ -266,6 +284,9 @@ Some models have a shallow well around the rotor. Let's draw that!
 		rotated(90*z, [0,1])
 		box([4,1,1], anchor=top, $class="-");
 	}
+
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor13.png)
 
 Other models have a fillet on their sides, so we'll add that too.
 
@@ -316,5 +337,8 @@ box(42, $class="+"){
 	    box([4,1,1], anchor=top, $class="-");
 	}
 }
+
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor13.png)
 
 And there we have it - a finely detailed motor in under 50 lines of code.
