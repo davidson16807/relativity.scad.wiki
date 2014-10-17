@@ -14,23 +14,27 @@ We need a box that's 42mm x 42mm in size.
 
 Stack on top of that a clearance for gears that's 22mm in diameter and set it to whatever height sounds reasonable.
 
-	box(42)
-	align(top)
-	rod(d=22,h=10);
+<pre>
+box(42)
+<b>align(top)
+rod(d=22,h=10);</b>
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor2.png)
 
 Now the screws. Screws are set 31mm apart, so position a rod at half this distance from the center along the x and y axes. We'll use `translated` to do it in all four corners of the motor.
 
-	box(42)
-	align(top)
-	{
-		rod(d=22,h=10);
-		
-		translated(31*y, [-1,1]/2) 
-		translated(31*x, [-1,1]/2) 
-		rod(d=3,h=7);
-	}
+<pre>
+box(42)
+align(top)
+{
+	rod(d=22,h=10);
+	<b>
+	translated(31*y, [-1,1]/2) 
+	translated(31*x, [-1,1]/2) 
+	rod(d=3,h=7);</b>
+}
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor4.png)
 
@@ -38,80 +42,89 @@ Now the screws. Screws are set 31mm apart, so position a rod at half this distan
 
 We now have a pretty functional model for most practical purposes. Well, that was easy. Feels like this tutorial should have gone on longer. For the hell of it, let's put some heads on our screws.
 
-	box(42)
-	align(top)
-	{
-		rod(d=22,h=10);
-		
-		translated(31*y, [-1,1]/2) 
-		translated(31*x, [-1,1]/2) 
-		rod(d=3,h=7)
-		align(top)
-		rod(d=6,h=2);
-	}
+<pre>
+box(42)
+align(top)
+{
+	rod(d=22,h=10);
+	
+	translated(31*y, [-1,1]/2) 
+	translated(31*x, [-1,1]/2) 
+	rod(d=3,h=7)
+	<b>align(top)
+	rod(d=6,h=2);</b>
+}
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor5.png)
 
 Add some screw slots, too. Here we need to perform a difference, but we can't just call `difference` because the screw slots are going to be the children of the screw heads. Instead, we'll assign the screw slots as negative space and use relativity's [[CSG operations]] to take the difference between positive and negative spaces.
 
-	box(42, $class="+")
+<pre>
+box(42, $class="+")
+align(top)
+{
+	rod(d=22,h=10);
+	
+	translated(31*y, [-1,1]/2) 
+	translated(31*x, [-1,1]/2) 
+	rod(d=3,h=7)
 	align(top)
-	{
-		rod(d=22,h=10);
-		
-		translated(31*y, [-1,1]/2) 
-		translated(31*x, [-1,1]/2) 
-		rod(d=3,h=7)
-		align(top)
-		differed("+","-")
-		rod(d=6,h=2)
-		align(top)
-		box([4,1,1], anchor=top, $class="-");
-	}
+	differed("+","-")
+	rod(d=6,h=2)
+	<b>align(top)
+	box([4,1,1], anchor=top, $class="-");</b>
+}
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor6.png)
 
 Let's make it a Philip's screw. We'll use `rotated` to take the slot above and apply it in two different directions.
 
-
-	box(42, $class="+")
+<pre>
+box(42, $class="+")
+align(top)
+{
+	rod(d=22,h=10);
+	
+	translated(31*y, [-1,1]/2) 
+	translated(31*x, [-1,1]/2) 
+	rod(d=3,h=7)
 	align(top)
-	{
-		rod(d=22,h=10);
-		
-		translated(31*y, [-1,1]/2) 
-		translated(31*x, [-1,1]/2) 
-		rod(d=3,h=7)
-		align(top)
-		differed("+","-")
-		rod(d=6,h=2)
-		align(top)
-		rotated(90*z, [0,1])
-		box([4,1,1], anchor=top, $class="-");
-	}
+	differed("+","-")
+	rod(d=6,h=2)
+	align(top)
+	<b>rotated(90*z, [0,1])</b>
+	box([4,1,1], anchor=top, $class="-");
+}
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor7.png)
 
 Round out the screw heads. We'll split the screw head into two cylinders of different size, then use `hulled("+")` to take the hull on just the positive space. 
- 
-	box(42, $class="+")
-	align(top)
-	{
-		rod(d=22,h=10);
 
-		translated(31*y, [-1,1]/2) 
-		translated(31*x, [-1,1]/2) 
-		rod(d=3,h=7)
-		align(top)
-		differed("+","-")
-		hulled("+")
-		rod(d=6,h=1.5)
-		align(top)
-		rod(d=5,h=1)
-		align(top)
-		rotated(90*z, [0,1])
-		box([4,1,1], anchor=top, $class="-");
-	}
+<pre>
+box(42, $class="+")
+align(top)
+{
+	rod(d=22,h=10);
+
+	translated(31*y, [-1,1]/2) 
+	translated(31*x, [-1,1]/2) 
+	rod(d=3,h=7)
+	align(top)
+	differed("+","-")
+	<b>
+	hulled("+")
+	rod(d=6,h=1.5)
+	align(top)
+	rod(d=5,h=1)
+	</b>
+	align(top)
+	rotated(90*z, [0,1])
+	box([4,1,1], anchor=top, $class="-");
+}
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor8.png)
 
@@ -119,127 +132,146 @@ Round out the screw heads. We'll split the screw head into two cylinders of diff
 
 Still not enough detail? Let's flesh out the rotor. Shorten the cylinder we modeled for the gear clearance and add a 5mm rotor shaft. 
 
-	box(42, $class="+")
+<pre>
+box(42, $class="+")
+align(top)
+{
+	<b>rod(d=22,h=1)
 	align(top)
-	{
-		rod(d=22,h=1)
-		align(top)
-		rod(d=5, h=20);
-		
-		translated(31*y, [-1,1]/2) 
-		translated(31*x, [-1,1]/2) 
-		rod(d=3,h=7)
-		align(top)
-		differed("+","-")
-		hulled("+")
-		rod(d=6,h=1.5)
-		align(top)
-		rod(d=5,h=1)
-		align(top)
-		rotated(90*z, [0,1])
-		box([4,1,1], anchor=top, $class="-");
-	}
-
+	rod(d=5, h=20);
+	</b>
+	translated(31*y, [-1,1]/2) 
+	translated(31*x, [-1,1]/2) 
+	rod(d=3,h=7)
+	align(top)
+	differed("+","-")
+	hulled("+")
+	rod(d=6,h=1.5)
+	align(top)
+	rod(d=5,h=1)
+	align(top)
+	rotated(90*z, [0,1])
+	box([4,1,1], anchor=top, $class="-");
+}
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor9.png)
 
 Stick a gear on top.
 
 
-	box(42, $class="+")
+<pre>
+box(42, $class="+")
+align(top)
+{
+	rod(d=22,h=1)
 	align(top)
-	{
-		rod(d=22,h=1)
-		align(top)
-		rod(d=5, h=20)
-		align(top)
-		rod(d=15, h=8);
-		
-		translated(31*y, [-1,1]/2) 
-		translated(31*x, [-1,1]/2) 
-		rod(d=3,h=7)
-		align(top)
-		differed("+","-")
-		hulled("+")
-		rod(d=6,h=1.5)
-		align(top)
-		rod(d=5,h=1)
-		align(top)
-		rotated(90*z, [0,1])
-		box([4,1,1], anchor=top, $class="-");
-	}
+	rod(d=5, h=20)
+	align(top)
+	<b>
+	translate(2*up)
+	differed("+","-")
+	rod(d=15, h=8, anchor=$outward)
+	rod(d=5, $class="-");
+	</b>
+	translated(31*y, [-1,1]/2) 
+	translated(31*x, [-1,1]/2) 
+	rod(d=3,h=7)
+	align(top)
+	differed("+","-")
+	hulled("+")
+	rod(d=6,h=1.5)
+	align(top)
+	rod(d=5,h=1)
+	align(top)
+	rotated(90*z, [0,1])
+	box([4,1,1], anchor=top, $class="-");
+}
+</pre>
 
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor10.png)
 
 Drill a hole in the gear and slide the shaft through it
-
-	box(42, $class="+")
+<pre>
+box(42, $class="+")
+align(top)
+{
+	rod(d=22,h=1)
 	align(top)
-	{
-		rod(d=22,h=1)
-		align(top)
-		rod(d=5, h=20)
-		align(top)
-		translate(2*up)
-		differed("+","-")
-		rod(d=15, h=8, anchor=$outward)
+	rod(d=5, h=10)
+	align(top)
+	translate(2*up)
+	differed("+","-")
+	rod(d=15, h=8, anchor=$outward){
 		rod(d=5, $class="-");
+		<b>
+		align(bottom)
+		rod(d=17, h=1);
 		
-		translated(31*y, [-1,1]/2) 
-		translated(31*x, [-1,1]/2) 
-		rod(d=3,h=7)
-		align(top)
-		differed("+","-")
-		hulled("+")
-		rod(d=6,h=1.5)
-		align(top)
-		rod(d=5,h=1)
-		align(top)
-		rotated(90*z, [0,1])
-		box([4,1,1], anchor=top, $class="-");
+		rotated(360/20*z, [1:20])
+		align(x)
+		align(bottom)
+		rod(d=1.75, anchor=$outward, $class="-");
+		</b>
 	}
-
+	
+	translated(31*y, [-1,1]/2) 
+	translated(31*x, [-1,1]/2) 
+	rod(d=3,h=7)
+	align(top)
+	differed("+","-")
+	hulled("+")
+	rod(d=6,h=1.5)
+	align(top)
+	rod(d=5,h=1)
+	align(top)
+	rotated(90*z, [0,1])
+	box([4,1,1], anchor=top, $class="-");
+}
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor11.png)
 
 Now add some gear teeth and a belt catch
 
-	box(42, $class="+")
+<pre>
+box(42, $class="+")
+align(top)
+{
+	rod(d=22,h=1)
 	align(top)
-	{
-		rod(d=22,h=1)
-		align(top)
-		rod(d=5, h=10)
-		align(top)
-		translate(2*up)
-		differed("+","-")
-		rod(d=15, h=8, anchor=$outward){
-			rod(d=5, $class="-");
-
-			align(bottom)
-			rod(d=17, h=1);
-			
-			rotated(360/20*z, [1:20])
-			align(x)
-			align(bottom)
-			rod(d=1.75, anchor=$outward, $class="-");
-		}
+	rod(d=5, h=10)
+	align(top)
+	translate(2*up)
+	differed("+","-")
+	rod(d=15, h=8, anchor=$outward){
+		rod(d=5, $class="-");
+		<b>
+		align(bottom)
+		rod(d=17, h=1);
 		
-		translated(31*y, [-1,1]/2) 
-		translated(31*x, [-1,1]/2) 
-		rod(d=3,h=7)
-		align(top)
-		differed("+","-")
-		hulled("+")
-		rod(d=6,h=1.5)
-		align(top)
-		rod(d=5,h=1)
-		align(top)
-		rotated(90*z, [0,1])
-		box([4,1,1], anchor=top, $class="-");
+		rotated(360/20*z, [1:20])
+		align(x)
+		align(bottom)
+		rod(d=1.75, anchor=$outward, $class="-");
+		</b>
 	}
-
+	
+	translated(31*y, [-1,1]/2) 
+	translated(31*x, [-1,1]/2) 
+	rod(d=3,h=7)
+	align(top)
+	differed("+","-")
+	hulled("+")
+	rod(d=6,h=1.5)
+	align(top)
+	rod(d=5,h=1)
+	align(top)
+	rotated(90*z, [0,1])
+	box([4,1,1], anchor=top, $class="-");
+}
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor12.png)
 
@@ -247,95 +279,98 @@ Now add some gear teeth and a belt catch
 
 Some models have a shallow well around the rotor. Let's draw that!
 
-	differed("+","-")
-	box(42, $class="+")
+<pre>
+differed("+","-")
+box(42, $class="+")
+align(top)
+{
+	<b>rod(d=35,h=0.25, anchor=$outward, $class="-")
+	align(bottom)
+	rod(d=22,h=2, anchor=$outward, $class="+")</b>
 	align(top)
-	{
-		rod(d=35,h=0.25, anchor=$outward, $class="-")
+	rod(d=5, h=10)
+	align(top)
+	translate(2*up)
+	differed("+","-")
+	rod(d=15, h=8, anchor=$outward){
+		rod(d=5, $class="-");
+    
 		align(bottom)
-		rod(d=22,h=2, anchor=$outward, $class="+")
-		align(top)
-		rod(d=5, h=10)
-		align(top)
-		translate(2*up)
-		differed("+","-")
-		rod(d=15, h=8, anchor=$outward){
-			rod(d=5, $class="-");
-	    
-			align(bottom)
-			rod(d=17, h=1);
-			
-			rotated(360/20*z, [1:20])
-			align(x)
-			align(bottom)
-			rod(d=1.75, anchor=$outward, $class="-");
-		}
+		rod(d=17, h=1);
 		
-		translated(31*y, [-1,1]/2) 
-		translated(31*x, [-1,1]/2) 
-		rod(d=3,h=7)
-		align(top)
-		differed("+","-")
-		hulled("+")
-		rod(d=6,h=1.5)
-		align(top)
-		rod(d=5,h=1)
-		align(top)
-		rotated(90*z, [0,1])
-		box([4,1,1], anchor=top, $class="-");
+		rotated(360/20*z, [1:20])
+		align(x)
+		align(bottom)
+		rod(d=1.75, anchor=$outward, $class="-");
 	}
-
+	
+	translated(31*y, [-1,1]/2) 
+	translated(31*x, [-1,1]/2) 
+	rod(d=3,h=7)
+	align(top)
+	differed("+","-")
+	hulled("+")
+	rod(d=6,h=1.5)
+	align(top)
+	rod(d=5,h=1)
+	align(top)
+	rotated(90*z, [0,1])
+	box([4,1,1], anchor=top, $class="-");
+}
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor13.png)
 
 Other models have a fillet on their sides, so we'll add that too.
 
-	differed("+","-")
-	box(42, $class="+"){
-		
-		align([-y,y])
-		align([-x,x])
-		rotate(45*z)
-		box([5,5,indeterminate], $class="-", anchor=center)
-		box([10,10,20], anchor=center);
+<pre>
+differed("+","-")
+box(42, $class="+"){
+	<b>
+	align([-y,y])
+	align([-x,x])
+	rotate(45*z)
+	box([5,5,indeterminate], $class="-", anchor=center)
+	box([10,10,20], anchor=center);
+	</b>
+	align(top)
+	{
 
-		align(top)
-		{
+	    rod(d=35,h=0.25, anchor=$outward, $class="-")
+	    align(bottom)
+	    rod(d=22,h=2, anchor=$outward, $class="+")
+	    align(top)
+	    rod(d=5, h=10)
+	    align(top)
+	    translate(2*up)
+	    differed("+","-")
+	    rod(d=15, h=8, anchor=$outward){
+		rod(d=5, $class="-");
 
-		    rod(d=35,h=0.25, anchor=$outward, $class="-")
-		    align(bottom)
-		    rod(d=22,h=2, anchor=$outward, $class="+")
-		    align(top)
-		    rod(d=5, h=10)
-		    align(top)
-		    translate(2*up)
-		    differed("+","-")
-		    rod(d=15, h=8, anchor=$outward){
-			rod(d=5, $class="-");
+		align(bottom)
+		rod(d=17, h=1);
 
-			align(bottom)
-			rod(d=17, h=1);
+		rotated(360/20*z, [1:20])
+		align(x)
+		align(bottom)
+		rod(d=1.75, anchor=$outward, $class="-");
+	    }
 
-			rotated(360/20*z, [1:20])
-			align(x)
-			align(bottom)
-			rod(d=1.75, anchor=$outward, $class="-");
-		    }
-
-		    translated(31*y, [-1,1]/2) 
-		    translated(31*x, [-1,1]/2) 
-		    rod(d=3,h=7)
-		    align(top)
-		    differed("+","-")
-		    hulled("+")
-		    rod(d=6,h=1.5)
-		    align(top)
-		    rod(d=5,h=1)
-		    align(top)
-		    rotated(90*z, [0,1])
-		    box([4,1,1], anchor=top, $class="-");
-		}
+	    translated(31*y, [-1,1]/2) 
+	    translated(31*x, [-1,1]/2) 
+	    rod(d=3,h=7)
+	    align(top)
+	    differed("+","-")
+	    hulled("+")
+	    rod(d=6,h=1.5)
+	    align(top)
+	    rod(d=5,h=1)
+	    align(top)
+	    rotated(90*z, [0,1])
+	    box([4,1,1], anchor=top, $class="-");
 	}
+}
+</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor14.png)
 
