@@ -159,7 +159,6 @@ align(top)
 
 Stick a gear on top.
 
-
 <pre>
 box(42, $class="+")
 align(top)
@@ -168,8 +167,7 @@ align(top)
 	align(top)
 	rod(d=5, h=20)
 	align(top)
-	<b>
-	rod(d=15, h=8);
+	<b>rod(d=15, h=8);
 	</b>
 	translated(31*y, [-1,1]/2) 
 	translated(31*x, [-1,1]/2) 
@@ -199,8 +197,7 @@ align(top)
 	align(top)
 	rod(d=5, h=20)
 	align(top)
-	<b>
-	translate(2*up)
+	<b>translate(2*up)
 	differed("+","-")
 	rod(d=15, h=8, anchor=$outward)
 	rod(d=5, $class="-");
