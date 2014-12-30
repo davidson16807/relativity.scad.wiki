@@ -36,7 +36,7 @@ Classes will be familiar to anyone who's spent some time in html, css, or jquery
  
 ##Selectors
 
-Selectors are the means through which CSG operations specify class. Selectors are strings whose format is meant to resemble a subset of [http://www.w3schools.com/cssref/css_selectors.asp](CSS selector syntax). 
+Selectors are the means through which CSG operations specify class. Selectors are strings whose format is meant to resemble a subset of [CSS selector syntax](http://www.w3schools.com/cssref/css_selectors.asp). 
 
 As of version 2012.23, selectors support the following syntax:
 
