@@ -52,4 +52,4 @@ foo bar, baz boo | selects all primitives that contain "foo", "boo", and either 
 Note that syntax shown above may be subject to change. This is particularly the case where incongruencies exist with the CSS selector syntax.
 
 ###A note on selector tags
-The similarities in selectors between relativity and CSS might lead one to believe they can search for objects  in relativity with the help of selector tags such as "." or "#". While this is a really cool idea, it is currently unimplemented to avoid confusing users who are not familiar with CSS. I expect this will change if there turns out to be sufficient demand for selector tags. 
+The similarities between relativity and CSS might lead one to believe they can search for objects  in relativity with the help of selector tags such as "." or "#". While this is a really cool idea, it is currently unimplemented to avoid confusing users who are not familiar with CSS. I expect this will change if there turns out to be sufficient demand for selector tags. 
