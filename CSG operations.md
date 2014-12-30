@@ -17,19 +17,39 @@ CSG operations in relativity.scad follow the same naming convention that's used 
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/construct.png)
 
+An additional parameter, `unaffected`, specifies the class or classes that should be unaffected by the presence of negative space. By default, `unaffected` is set to any class that is not already covered under the `positive` or `negative` parameters.
+
 ##`hulled`
 
 `hulled()` takes a single argument expressing an object class. `hulled()` finds all primitives with that class and performs a hull operation over them.
 
 ##`intersected`
-`intersected()` takes a single argument expressing an object class. `intersected()` finds all primitives with that class and performs an intersection between them.
+`intersected()` takes two arguments expressing object class. `intersected()` finds all primitives with those classes and performs an intersection between them.
 
-##A note on classes
+An additional parameter, `unaffected`, specifies the class or classes that should render as if no intersection was applied. By default, `unaffected` is set to anything that is not covered by the `class1` or `class2` parameters.
 
-Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. Just like any other special variable, $class will be inherited from a parent unless explicitly stated otherwise.
+##Classes
+
+Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. By convention, compound words are "dash-delimited", however relativity.scad is able to support other conventions as well, including underscore_delimited and CamelCase class names. As with other special variable, $class will be inherited from a parent unless explicitly stated otherwise.
+
+Classes will be familiar to anyone who's spent some time in html, css, or jquery. On its own, a class doesn't affect the render in any way. It's only through modules like `differed()` that a class gets its meaning. 
  
-Classes will be something familiar to anyone who's spent some time in html, css, or jquery. on its own, a class doesn't affect the render in any way. It's only through modules like `differed()` that a class gets its meaning.
+##Selectors
 
-There is one big difference between classes in relativity.scad and jquery - class names in relativity.scad must be composed of only a single character. This is due to limitations within OpenSCAD concerning text processing. I expect this will change within later versions of OpenSCAD.
+Selectors are the means through which CSG operations specify class. Selectors are strings whose format is meant to resemble a subset of [http://www.w3schools.com/cssref/css_selectors.asp](CSS selector syntax). 
 
-Some people might also expect this means they can search for objects much like in jquery, using selector tags such as "." or "#". While this is a really cool idea, it is presently unimplemented. So far class selection is determined using OpenSCAD's built in `search()` function. This means you will have to watch out when targeting similarly named classes, e.g. "screwhead" will turn up as a result in a search for a class called "screw". 
+As of version 2012.23, selectors support the following syntax:
+
+Selector| Description | Comments
+--------- | -------------- | --------
+* | selects all primitives | 
+foo bar | selects all primitives where $class contains both "foo" and "bar" | in CSS, this expresses a parent relationship
+foo, bar | selects all primitives where $class contains *either* "foo" or "bar" | unlike CSS, a space is allowed between class names
+not(foo) | selects all primitives where $class does *not* container "foo" | 
+foo bar, baz boo | selects all primitives that contain "foo", "boo", and either "bar" or "baz" | note the operator precedence
+(foo bar), baz boo | selects all primitives that contain either "baz" or the combination of "foo", "boo", and "bar" | operator precedence is overridden by parentheses, unlike CSS
+
+Note that syntax shown above may be subject to change. This is particularly the case where incongruencies exist with the CSS selector syntax.
+
+###A note on selector tags
+The similarities in selectors between relativity and CSS might lead one to believe they can search for objects  in relativity with the help of selector tags such as "." or "#". While this is a really cool idea, it is currently unimplemented to avoid confusing users who are not familiar with CSS. I expect this will change if there turns out to be sufficient demand for selector tags. 
