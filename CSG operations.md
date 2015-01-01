@@ -4,7 +4,7 @@ Enter the CSG operations.
 
 CSG operations in relativity.scad follow the same naming convention that's used throughout the library - take the name of the built in module and use the past tense to find the equivalent in relativity.scad. All CSG operations work by specifying the classes of objects on which they should operate. Object class is assigned through a special variable, `$class`. Classes should be a familiar concept to anyone who's spent some time in html, css, jquery, etc.
 
-##`differed`
+##differed
 
 `differed()` takes two arguments: the first argument gives the class name for objects representing positive space, the second argument gives the class name for objects representing negative space. 
 
@@ -19,11 +19,11 @@ CSG operations in relativity.scad follow the same naming convention that's used 
 
 An additional parameter, `unaffected`, specifies the class or classes that should be unaffected by the presence of negative space. By default, `unaffected` is set to any class that is not already covered under the `positive` or `negative` parameters.
 
-##`hulled`
+##hulled
 
 `hulled()` takes a single argument expressing an object class. `hulled()` finds all primitives with that class and performs a hull operation over them.
 
-##`intersected`
+##intersected
 `intersected()` takes two arguments expressing object class. `intersected()` finds all primitives with those classes and performs an intersection between them.
 
 An additional parameter, `unaffected`, specifies the class or classes that should render as if no intersection was applied. By default, `unaffected` is set to anything that is not covered by the `class1` or `class2` parameters.
@@ -51,5 +51,5 @@ foo bar, baz boo | selects all primitives that contain "foo", "boo", and either 
 
 Note that syntax shown above may be subject to change. This is particularly the case where incongruencies exist with the CSS selector syntax.
 
-###A note on selector tags
+####A note on selector tags
 The similarities between relativity and CSS might lead one to believe they can search for objects  in relativity with the help of selector tags such as "." or "#". While this is a really cool idea, it is currently unimplemented to avoid confusing users who are not familiar with CSS. I expect this will change if there turns out to be sufficient demand for selector tags. 
