@@ -149,7 +149,7 @@ The [[tree demo]] provides a good example for the `parent()` and `$parent_size` 
 
 ### CSG
 
-Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures, where geometric primitives nest inside one another. The library borrows heavily from web development technologies like [jQuery](http://jquery.com/) to help you manipulate these structures. Object manipulation is done by specifying the class of object on which you want to perform an operation. There are [[several functions|CSG-operations]] available:
+Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures, where geometric primitives nest inside one another. The library borrows heavily from web development technologies like [jQuery](http://jquery.com/) to help you manipulate these structures. Object manipulation is done by specifying the class of object on which you want to perform an operation. There are [[several functions|CSG-operations]] that expose this behavior:
 
 Module | Description
 --------- | --------------
