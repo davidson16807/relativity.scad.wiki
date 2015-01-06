@@ -149,23 +149,18 @@ The [[tree demo]] provides a good example for the `parent()` and `$parent_size` 
 
 ### CSG
 
-Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures formed from nested primitives. The library borrows heavily from web development frameworks like [jQuery](http://jquery.com/) to help you manipulate these structures.
+Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures, where geometric primitives nest inside one another. The library borrows heavily from web development technologies like [jQuery](http://jquery.com/) to help you manipulate these structures. This is done by specifying the class of object on which you want to perform an operation. There are [[several functions|CSG-operations]] available:
 
 Module | Description
 --------- | --------------
-[[differed|CSG-operations#differed]] | 
-[[hulled|CSG-operations#hulled]] |  
-[[intersected|CSG-operations#intersected]] |  
-[[show|CSG-operations#show]] |  
-[[hide|CSG-operations#hide]] |  
-
-as well as functions relevant to generating repeated patterns:
-
-Module | Description
---------- | --------------
-[[mirrored]] | form bilaterally symmetric objects using the mirror() function 
-[[rotated]] | form radially symmetric objects by repeated calls to rotate() 
-[[translated]] | form repeating patterns by repeated calls to translate() 
+[[differed|CSG-operations#differed]] | performs difference() between two object classes
+[[hulled|CSG-operations#hulled]] |  performs hull() on all objects of a class
+[[intersected|CSG-operations#intersected]] |  performs intersection() between two object classes
+[[show|CSG-operations#show]] |  shows only objects of a given class
+[[hide|CSG-operations#hide]] |  hides all objects of a given class
+[[mirrored]] | forms bilaterally symmetric objects using the mirror() function 
+[[rotated]] | forms radially symmetric objects by repeated calls to rotate() 
+[[translated]] | forms repeating patterns by repeated calls to translate() 
 
 ### Demos
 
