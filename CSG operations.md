@@ -6,6 +6,8 @@ CSG operations in relativity.scad follow the same naming convention that's used 
 
 ##differed
 
+    differed(positive, negative, unaffected=undef)
+
 `differed()` takes two arguments: the first argument gives the class name for objects representing positive space, the second argument gives the class name for objects representing negative space. 
 
 `differed()` is best demonstrated by example:
@@ -19,15 +21,46 @@ CSG operations in relativity.scad follow the same naming convention that's used 
 
 An additional parameter, `unaffected`, specifies the class or classes that should be unaffected by the presence of negative space. By default, `unaffected` is set to any class that is not already covered under the `positive` or `negative` parameters.
 
+In essence, `differed()` can be thought of as follows:
+
+	module differed(positive, negative, unaffected){
+		difference(){
+			show(positive)
+				children();
+			show(negative)
+				children();
+		}
+		show(unaffected)
+			children();
+	}
+
 ##hulled
 
-`hulled()` takes a single argument expressing an object class. `hulled()` finds all primitives with that class and performs a hull operation over them.
+    hulled(class="*")
+
+`hulled()` takes a single argument expressing an object class. `hulled()` finds all primitives with that class and performs a hull operation over them. Everything not specified by the `class` selector is left untouched.
 
 ##intersected
+
+    intersected(class1, class2, unaffected=undef)
+
 `intersected()` takes two arguments expressing object class. `intersected()` finds all primitives with those classes and performs an intersection between them.
 
 An additional parameter, `unaffected`, specifies the class or classes that should render as if no intersection was applied. By default, `unaffected` is set to anything that is not covered by the `class1` or `class2` parameters.
 
+##show
+
+    show(class)
+
+`show()` will exclusively render primitives that match the class selector you provide. 
+ 
+ 
+##hide
+
+    hide(class)
+
+`hide()` will exclusively render primitives that do *not* match the class selector you provide. 
+ 
 ##Classes
 
 Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. By convention, compound words are "dash-delimited", however relativity.scad is able to support other conventions as well, including underscore_delimited and CamelCase class names. As with other special variable, $class will be inherited from a parent unless explicitly stated otherwise.
