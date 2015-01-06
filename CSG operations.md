@@ -40,6 +40,17 @@ In essence, `differed()` can be thought of as follows:
 
 `hulled()` takes a single argument expressing an object class. `hulled()` finds all primitives with that class and performs a hull operation over them. Everything not specified by the `class` selector is left untouched.
 
+In essence, `hulled()` can be thought of as follows:
+
+	module hulled(class){
+		hull()
+		show(class)
+		children();
+
+		hide(class)
+		children();
+	}
+
 ##intersected
 
     intersected(class1, class2, unaffected=undef)
@@ -82,7 +93,7 @@ not(foo) | selects all primitives where $class does *not* container "foo" |
 foo bar, baz boo | selects all primitives that contain "foo", "boo", and either "bar" or "baz" | note the operator precedence
 (foo bar), baz boo | selects all primitives that contain either "baz" or the combination of "foo", "boo", and "bar" | operator precedence is overridden by parentheses, unlike CSS
 
-Note that syntax shown above may be subject to change. This is particularly the case where incongruencies exist with the CSS selector syntax.
+Note that syntax shown above may be subject to change. This is particularly the case where incongruities exist with the CSS selector syntax.
 
 ####A note on selector tags
 The similarities between relativity and CSS might lead one to believe they can search for objects  in relativity with the help of selector tags such as "." or "#". While this is a really cool idea, it is currently unimplemented to avoid confusing users who are not familiar with CSS. I expect this will change if there turns out to be sufficient demand for selector tags. 
