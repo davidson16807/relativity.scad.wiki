@@ -147,18 +147,17 @@ In the examples above, we often create a child object that has the same shape as
 
 The [[tree demo]] provides a good example for the `parent()` and `$parent_size` functionality.
 
-### Miscellaneous
+### CSG
 
-The library also provides a number of helper functions relevant to generating printable models
+Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures formed from nested primitives. The library borrows heavily from web development frameworks like [jQuery](http://jquery.com/) to help you manipulate these structures.
 
 Module | Description
 --------- | --------------
-[[construct]] | extends `union()` to consider positive and negative spaces
-[[slice]] | returns a 3d slice of the object with a given height 
-[[bed]] | projects an object and extrudes a 3d object from it; good for making printable beds 
-[[mill]] | like `difference()`, but removes any overhang that may obstruct attempts to mill or print an object 
-[[bridge]] | like `hull()`, but excludes the hulls for individual child objects to allow combining detailed geometries 
-[[bridged]] | variant of `bridge()` that includes child objects in the result 
+[[differed|CSG-operations#differed]] | 
+[[hulled|CSG-operations#hulled]] |  
+[[intersected|CSG-operations#intersected]] |  
+[[show|CSG-operations#show]] |  
+[[hide|CSG-operations#hide]] |  
 
 as well as functions relevant to generating repeated patterns:
 
