@@ -1,6 +1,7 @@
-`rod` is intended as a replacement for the `cylinder` module. 
 
-    module rod(size, h, d, r, anchor=$inward)
+    rod(size, h, d, r, orientation=z, anchor=$inward)
+
+`rod` is intended as a replacement for the `cylinder` module. 
 
 parameters `h`, `d`, and `r` are equivalent to their counterparts within the `cylinder` module. Cylinder also offers an additional parameter, `size` that operates much like the `size` parameter of the `box` module - `size.x` and `size.y` define diameters along the x and y axes, and `size.z` defines the height. This is done in order to standardize parameters across the relativity.scad primitives. 
 
