@@ -61,7 +61,7 @@ align(top)
 Add some screw slots, too. Here we need to perform a difference, but we can't just call `difference` because the screw slots are going to be the children of the screw heads. Instead, we'll assign the screw slots as negative space and use relativity's [[CSG operations]] to take the difference between positive and negative spaces.
 
 <pre>
-box(42, $class="+")
+box(42, $class="positive")
 align(top)
 {
 	rod(d=22,h=10);
@@ -70,10 +70,10 @@ align(top)
 	translated(31*x, [-1,1]/2) 
 	rod(d=3,h=7)
 	align(top)
-	differed("+","-")
+	differed("negative", "positive")
 	rod(d=6,h=2)
 	<b>align(top)
-	box([4,1,1], anchor=top, $class="-");</b>
+	box([4,1,1], anchor=top, $class="negative");</b>
 }
 </pre>
 
@@ -82,7 +82,7 @@ align(top)
 Let's make it a Philip's screw. We'll use `rotated` to take the slot above and apply it in two different directions.
 
 <pre>
-box(42, $class="+")
+box(42, $class="positive")
 align(top)
 {
 	rod(d=22,h=10);
@@ -91,20 +91,20 @@ align(top)
 	translated(31*x, [-1,1]/2) 
 	rod(d=3,h=7)
 	align(top)
-	differed("+","-")
+	differed("negative", "positive")
 	rod(d=6,h=2)
 	align(top)
 	<b>rotated(90*z, [0,1])</b>
-	box([4,1,1], anchor=top, $class="-");
+	box([4,1,1], anchor=top, $class="negative");
 }
 </pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor7.png)
 
-Round out the screw heads. We'll split the screw head into two cylinders of different size, then use `hulled("+")` to take the hull on just the positive space. 
+Round out the screw heads. We'll split the screw head into two cylinders of different size, then use `hulled("positive")` to take the hull on just the positive space. 
 
 <pre>
-box(42, $class="+")
+box(42, $class="positive")
 align(top)
 {
 	rod(d=22,h=10);
@@ -113,16 +113,16 @@ align(top)
 	translated(31*x, [-1,1]/2) 
 	rod(d=3,h=7)
 	align(top)
-	differed("+","-")
+	differed("negative", "positive")
 	<b>
-	hulled("+")
+	hulled("positive")
 	rod(d=6,h=1.5)
 	align(top)
 	rod(d=5,h=1)
 	</b>
 	align(top)
 	rotated(90*z, [0,1])
-	box([4,1,1], anchor=top, $class="-");
+	box([4,1,1], anchor=top, $class="negative");
 }
 </pre>
 
@@ -133,7 +133,7 @@ align(top)
 Still not enough detail? Let's flesh out the rotor. Shorten the cylinder we modeled for the gear clearance and add a 5mm rotor shaft. 
 
 <pre>
-box(42, $class="+")
+box(42, $class="positive")
 align(top)
 {
 	<b>rod(d=22,h=1)
@@ -144,14 +144,14 @@ align(top)
 	translated(31*x, [-1,1]/2) 
 	rod(d=3,h=7)
 	align(top)
-	differed("+","-")
-	hulled("+")
+	differed("negative", "positive")
+	hulled("positive")
 	rod(d=6,h=1.5)
 	align(top)
 	rod(d=5,h=1)
 	align(top)
 	rotated(90*z, [0,1])
-	box([4,1,1], anchor=top, $class="-");
+	box([4,1,1], anchor=top, $class="negative");
 }
 </pre>
 
@@ -160,7 +160,7 @@ align(top)
 Stick a gear on top.
 
 <pre>
-box(42, $class="+")
+box(42, $class="positive")
 align(top)
 {
 	rod(d=22,h=1)
@@ -173,14 +173,14 @@ align(top)
 	translated(31*x, [-1,1]/2) 
 	rod(d=3,h=7)
 	align(top)
-	differed("+","-")
-	hulled("+")
+	differed("negative", "positive")
+	hulled("positive")
 	rod(d=6,h=1.5)
 	align(top)
 	rod(d=5,h=1)
 	align(top)
 	rotated(90*z, [0,1])
-	box([4,1,1], anchor=top, $class="-");
+	box([4,1,1], anchor=top, $class="negative");
 }
 </pre>
 
@@ -190,7 +190,7 @@ align(top)
 Drill a hole in the gear and slide the shaft through it
 
 <pre>
-box(42, $class="+")
+box(42, $class="positive")
 align(top)
 {
 	rod(d=22,h=1)
@@ -198,22 +198,22 @@ align(top)
 	rod(d=5, h=20)
 	align(top)
 	<b>translate(2*up)
-	differed("+","-")
+	differed("negative", "positive")
 	rod(d=15, h=8, anchor=$outward)
-	rod(d=5, $class="-");
+	rod(d=5, $class="negative");
 	</b>
 	translated(31*y, [-1,1]/2) 
 	translated(31*x, [-1,1]/2) 
 	rod(d=3,h=7)
 	align(top)
-	differed("+","-")
-	hulled("+")
+	differed("negative", "positive")
+	hulled("positive")
 	rod(d=6,h=1.5)
 	align(top)
 	rod(d=5,h=1)
 	align(top)
 	rotated(90*z, [0,1])
-	box([4,1,1], anchor=top, $class="-");
+	box([4,1,1], anchor=top, $class="negative");
 }
 </pre>
 
@@ -222,7 +222,7 @@ align(top)
 Now add some gear teeth and a belt catch
 
 <pre>
-box(42, $class="+")
+box(42, $class="positive")
 align(top)
 {
 	rod(d=22,h=1)
@@ -230,9 +230,9 @@ align(top)
 	rod(d=5, h=10)
 	align(top)
 	translate(2*up)
-	differed("+","-")
+	differed("negative", "positive")
 	rod(d=15, h=8, anchor=$outward){
-		rod(d=5, $class="-");
+		rod(d=5, $class="negative");
 		<b>
 		align(bottom)
 		rod(d=17, h=1);
@@ -240,7 +240,7 @@ align(top)
 		rotated(360/20*z, [1:20])
 		align(x)
 		align(bottom)
-		rod(d=1.75, anchor=$outward, $class="-");
+		rod(d=1.75, anchor=$outward, $class="negative");
 		</b>
 	}
 	
@@ -248,14 +248,14 @@ align(top)
 	translated(31*x, [-1,1]/2) 
 	rod(d=3,h=7)
 	align(top)
-	differed("+","-")
-	hulled("+")
+	differed("negative", "positive")
+	hulled("positive")
 	rod(d=6,h=1.5)
 	align(top)
 	rod(d=5,h=1)
 	align(top)
 	rotated(90*z, [0,1])
-	box([4,1,1], anchor=top, $class="-");
+	box([4,1,1], anchor=top, $class="negative");
 }
 </pre>
 
@@ -266,20 +266,20 @@ align(top)
 Some models have a shallow well around the rotor. Let's draw that!
 
 <pre>
-differed("+","-")
-box(42, $class="+")
+differed("negative", "positive")
+box(42, $class="positive")
 align(top)
 {
-	<b>rod(d=35,h=0.25, anchor=$outward, $class="-")
+	<b>rod(d=35,h=0.25, anchor=$outward, $class="negative")
 	align(bottom)
-	rod(d=22,h=2, anchor=$outward, $class="+")</b>
+	rod(d=22,h=2, anchor=$outward, $class="positive")</b>
 	align(top)
 	rod(d=5, h=10)
 	align(top)
 	translate(2*up)
-	differed("+","-")
+	differed("negative", "positive")
 	rod(d=15, h=8, anchor=$outward){
-		rod(d=5, $class="-");
+		rod(d=5, $class="negative");
     
 		align(bottom)
 		rod(d=17, h=1);
@@ -287,21 +287,21 @@ align(top)
 		rotated(360/20*z, [1:20])
 		align(x)
 		align(bottom)
-		rod(d=1.75, anchor=$outward, $class="-");
+		rod(d=1.75, anchor=$outward, $class="negative");
 	}
 	
 	translated(31*y, [-1,1]/2) 
 	translated(31*x, [-1,1]/2) 
 	rod(d=3,h=7)
 	align(top)
-	differed("+","-")
-	hulled("+")
+	differed("negative", "positive")
+	hulled("positive")
 	rod(d=6,h=1.5)
 	align(top)
 	rod(d=5,h=1)
 	align(top)
 	rotated(90*z, [0,1])
-	box([4,1,1], anchor=top, $class="-");
+	box([4,1,1], anchor=top, $class="negative");
 }
 </pre>
 
@@ -310,28 +310,28 @@ align(top)
 Other models have a chamfer on their sides, so we'll add that too.
 
 <pre>
-differed("+","-")
-box(42, $class="+"){
+differed("negative", "positive")
+box(42, $class="positive"){
 	<b>
 	align([-y,y])
 	align([-x,x])
 	rotate(45*z)
-	box([5,5,indeterminate], $class="-", anchor=center)
+	box([5,5,indeterminate], $class="negative", anchor=center)
 	box([10,10,20], anchor=center);
 	</b>
 	align(top)
 	{
 
-	    rod(d=35,h=0.25, anchor=$outward, $class="-")
+	    rod(d=35,h=0.25, anchor=$outward, $class="negative")
 	    align(bottom)
-	    rod(d=22,h=2, anchor=$outward, $class="+")
+	    rod(d=22,h=2, anchor=$outward, $class="positive")
 	    align(top)
 	    rod(d=5, h=10)
 	    align(top)
 	    translate(2*up)
-	    differed("+","-")
+	    differed("negative", "positive")
 	    rod(d=15, h=8, anchor=$outward){
-		rod(d=5, $class="-");
+		rod(d=5, $class="negative");
 
 		align(bottom)
 		rod(d=17, h=1);
@@ -339,21 +339,21 @@ box(42, $class="+"){
 		rotated(360/20*z, [1:20])
 		align(x)
 		align(bottom)
-		rod(d=1.75, anchor=$outward, $class="-");
+		rod(d=1.75, anchor=$outward, $class="negative");
 	    }
 
 	    translated(31*y, [-1,1]/2) 
 	    translated(31*x, [-1,1]/2) 
 	    rod(d=3,h=7)
 	    align(top)
-	    differed("+","-")
-	    hulled("+")
+	    differed("negative", "positive")
+	    hulled("positive")
 	    rod(d=6,h=1.5)
 	    align(top)
 	    rod(d=5,h=1)
 	    align(top)
 	    rotated(90*z, [0,1])
-	    box([4,1,1], anchor=top, $class="-");
+	    box([4,1,1], anchor=top, $class="negative");
 	}
 }
 </pre>
