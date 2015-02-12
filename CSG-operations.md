@@ -108,9 +108,15 @@ When then invoke the newly created module, passing it children. For each child w
 	        rod(d=10,h=10, $class="wrapper");
 	}
 
-In this example we've created a mount for our motor. The [[Motor Mount]] tutorial provides an in-depth version of this example.
+In this example we've created a mount for our motor module. The [[Motor Mount]] tutorial provides an in-depth version of this example.
 
-`attach()` works by selectively displaying its children, showing child modules only when the parent of `attach()` matches a given selector. In short, `attach("foo")` is equivalent to `show("foo *")`.
+`attach()` works by selectively displaying its children, showing child modules only when the parent of `attach()` matches a given selector. In short, this:
+
+    attach("foo")
+
+is equivalent to this:
+
+    show("foo *")
 
 ##Classes
 
