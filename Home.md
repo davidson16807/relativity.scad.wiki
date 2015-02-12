@@ -166,7 +166,7 @@ Module | Description
 ### Demos
 
 * [[Stepper Motor]]
-* [[Smartrap Motor Mount]]
+* [[Motor Mount]]
 * [[Flower]]
 * [[Tree|tree demo]]
 * [[Centipede]]
