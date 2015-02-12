@@ -2,7 +2,9 @@ relativity.scad uses parent-child relationships to express alignments between ob
 
 Enter the CSG operations. 
 
-CSG operations in relativity.scad follow the same naming convention that's used throughout the library - take the name of the built in module and use the past tense to find the equivalent in relativity.scad. All CSG operations work by specifying the classes of objects on which they should operate. Object class is assigned through a special variable, `$class`. Classes should be a familiar concept to anyone who's spent some time in html, css, jquery, etc.
+CSG operations in relativity.scad follow the same naming convention that's used throughout the library - take the name of the built in module and use the past tense to find the equivalent in relativity.scad. As an example, the `differed()` function is a stand in for `difference` in vanilla OpenSCAD. 
+
+All CSG operations work by specifying the class of objects on which they should operate. Object class is assigned through a special variable, `$class`. Classes should be a familiar concept to anyone who's spent some time in html, css, jquery, etc., but if they aren't, no worries - just read on.
 
 ##differed
 
@@ -76,22 +78,24 @@ An additional parameter, `unaffected`, specifies the class or classes that shoul
 
 Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. By convention, compound words are "dash-delimited", however relativity.scad is able to support other conventions as well, including underscore_delimited and CamelCase class names. As with other special variable, $class will be inherited from a parent unless explicitly stated otherwise.
 
-Classes will be familiar to anyone who's spent some time in html, css, or jquery. On its own, a class doesn't affect the render in any way. It's only through modules like `differed()` that a class gets its meaning. 
+On its own, a class doesn't affect the render in any way. It's only through modules like `differed()` that a class gets its meaning. 
  
 ##Selectors
 
 Selectors are the means through which CSG operations specify class. Selectors are strings whose format is meant to resemble a subset of [CSS selector syntax](http://www.w3schools.com/cssref/css_selectors.asp). 
 
-As of version 2012.23, selectors support the following syntax:
+As of version 2015.02.12, selectors support the following syntax:
 
 Selector| Description | Comments
 --------- | -------------- | --------
 * | selects all primitives | 
-foo bar | selects all primitives where $class contains both "foo" and "bar" | in CSS, this expresses a parent relationship
-foo, bar | selects all primitives where $class contains *either* "foo" or "bar" | unlike CSS, a space is allowed between class names
-not(foo) | selects all primitives where $class does *not* container "foo" | 
-foo bar, baz boo | selects all primitives that contain "foo", "boo", and either "bar" or "baz" | note the operator precedence
-(foo bar), baz boo | selects all primitives that contain either "baz" or the combination of "foo", "boo", and "bar" | operator precedence is overridden by parentheses, unlike CSS
+foo,bar | Selects all primitives of class "foo" or "bar" | note the lack of whitespace
+foo.bar | Selects all primitives of class "foo" or "bar" | this differs from CSS, where "." indicates a class selector as opposed to id or tag selector
+foo bar | Selects all primitives of class "bar" with any ancestor of class "foo" | 
+foo>bar | Selects all primitives of class "bar" whose parent is of class "foo" | 
+not(foo) | Selects all primitives where $class does *not* contain "foo" | 
+foo bar,baz boo | Selects primitives with ancestor of class "foo". Selected primitives are either of class "bar", or are of class "boo" while also having an ancestor of class "baz" | Note how operators are applied - operators are applied left to right. There is no order of operation.
+(foo bar),baz boo | Selects two types of primitives. The first type is of class "bar" with ancestor of class "foo". The second type is of class "foo" with ancestor of class "baz". | Normal operator precedence is overridden by parentheses, unlike CSS
 
 Note that syntax shown above may be subject to change. This is particularly the case where incongruities exist with the CSS selector syntax.
 
