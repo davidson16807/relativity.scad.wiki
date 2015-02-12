@@ -72,11 +72,11 @@ An additional parameter, `unaffected`, specifies the class or classes that shoul
 
     hide(class)
 
-`hide()` will exclusively render primitives that do *not* match the class selector you provide. 
+`hide()` will exclusively render primitives that do *not* match the class selector you provide. Its implementation is complementary to `show()` - `show("not(foo)")` is functionally equivalent to hide("foo").
 
 ##attach
  
-    attach(class)
+    attach(to)
  
 New to version 2015.02.14. `attach()` is just an all-around neat function. `attach()` enables you to create a module with multiple references to the `children()` operator. When it comes time to invoke the module, you can pick and choose which of these references will handle the child modules you pass to it. 
 
