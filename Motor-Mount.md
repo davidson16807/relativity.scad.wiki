@@ -1,6 +1,6 @@
 Version 2015.02.14 introduces a neat little module called `attach()`. `attach()` enables you to create a module with multiple references to the `children()` operator. When it comes time to invoke the module, you can pick and choose which of these references will handle the child modules you pass to it. 
 
-This might be easier to understand with an example. Let's take the [motor demo](https://github.com/davidson16807/relativity.scad/wiki/Stepper-Motor), for instance :
+This might be easier to understand with an example. Let's look at that [motor](https://github.com/davidson16807/relativity.scad/wiki/Stepper-Motor) we created earlier :
 
 	box(42)
 	align(top)
