@@ -158,6 +158,7 @@ Module | Description
 [[intersected|CSG-operations#intersected]] |  performs intersection() between two object classes
 [[show|CSG-operations#show]] |  shows only objects of a given class
 [[hide|CSG-operations#hide]] |  hides all objects of a given class
+[[attach|CSG-operations#attach]] |  attaches child module to a specific location within its parent
 [[mirrored]] | forms bilaterally symmetric objects using the mirror() function 
 [[rotated]] | forms radially symmetric objects by repeated calls to rotate() 
 [[translated]] | forms repeating patterns by repeated calls to translate() 
