@@ -60,7 +60,25 @@ When we invoke the `motor()` module, we'll include the wrappers as child modules
 	        rod(d=10,h=10, $class="wrapper");
 	}
 
-Neat, but how does it work? Well, when you execute the code above, every child module that is supply to motor() module upon invocation gets inserted into every instance of the `children()` operator inside the module. All attach() does is filter which child should render in a particular location. It does this by checking the the classes assigned to the child's parent location. 
+Neat, but how does it work? Well, when you execute the code above, every child module that is supply to motor() module upon invocation gets inserted into every instance of the `children()` operator inside the module. Without `attach()`, our code is effectively rending this:
+	
+	box(42, $class="motor")
+	align(top)
+	{
+	    rod(d=22,h=10, $class="motor rotor"){
+		rod(d=30,h=10, $class="wrapper");
+		rod(d=10,h=10, $class="wrapper");
+	    }
+	    
+	    translated(31*y, [-1,1]/2) 
+	    translated(31*x, [-1,1]/2) 
+	    rod(d=3,h=10, $class="motor screw"){
+		rod(d=30,h=10, $class="wrapper");
+		rod(d=10,h=10, $class="wrapper");
+	    }
+	}}
+
+All attach() does is filter which child should render where. It does this by checking its parent's class. If the parent's class matches the selector, then `attach()` renders its children.
 
 In other words, the above code could be rewritten as follows:
 
