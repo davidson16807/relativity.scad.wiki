@@ -14,9 +14,9 @@ All CSG operations work by specifying the class of objects on which they should 
 
 `differed()` is best demonstrated by example:
 
-    differed("positive space", "negative space"){
-        box(50, $class="positive space")
-            rod(d=30, h=60, $class="negative space");
+    differed("positive", "negative"){
+        box(50, $class="positive")
+            rod(d=30, h=60, $class="negative");
     }
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/construct.png)
@@ -73,10 +73,77 @@ An additional parameter, `unaffected`, specifies the class or classes that shoul
     hide(class)
 
 `hide()` will exclusively render primitives that do *not* match the class selector you provide. 
+
+##attach
  
+    attach(class)
+ 
+New to version 2015.02.14. `attach()` is just an all-around neat function. `attach()` enables you to create a module with multiple references to the `children()` operator. When it comes time to invoke the module, you can pick and choose which of these references will handle the child modules you pass to it. 
+
+This might be easier to understand with an example. Let's take the [motor demo] (https://github.com/davidson16807/relativity.scad/wiki/Stepper-Motor)for instance :
+
+	box(42)
+	align(top)
+	{
+	    rod(d=22,h=10);
+	    
+	    translated(31*y, [-1,1]/2) 
+	    translated(31*x, [-1,1]/2) 
+	    rod(d=3,h=7);
+	}
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor4.png)
+
+What if we want to make a motor mount? One way we can do it is to wrap some material around the screws and rotor. We'll take the hull of the wrappers then subtract out some space for the motors, like so: 
+ 
+	differed("motor")
+	hulled("wrapper")
+	box(42, $class="motor")
+	align(top)
+	{
+	    rod(d=22,h=10)
+	    rod(d=30,h=10, $class="wrapper");
+	    
+	    translated(31*y, [-1,1]/2) 
+	    translated(31*x, [-1,1]/2) 
+	    rod(d=3,h=10)
+	    rod(d=10,h=10, $class="wrapper");
+	}
+
+But now the motor and the mount are mixed in with one another. What if we want to keep them separate? 
+
+Enter `attach()`. First we'll setup a module that just contains parts for the motor. We'll include the `children()` operator where we think we'll want other parts to interface with the design.
+
+	module motor(){
+		box(42, $class="motor")
+		align(top)
+		{
+		    rod(d=22,h=10, $class="motor rotor")
+		    children();
+		    
+		    translated(31*y, [-1,1]/2) 
+		    translated(31*x, [-1,1]/2) 
+		    rod(d=3,h=10, $class="motor screw")
+		    children();
+		}
+	}
+
+When we invoke the `motor()` module, we'll include the wrappers as child modules, then perform `differed()` and `hulled()` as we did before.
+
+	differed("motor")
+	hulled("wrapper")
+	motor(){
+		attach("rotor")
+		rod(d=30,h=10, $class="wrapper");
+		
+		attach("screw")
+	        rod(d=10,h=10, $class="wrapper");
+	}
+
+
 ##Classes
 
-Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. By convention, compound words are "dash-delimited", however relativity.scad is able to support other conventions as well, including underscore_delimited and CamelCase class names. As with other special variable, $class will be inherited from a parent unless explicitly stated otherwise.
+Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. By convention, compound words are "dash-delimited", however relativity.scad is able to support other conventions as well, including "underscore_delimited" and "CamelCase" class names. As with other special variable, $class will be inherited from a parent unless explicitly stated otherwise.
 
 On its own, a class doesn't affect the render in any way. It's only through modules like `differed()` that a class gets its meaning. 
  
@@ -84,13 +151,13 @@ On its own, a class doesn't affect the render in any way. It's only through modu
 
 Selectors are the means through which CSG operations specify class. Selectors are strings whose format is meant to resemble a subset of [CSS selector syntax](http://www.w3schools.com/cssref/css_selectors.asp). 
 
-As of version 2015.02.12, selectors support the following syntax:
+As of version 2015.02.14, selectors support the following syntax:
 
 Selector| Description | Comments
 --------- | -------------- | --------
 * | selects all primitives | 
 foo,bar | Selects all primitives of class "foo" or "bar" | note the lack of whitespace
-foo.bar | Selects all primitives of class "foo" or "bar" | this differs from CSS, where "." indicates a class selector as opposed to id or tag selector
+foo.bar | Selects all primitives both of class "foo" and "bar" | this differs from CSS, where "." indicates a selection based on class
 foo bar | Selects all primitives of class "bar" with any ancestor of class "foo" | 
 foo>bar | Selects all primitives of class "bar" whose parent is of class "foo" | 
 not(foo) | Selects all primitives where $class does *not* contain "foo" | 
@@ -100,4 +167,4 @@ foo bar,baz boo | Selects primitives with ancestor of class "foo". Selected prim
 Note that syntax shown above may be subject to change. This is particularly the case where incongruities exist with the CSS selector syntax.
 
 ####A note on selector tags
-The similarities between relativity and CSS might lead one to believe they can search for objects  in relativity with the help of selector tags such as "." or "#". While this is a really cool idea, it is currently unimplemented to avoid confusing users who are not familiar with CSS. I expect this will change if there turns out to be sufficient demand for selector tags. 
+The similarities between relativity and CSS might lead one to believe they can search for objects  in relativity with the help of selector tags such as "." or "#". While this is a really cool idea, it is currently unimplemented to avoid confusing users who are not familiar with CSS. I expect this will change if there turns out to be sufficient demand for this feature. 
