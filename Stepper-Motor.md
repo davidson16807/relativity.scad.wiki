@@ -361,3 +361,5 @@ box(42, $class="positive"){
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor14.png)
 
 And there we have it - a finely detailed motor in under 50 lines of code.
+
+Oh, you want more? Why not [[make a motor mount|Motor Mount]]?
