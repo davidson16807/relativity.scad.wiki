@@ -66,15 +66,15 @@ Neat, but how does it work? Well, when you execute the code above, every child m
 	align(top)
 	{
 	    rod(d=22,h=10, $class="motor rotor"){
-		rod(d=30,h=10, $class="wrapper");
-		rod(d=10,h=10, $class="wrapper");
+	        rod(d=30,h=10, $class="wrapper");
+	        rod(d=10,h=10, $class="wrapper");
 	    }
 	    
 	    translated(31*y, [-1,1]/2) 
 	    translated(31*x, [-1,1]/2) 
 	    rod(d=3,h=10, $class="motor screw"){
-		rod(d=30,h=10, $class="wrapper");
-		rod(d=10,h=10, $class="wrapper");
+	        rod(d=30,h=10, $class="wrapper");
+	        rod(d=10,h=10, $class="wrapper");
 	    }
 	}}
 
