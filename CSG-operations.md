@@ -78,9 +78,9 @@ An additional parameter, `unaffected`, specifies the class or classes that shoul
  
     attach(to)
  
-New to version 2015.02.14. `attach()` is just an all-around neat function. `attach()` enables you to create a module with multiple references to the `children()` operator. When it comes time to invoke the module, you can pick and choose which of these references will handle the child modules you pass to it. 
+New to version 2015.02.14. `attach()` is just an all-around neat function. `attach()` enables you to create a module with multiple references to the `children()` operator. When it comes time to invoke the module, you can pick and choose which of these references will handle the child modules you pass. 
 
-This can be clarified with an example. First, we set up a module that invokes the `children()` operator at multiple locations:
+This can be clarified with an example. First, we set up a module that invokes the `children()` operator at multiple locations. Each invocation has its own value for $class:
 
 	module motor(){
 		box(42, $class="motor")
@@ -96,7 +96,7 @@ This can be clarified with an example. First, we set up a module that invokes th
 		}
 	}
 
-When then invoke the newly created module, passing it children. For each child we invoke the `attach()` module with a selector, indicating where we wish to place the child inside its parent. 
+We then invoke the newly created module, passing it children. For each child, we invoke the `attach()` module with a selector. This indicates where we wish to place the child. 
 
 	differed("motor")
 	hulled("wrapper")
@@ -105,7 +105,7 @@ When then invoke the newly created module, passing it children. For each child w
 		rod(d=30,h=10, $class="wrapper");
 		
 		attach("screw")
-	        rod(d=10,h=10, $class="wrapper");
+		rod(d=10,h=10, $class="wrapper");
 	}
 
 In this example we've created a mount for our motor module. The [[Motor Mount]] tutorial provides an in-depth version of this example.
