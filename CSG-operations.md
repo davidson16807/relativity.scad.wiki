@@ -83,22 +83,22 @@ New to version 2015.02.14. `attach()` is just an all-around neat function. `atta
 This can be clarified with an example. First, we set up a module that invokes the `children()` operator at multiple locations. Each invocation has its own value for $class:
 
 	module motor(){
-		box(42, $class="motor")
+		box(42, $class="stator")
 		align(top)
 		{
-		    rod(d=22,h=10, $class="motor rotor")
+		    rod(d=22,h=10, $class="rotor")
 		    children();
 		    
 		    translated(31*y, [-1,1]/2) 
 		    translated(31*x, [-1,1]/2) 
-		    rod(d=3,h=10, $class="motor screw")
+		    rod(d=3,h=10, $class="screw")
 		    children();
 		}
 	}
 
 We then invoke the newly created module, passing it children. For each child, we invoke the `attach()` module with a selector. This indicates where we wish to place the child. 
 
-	differed("motor")
+	differed("not(wrapper)")
 	hulled("wrapper")
 	motor(){
 		attach("rotor")
