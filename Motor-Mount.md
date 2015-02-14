@@ -51,10 +51,10 @@ Enter `attach()`. First we'll setup a module that just contains parts for the mo
 When we invoke the `motor()` module, we'll include the wrappers as child modules.
 
 	motor(){
-		attach("rotor")
-		rod(d=30,h=10, $class="wrapper");
-		
-		attach("screw")
+	        attach("rotor")
+	        rod(d=30,h=10, $class="wrapper");
+	        
+	        attach("screw")
 	        rod(d=10,h=10, $class="wrapper");
 	}
 
@@ -65,10 +65,10 @@ Then we'll take the hull of the wrappers then subtract out some space for the mo
 	differed("motor")
 	hulled("wrapper")
 	motor(){
-		attach("rotor")
-		rod(d=30,h=10, $class="wrapper");
+	        attach("rotor")
+	        rod(d=30,h=10, $class="wrapper");
 		
-		attach("screw")
+	        attach("screw")
 	        rod(d=10,h=10, $class="wrapper");
 	}
 
@@ -101,9 +101,9 @@ In other words, the above code could be rewritten as follows:
 	differed("motor")
 	hulled("wrapper")
 	motor(){
-		show("rotor *")
-		rod(d=30,h=10, $class="wrapper");
+	        show("rotor *")
+	        rod(d=30,h=10, $class="wrapper");
 		
-		show("screw *")
+	        show("screw *")
 	        rod(d=10,h=10, $class="wrapper");
 	}
