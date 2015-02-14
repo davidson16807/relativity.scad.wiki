@@ -14,10 +14,8 @@ This might be easier to understand with an example. Let's look at that [motor](h
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/motor4.png)
 
-What if we want to make a motor mount? One way we can do it is to wrap some material around the screws and rotor. We'll take the hull of the wrappers then subtract out some space for the motors, like so: 
+What if we want to make a motor mount? One way we can do it is to wrap some material around the screws and rotor. 
  
-	differed("motor")
-	hulled("wrapper")
 	box(42, $class="motor")
 	align(top)
 	{
@@ -29,6 +27,8 @@ What if we want to make a motor mount? One way we can do it is to wrap some mate
 	    rod(d=3,h=10)
 	    rod(d=10,h=10, $class="wrapper");
 	}
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/mount1.png)
 
 But now the motor and the mount are mixed in with one another. What if we want to keep them separate? 
 
@@ -48,7 +48,19 @@ Enter `attach()`. First we'll setup a module that just contains parts for the mo
 		}
 	}
 
-When we invoke the `motor()` module, we'll include the wrappers as child modules, then perform `differed()` and `hulled()` as we did before.
+When we invoke the `motor()` module, we'll include the wrappers as child modules.
+
+	motor(){
+		attach("rotor")
+		rod(d=30,h=10, $class="wrapper");
+		
+		attach("screw")
+	        rod(d=10,h=10, $class="wrapper");
+	}
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/mount1.png)
+
+Then we'll take the hull of the wrappers then subtract out some space for the motors, like so: 
 
 	differed("motor")
 	hulled("wrapper")
@@ -59,6 +71,8 @@ When we invoke the `motor()` module, we'll include the wrappers as child modules
 		attach("screw")
 	        rod(d=10,h=10, $class="wrapper");
 	}
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/mount2.png)
 
 Neat, but how does it work? Well, when you execute the code above, every instance of the `children()` operator gets  its own copy of the child list you provided. Without `attach()`, our code is effectively rending this:
 	
@@ -77,6 +91,8 @@ Neat, but how does it work? Well, when you execute the code above, every instanc
 	        rod(d=10,h=10, $class="wrapper");
 	    }
 	}}
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/mount3.png)
 
 All attach() does is filter which child should render where. It does this by checking what classes were assigned to its ancestor. If an ancestor matches the selector, then `attach()` goes ahead and renders its children.
 
