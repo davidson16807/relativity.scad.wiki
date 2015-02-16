@@ -120,7 +120,7 @@ is equivalent to this:
 
 An interesting consequence of this behavior means you can also use attach to render the child module exclusively. This is done by calling `align()` *before* invoking the parent class:
  
-        attach("rotor,screw")
+	attach("rotor,screw")
 	motor(){
 		
 		rod(d=30,h=10, $class="wrapper");
