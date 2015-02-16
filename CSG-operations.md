@@ -118,6 +118,17 @@ is equivalent to this:
 
     show("foo *")
 
+An interesting consequence of this behavior means you can also use attach to render the child module exclusively. This is done by calling `align()` *before* invoking the parent class:
+ 
+        attach("rotor,screw")
+	motor(){
+		
+		rod(d=30,h=10, $class="wrapper");
+		
+		attach("screw")
+		rod(d=10,h=10, $class="wrapper");
+	}
+
 ##Classes
 
 Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. By convention, compound words are "dash-delimited", however relativity.scad is able to support other conventions as well, including "underscore_delimited" and "CamelCase" class names. As with other special variable, $class will be inherited from a parent unless explicitly stated otherwise.
