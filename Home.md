@@ -168,6 +168,6 @@ Module | Description
 * [[Stepper Motor]]
 * [[Motor Mount]]
 * [[Flower]]
-* [[Tree|tree demo]]
+* [[Tree]]
 * [[Centipede]]
 * [[Human Body]]
