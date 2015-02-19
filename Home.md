@@ -24,6 +24,11 @@ All the original geometry primitives are still there if you need them, and you c
 
 First, in place of `center` is a new attribute, `anchor`. This attribute specifies where the axis of rotation is to be placed relative to the object. The `anchor` attribute is given as a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates the anchor is to be centered along an axis. 
 
+ | X | Y | Z
+--------- | --------- | --------- | ---------
++1 | ![align(1,0,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor100.png) | ![align(0,1,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor010.png) | ![align(0,0,1)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor001.png) 
+-1 | ![align(-1,0,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor-100.png) | ![align(0,-1,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor0-10.png) | ![align(0,0,-1)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor00-1.png) 
+ 
 The following statements are equivalent:
 
     cube(50, center=false);
@@ -53,6 +58,13 @@ this however can be changed using of a second operation, [[align]]:
 	    sphere(d=60);
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children2.png)
+
+`align()` can be applied to any axis. The value passed to `align()` is a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates an object is to be placed at the center of its parent along that axis.
+
+ | X | Y | Z
+--------- | --------- | --------- | ---------
++1 | ![align(1,0,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align100.png) | ![align(0,1,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align010.png) | ![align(0,0,1)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align001.png) 
+-1 | ![align(-1,0,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align-100.png) | ![align(0,-1,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align0-10.png) | ![align(0,0,-1)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align00-1.png) 
 
 when combined with the anchor parameter, this can easily allow for stacking objects end-to-end:
 
