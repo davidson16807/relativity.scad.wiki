@@ -10,10 +10,20 @@ With that out of the way, let's begin. First we'll introduce you to the method o
 
 ## Methodology
 
-Artists have tried for millennia to model the human body, with varying degrees of success. The Egyptians, for instance, had a well established method that involved drawing a number of dots on a 2d grid and connecting them:
+Artists have tried for millennia to model the human body, with varying degrees of success. The Egyptians, for instance, had a pretty well established method that involved drawing a number of dots on a 2d grid. You'd connect the dots and get a human:
 
 
-Artists have a name for such a well established method of drawing. It's called a *cannon of proportion*. Maybe the most famous cannon of proportions was devised by this guy named Vitruvius. You might know about this cannon thanks to Leonardo DaVinci and his work, *The Vitruvian Man*:  
+Artists have a name for such a well established method of drawing. It's called a *cannon of proportion*. You might already be familiar with one such cannon used by the Romans. It was codified by a person named Vitruvius, then popularized by Leonardo Da Vinci in his famous drawing, *The Vitruvian Man*:
+
+![](http://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Da_Vinci_Vitruve_Luc_Viatour.jpg/300px-Da_Vinci_Vitruve_Luc_Viatour.jpg)
+
+Here's what Vitruvius had to say about the method:
+
+>For the human body is so designed by nature that the face, from the chin to the top of the forehead and the lowest roots of the hair, is a tenth part of the whole height; the open hand from the wrist to the tip of the middle finger is just the same; the head from the chin to the crown is an eighth, and with the neck and shoulder from the top of the breast to the lowest roots of the hair is a sixth; from the middle of the breast to the summit of the crown is a fourth... The length of the foot is one sixth of the height of the body; of the forearm, one fourth; and the breadth of the breast is also one fourth. The other members, too, have their own symmetrical proportions, and it was by employing them that the famous painters and sculptors of antiquity attained to great and endless renown.
+
+As you can see, a lot of it has to do with how the size of major body parts when compared with one another. This is a practice that continues today, in modern figure drawing. 
+
+There's just one problem with this sort of approach. Vitruvius only discusses the size of the body in two dimensions. He might say a certain part is so tall or so wide, but he only rarely mentions depth. Other more recent cannons (the one by Ruebens, for instance) do much the same. A lot of this has to do with the fact artists are concerned with modeling only two dimensions. It's true a good artist should be able to draw a figure at any angle and for that there are certain rules, but the artist has the privilege of falling back on intuition when nothing is offered by the canon. We, however, don't have that privilege. OpenSCAD needs to know exactly how deep we want these objects to be, and we want to base our numbers on sound judgement. 
 
 ## Skeleton
 
