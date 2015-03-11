@@ -20,7 +20,7 @@ Artists have tried for millennia to model the human body, with varying degrees o
 
 [[http://upload.wikimedia.org/wikipedia/commons/c/cc/Canon_of_proportion._(1902)_-_TIMEA.jpg|width=300px|align=center]]
 
-Artists have a name for such a well established method of drawing. It's called a *canon of proportion*. You might already be familiar with one such canon used by the Romans. It was described by a person named Vitruvius, then popularized by Leonardo Da Vinci in his famous drawing, *The Vitruvian Man*:
+Artists have a name for such a well established method of drawing. It's called a *canon of proportion*. You might already be familiar with one such canon used by the Romans. It was described by a person named [Vitruvius](http://en.wikipedia.org/wiki/Vitruvius), then popularized by [Leonardo Da Vinci](http://en.wikipedia.org/wiki/Vitruvian_Man) in his famous drawing, [The Vitruvian Man](http://en.wikipedia.org/wiki/Vitruvian_Man):
 
 [[http://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Da_Vinci_Vitruve_Luc_Viatour.jpg/300px-Da_Vinci_Vitruve_Luc_Viatour.jpg|width=300px|align=center]]
 
