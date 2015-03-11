@@ -58,7 +58,7 @@ First, we'll need to establish a size for our cranial unit. The [[height of the 
 The neck starts at the base of the cranium and is also 1 cranial unit in length. Its diameter is smaller, we'll say a third of the cranial unit. 
 
     height = 1670mm;
-    unit = height/11.5;
+    unit = height/12.5;
     
     ball(unit, $class="cranium")
     rod(d=1/3*unit, h=unit, $class="cervical");
