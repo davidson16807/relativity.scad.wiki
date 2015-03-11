@@ -36,7 +36,7 @@ The method we use for this exercise was developed in order to combat the problem
 
 ## Skeleton
 
-So let's bone up on this cannon of proportions we'll be using. Here's the link to a video:
+So let's bone up on the skeleton. Here's the link to a video:
 
 [![](http://img.youtube.com/vi/uJMoplyGboI/0.jpg)](http://www.youtube.com/watch?v=uJMoplyGboI)
 
