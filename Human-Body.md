@@ -8,7 +8,7 @@ In this tutorial we will show you how to model the human body. This is an ongoin
 
 ![](http://thingiverse-production-new.s3.amazonaws.com/renders/40/ce/9e/36/03/Screenshot_2015-03-09_22.41.58_preview_featured.jpg)
 
-We're striving for realism, here - this is not meant to be a mannequin or cartoon character. We will attempt to maintain correct body proportions using a method that's common to classical figure drawing. Bone, muscle, and cartilage will all be present. If you have any experience in figure drawing, your input is welcome. Feel free to edit this document or submit a pull request with your changes to the body.scad script.
+We're striving for realism, here - this is not meant to be a mannequin or cartoon character. We will attempt to maintain correct body proportions using a method that's common to classical figure drawing. Bone, muscle, and cartilage will all be present. If you have any experience in figure drawing, your input is welcome. Feel free to edit this document or submit a [pull request](https://github.com/davidson16807/relativity.scad/pulls) with your changes to the body.scad script.
 
 Also please note this is a project that is meant to push the limits of OpenSCAD. As of 3/10/2015, rendering a model of the full body takes 2-3 minutes on my machine. This is done on an overclocked liquid cooled CPU. If you wish to follow along, it is *highly* recommended you do so by rendering one small region of the body at a time. As you will see, relativity.scad makes this rather easy with some help from the [[attach()|CSG-operations#attach]] module. You can still render the full body, but it is recommended your computer have at minimum 16 GB of memory. It is also recommended you use a stable release of OpenSCAD - I've tried this on development builds but have gotten  mixed results. 
 
@@ -62,6 +62,8 @@ The neck starts at the base of the cranium and is also 1 cranial unit in length.
     
     ball(unit, $class="cranium")
     rod(d=1/3*unit, h=unit, $class="cervical");
+
+The ribs are a complex shape so we'll skip them for now. 
 
 ## Muscle
 
