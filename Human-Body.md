@@ -1,3 +1,9 @@
+### Table of Contents  
+[Methodology](#methodology)  
+[Skeleton](#skeleton)  
+[Muscle](#muscle)  
+[Skin](#skin)  
+
 In this tutorial we will show you how to model the human body. This is an ongoing project so make sure to check back for updates.
 
 ![](http://thingiverse-production-new.s3.amazonaws.com/renders/40/ce/9e/36/03/Screenshot_2015-03-09_22.41.58_preview_featured.jpg)
