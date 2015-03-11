@@ -46,7 +46,7 @@ So let's bone up on the skeleton. Here's the link to a video:
 
 [![](http://img.youtube.com/vi/uJMoplyGboI/0.jpg)](http://www.youtube.com/watch?v=uJMoplyGboI)
 
-We'll try to use the same methods from this video, but from time to time we'll need to fall back on our own observations, particularly when there's no other information available. We'll use our own reference image so we can mark it up as we please. For consistency, this reference will be used for all images.
+We'll try to use the same methods from this video, but from time to time we'll need to fall back on our own observations, particularly when there's no other information available. We'll use our own reference image so we can mark it up as we please. For consistency, this reference will be used for all measurements.
 
 First, we'll need to establish a size for our cranial unit. The [[height of the average male|http://www.wolframalpha.com/input/?i=height+of+the+average+male]] is around 5'6" or 1670mm. We observe from our reference that the total body height is around 12.5 cranial units.
 
