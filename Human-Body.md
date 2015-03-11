@@ -40,12 +40,22 @@ So let's bone up on the skeleton. Here's the link to a video:
 
 [![](http://img.youtube.com/vi/uJMoplyGboI/0.jpg)](http://www.youtube.com/watch?v=uJMoplyGboI)
 
-We'll try to borrow use the same methods from this video, but from time to time we'll fall back on our own observations, particularly when there's no other information available.
+We'll try to use the same methods from this video, but from time to time we'll need to fall back on our own observations, particularly when there's no other information available. We'll use our own reference image that we can mark up as we please. For consistency, this reference will be used for all images.
 
-First, we'll need to establish a size for our cranial unit. The [[height of the average male|http://www.wolframalpha.com/input/?i=height+of+the+average+male]] is around 5'6" or 1670mm. We know from the video that the total body height is around 11.5 cranial units.
+First, we'll need to establish a size for our cranial unit. The [[height of the average male|http://www.wolframalpha.com/input/?i=height+of+the+average+male]] is around 5'6" or 1670mm. We observe from our reference that the total body height is around 12.5 cranial units.
 
     height = 1670mm;
-    unit = height/11.5
+    unit = height/11.5;
+    
+    ball(unit, $class="cranium");
+
+The neck starts at the base of the cranium and is also 1 cranial unit in length. Its diameter is smaller, we'll say a third of the cranial unit. 
+
+    height = 1670mm;
+    unit = height/11.5;
+    
+    ball(unit, $class="cranium")
+    rod(d=1/3*unit, h=unit, $class="cervical");
 
 ## Muscle
 
