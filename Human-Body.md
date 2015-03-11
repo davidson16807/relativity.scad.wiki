@@ -4,7 +4,7 @@ In this tutorial we will show you how to model the human body. This is an ongoin
 
 We're striving for realism, here - this is not meant to be a mannequin or cartoon character. We will attempt to maintain correct body proportions using a method that's common to classical figure drawing. Bone, muscle, and cartilage will all be present. If you have any experience in figure drawing, your input is welcome. Feel free to edit this document or submit a pull request with your changes to the body.scad script.
 
-Also please note this is a project that is meant to push the limits of OpenSCAD. As of 3/10/2015, rendering a model of the full body takes over 3 minutes on my machine. This is done on an overclocked liquid cooled CPU. If you wish to follow along, it is *highly* recommended you do so by rendering one small region of the body at a time. As you will see, relativity.scad makes this rather easy with some help from the [[attach()|CSG-operations#attach]] module. It is also recommended you use a stable release of OpenSCAD - I've tried this on development builds but have gotten  mixed results. 
+Also please note this is a project that is meant to push the limits of OpenSCAD. As of 3/10/2015, rendering a model of the full body takes 2-3 minutes on my machine. This is done on an overclocked liquid cooled CPU. If you wish to follow along, it is *highly* recommended you do so by rendering one small region of the body at a time. As you will see, relativity.scad makes this rather easy with some help from the [[attach()|CSG-operations#attach]] module. You can still render the full body, but it is recommended your computer have at minimum 16 GB of memory. It is also recommended you use a stable release of OpenSCAD - I've tried this on development builds but have gotten  mixed results. 
 
 With that out of the way, let's begin. First we'll introduce you to the method of drawing we'll be using. We'll model the skeleton over several iterations of increasing complexity. This skeleton will provide us with a framework for modeling the rest of the body. We'll add attachment points to the skeleton, and the hull of these points will render the muscle. Then using the muscle, we can perform another set of hull operations in order to render the skin.
 
@@ -14,7 +14,7 @@ Artists have tried for millennia to model the human body, with varying degrees o
 
 [[http://upload.wikimedia.org/wikipedia/commons/c/cc/Canon_of_proportion._(1902)_-_TIMEA.jpg|width=300px|align=center]]
 
-Artists have a name for such a well established method of drawing. It's called a *canon of proportion*. You might already be familiar with one such canon used by the Romans. It was codified by a person named Vitruvius, then popularized by Leonardo Da Vinci in his famous drawing, *The Vitruvian Man*:
+Artists have a name for such a well established method of drawing. It's called a *canon of proportion*. You might already be familiar with one such canon used by the Romans. It was described by a person named Vitruvius, then popularized by Leonardo Da Vinci in his famous drawing, *The Vitruvian Man*:
 
 [[http://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Da_Vinci_Vitruve_Luc_Viatour.jpg/300px-Da_Vinci_Vitruve_Luc_Viatour.jpg|width=300px|align=center]]
 
@@ -22,17 +22,30 @@ Here's what Vitruvius had to say about the method:
 
 >For the human body is so designed by nature that the face, from the chin to the top of the forehead and the lowest roots of the hair, is a tenth part of the whole height; the open hand from the wrist to the tip of the middle finger is just the same; the head from the chin to the crown is an eighth, and with the neck and shoulder from the top of the breast to the lowest roots of the hair is a sixth; from the middle of the breast to the summit of the crown is a fourth... The length of the foot is one sixth of the height of the body; of the forearm, one fourth; and the breadth of the breast is also one fourth. The other members, too, have their own symmetrical proportions, and it was by employing them that the famous painters and sculptors of antiquity attained to great and endless renown.
 
-As you can see, a lot of it has to do with how the size of major body parts compare with overall height. Others would later simply this by comparing the size of a body part with the head. The head turns out to be a convenient unit of measure that is approximate to many other measurements in the body, for instance, the distance between the chin and the breast. This is a practice that continues to this day, in modern figure drawing. 
+As you can see, a lot of it has to do with how the size of major body parts compare with overall height. Others would later simply this by comparing the size of one body part relative to another. Most often, this other body part would be the head. The head turns out to be a convenient unit of measure that is approximate to many other measurements in the body. As an example, the height of the head is roughly equivalent to length of the hand. Expressing sizes relative to the head is a practice that continues to this day, in some forms of figure drawing. 
 
 There's just a few problems with this approach, though. Vitruvius largely discusses the size of the body in only two dimensions. He might say a certain part is so tall or so wide, but he only rarely mentions depth. Other more recent canons (the one by Ruebens, for instance) do much the same. It's true a good artist should be able to draw a figure at any angle and for that there are certain rules, but the artist has the privilege of falling back on intuition when nothing is offered by the canon. As modelers, though, we don't have this privilege. OpenSCAD needs to know the exact depth of these objects, and we want to base our numbers on sound judgement. 
 
 Tied in with this problem is the fact that parts of the body such as the head cannot be modeled by our geometric primitives. Neither are they approximated by slightly irregular shapes like ellipses - we can't just call `resize()` on a `sphere()` and expect to get a head. We need to break the head down into component parts, and each component must be modeled by one of the basic geometric primitives. 
 
-You might think using OpenSCAD is crippling us in a way, forcing us to work with with geometric primitives, but artists have already done it this way for some time now. It turns out to be much easier drawing simple objects like spheres, as opposed to nebulous things like heads. 
+You might think using OpenSCAD is crippling us in a way, forcing us to work with with geometric primitives, but artists have already worked through geometric primitives for some time. It turns out to be much easier drawing simple objects like spheres, as opposed to nebulous things like heads. 
 
-The method we use for this exercise was developed in order to combat the problems we outlined. It was first developed by an man named Robert Beverley Hale. Like with past methods, he established a way to compare sizes among certain parts of the body. Unlike his predecessors, though, he based his measurements off the skeleton, with the cranium acting as the primary unit of measure. There is a unique advantage towards using the cranium as a unit of measure - it has roughly the same diameter no matter what the vantage point. In other words, we can model it as a simple sphere. All other measurements in the body can be derived from this unit by simply observing the body from a single vantage point. As an added benefit, bones like the cranium are much less subject to variation, which means we do not need to rely on arbitrary measurement when OpenSCAD calls for precise values.
+[[http://www.conceptart.org/forums/attachment.php?attachmentid=1309337&stc=1&d=1314354863.jpg|width=500px]]
+
+The method we use for this exercise was developed in order to combat the problems we outlined. It was first developed by an man named Robert Beverley Hale. Like with past methods, he established a way to compare sizes among certain parts of the body. Unlike his predecessors, though, he based his measurements off the skeleton, with the cranium acting as the primary unit of measure. There is a unique advantage towards using the cranium as a unit of measure - it has roughly the same diameter no matter what the vantage point. In other words, we can model it as a simple sphere. All other measurements in the body can be derived from this unit by simply observing the body from the right vantage point. As an added benefit, bones like the cranium are much less subject to variation, which means we do not need to rely on arbitrary measurement when OpenSCAD calls for precise values.
 
 ## Skeleton
+
+So let's bone up on this cannon of proportions we'll be using. Here's the link to a video:
+
+[![](http://img.youtube.com/vi/uJMoplyGboI/0.jpg)](http://www.youtube.com/watch?v=uJMoplyGboI)
+
+We'll try to borrow use the same methods from this video, but from time to time we'll fall back on our own observations, particularly when there's no other information available.
+
+First, we'll need to establish a size for our cranial unit. The [[height of the average male|http://www.wolframalpha.com/input/?i=height+of+the+average+male]] is around 5'6" or 1670mm. We know from the video that the total body height is around 11.5 cranial units.
+
+    height = 1670mm;
+    unit = height/11.5
 
 ## Muscle
 
