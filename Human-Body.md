@@ -12,11 +12,11 @@ With that out of the way, let's begin. First we'll introduce you to the method o
 
 Artists have tried for millennia to model the human body, with varying degrees of success. The Egyptians, for instance, had a pretty well established method that involved drawing a number of dots on a 2d grid. You'd connect the dots and get a human:
 
-![](http://upload.wikimedia.org/wikipedia/commons/c/cc/Canon_of_proportion._(1902)_-_TIMEA.jpg)
+[[http://upload.wikimedia.org/wikipedia/commons/c/cc/Canon_of_proportion._(1902)_-_TIMEA.jpg|width=300px]]
 
 Artists have a name for such a well established method of drawing. It's called a *canon of proportion*. You might already be familiar with one such canon used by the Romans. It was codified by a person named Vitruvius, then popularized by Leonardo Da Vinci in his famous drawing, *The Vitruvian Man*:
 
-![](http://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Da_Vinci_Vitruve_Luc_Viatour.jpg/300px-Da_Vinci_Vitruve_Luc_Viatour.jpg)
+[[http://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Da_Vinci_Vitruve_Luc_Viatour.jpg/300px-Da_Vinci_Vitruve_Luc_Viatour.jpg|width=300px]]
 
 Here's what Vitruvius had to say about the method:
 
