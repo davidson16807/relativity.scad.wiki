@@ -34,7 +34,7 @@ There's just a few problems with this approach, though. Vitruvius largely discus
 
 Tied in with this problem is the fact that parts of the body such as the head cannot be modeled by our geometric primitives. Neither are they approximated by slightly irregular shapes like ellipses - we can't just call `resize()` on a `sphere()` and expect to get a head. We need to break the head down into component parts, and each component must be modeled by one of the basic geometric primitives. 
 
-You might think using OpenSCAD is crippling us in a way, forcing us to work with with geometric primitives, but artists have already worked through geometric primitives for some time. It turns out to be much easier drawing simple objects like spheres, as opposed to nebulous things like heads. 
+You might think using OpenSCAD is crippling us in a way, forcing us to work with geometric primitives, but artists have already worked with geometric primitives for some time. It turns out to be much easier drawing simple objects like spheres, as opposed to nebulous things like heads. 
 
 [[http://www.conceptart.org/forums/attachment.php?attachmentid=1309337&stc=1&d=1314354863.jpg|width=500px]]
 
