@@ -27,7 +27,7 @@ First, in place of `center` is a new attribute, `anchor`. This attribute specifi
  | X | Y | Z
 --------- | --------- | --------- | ---------
 +1 | ![anchor = \[1,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor100.png) anchor = [1,0,0] | ![anchor = \[0,1,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor010.png) anchor = [0,1,0] | ![anchor = \[0,0,1\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor001.png) anchor = [0,0,1] 
-0 | | ![anchor = \[0,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor010.png) anchor = [0,0,0] |  
+0 | | ![anchor = \[0,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor000.png) anchor = [0,0,0] |  
 -1 | ![anchor = \[-1,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor-100.png) anchor = [-1,0,0] | ![anchor = \[0,-1,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor0-10.png) anchor = [0,-1,0] | ![anchor = \[0,0,-1\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor00-1.png) anchor = [0,0,-1] 
 
 The following statements are equivalent:
@@ -65,7 +65,7 @@ You can align objects along any axis. The value passed to `align()` is a vector 
  | X | Y | Z
 --------- | --------- | --------- | ---------
 +1 | ![align(1,0,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align100.png) align(1,0,0) | ![align(0,1,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align010.png) align(0,1,0) | ![align(0,0,1)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align001.png) align(0,0,1)
-0 |  | ![align(0,0,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align010.png) align(0,0,0) | 
+0 |  | ![align(0,0,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align000.png) align(0,0,0) | 
 -1 | ![align(-1,0,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align-100.png) align(-1,0,0) | ![align(0,-1,0)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align0-10.png) align(0,-1,0) | ![align(0,0,-1)](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align00-1.png) align(0,0,-1)
 
 The above examples use `sphere()` as their child object. However, `ball()` can also be be used as a child. Using `ball()` will allow us to combine `align()` and `anchor`, making it easy to stack objects end-to-end:
