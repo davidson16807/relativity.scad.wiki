@@ -163,6 +163,11 @@ The arms begin at 1.5 units over from the bottom of the neck. The distance from 
         }
     }
  
+Here we have the simplest model possible and we've already taken 50 lines of code. The human body is a great deal more complex than a stepper motor. We've got to organize this code. 
+
+Fortunately, the `attach()` module makes this easy. We can write modules for each segment of the body, detail each segment in isolation, then stitch them all back together in one final render. 
+
+
 
 ## Muscle
 
