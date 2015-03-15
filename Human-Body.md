@@ -59,7 +59,7 @@ The cranium, as mentioned, is a simple sphere.
 
 Note the conventions we will use for class names: "bone" is appended to anything that's a bone. This will help us later when selectively rendering different parts of the body.
 
-We won't fuss with details yet, so we'll skip the face. The neck starts at the base of the cranium and is also 1 cranial unit in length. Its diameter is smaller, we'll say a third of the cranial unit. Below that are the ribs, which for now will be 2 spheres of 1 unit each. The lower back ("lumbar") is another unit past this, followed by the hip bones ("ilium"), which in males are two unit spheres placed side-by-side. The human body is roughly symmetric, so we will invoke mirrored(y) to save us from doing everything twice.
+We won't fuss with details yet, so we'll skip the face. The neck starts at the base of the cranium and is also 1 cranial unit in length. Its diameter is smaller, we'll say a third of the cranial unit. Below that are the ribs, which for now will be 2 spheres of 1 unit each. The lower back ("lumbar") is another unit past this, followed by the hip bones ("ilium"), which in males are two unit spheres placed side-by-side. The human body is roughly symmetric, so we will invoke mirrored(y) to save us from doing everything twice. Since everything is mirrored along the y axis, we ought to pick a side to work with, for consistency. Every we do will be done in the +y region
 
 	mirrored(y)
 	ball(unit, $class="cranium bone"){
@@ -89,6 +89,54 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
         rod(d=1/3*unit, h=unit, $class="cervical bone"){
             align(-z, $class="ribs bone")
             ball(unit){
+                align(-z)
+                ball(unit)                    
+                align(-z)
+                rod(d=1/3*unit, h=unit, anchor=z, $class="lumbar bone"){
+                    align(-y-z)
+                    ball(unit, anchor=-y+z, $class="ilium bone");
+                    align(-z)
+                    ball(unit, anchor=z, $class="ilium bone"){
+
+                        align(-z)
+                        translate(2.5*unit*down)
+                        translate(25*y)
+                        ball(1/2*unit, anchor=-y+z, $class="condyle bone"){
+                            align(x-z)
+                            ball(1/2*unit, anchor=x+z, $class="condyle bone")
+                            align(z)
+                            translate(2.5*unit*down)
+                            ball(1/4*unit, anchor=-z, $class="tibia bone");
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+The arms begin at 1.5 units over from the bottom of the neck. The distance from the shoulder to the elbow ("humerus") is 2 units, and the distance from the elbow to the hand ("ulna") is 1.75. 
+
+	ball(unit, $class="cranium bone"){
+        align(-z)
+        rod(d=1/3*unit, h=unit, $class="cervical bone"){
+            
+            align(-x-1.5*z)
+            translate(1.5*unit*y){
+                ball(d=1/4*unit, anchor=center, $class="humerus bone");
+
+                translate(2*unit*y)
+                ball(d=1/4*unit, anchor=center, $class="humerus bone"){
+                    align(y){
+                        ball(d=1/4*unit, anchor=-y, $class="ulna bone");
+                        translate(1.75*unit*y)
+                        ball(d=1/8*unit, anchor=y, $class="ulna bone");
+                    }
+                }
+            }
+            
+            align(-z, $class="ribs bone")
+            ball(unit){
                 //lower center
                 align(-z)
                 ball(unit)                    
@@ -114,6 +162,7 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
             }
         }
     }
+ 
 
 ## Muscle
 
