@@ -52,18 +52,68 @@ First, we'll need to establish a size for our cranial unit. The [[height of the 
 
     height = 1670mm;
     unit = height/11.5;
+
+The cranium, as mentioned, is a simple sphere.
     
-    ball(unit, $class="cranium");
+	ball(unit, $class="cranium bone");
 
-The neck starts at the base of the cranium and is also 1 cranial unit in length. Its diameter is smaller, we'll say a third of the cranial unit. 
+Note the conventions we will use for class names: "bone" is appended to anything that's a bone. This will help us later when selectively rendering different parts of the body.
 
-    height = 1670mm;
-    unit = height/12.5;
-    
-    ball(unit, $class="cranium")
-    rod(d=1/3*unit, h=unit, $class="cervical");
+We won't fuss with details yet, so we'll skip the face. The neck starts at the base of the cranium and is also 1 cranial unit in length. Its diameter is smaller, we'll say a third of the cranial unit. Below that are the ribs, which for now will be 2 spheres of 1 unit each. The lower back ("lumbar") is another unit past this, followed by the hip bones ("ilium"), which in males are two unit spheres placed side-by-side. The human body is roughly symmetric, so we will invoke mirrored(y) to save us from doing everything twice.
 
-The ribs are a complex shape so we'll skip them for now. 
+	mirrored(y)
+	ball(unit, $class="cranium bone"){
+        align(-z)
+        rod(d=1/3*unit, h=unit, $class="cervical bone"){
+            align(-z, $class="ribs bone")
+            ball(unit){                    
+                //lower center
+                align(-z)
+                ball(unit)                    
+                align(-z)
+                rod(d=1/3*unit, h=unit, anchor=z, $class="lumbar bone"){
+                    align(-z)
+                    ball(unit, anchor=z, $class="ilium bone");
+
+                    align(-y-z)
+                    ball(unit, anchor=-y+z, $class="ilium bone");
+                };
+            }
+        }
+    }
+
+2.5 units below the Ilium is the lower [[condyle|http://en.wikipedia.org/wiki/Condyle_%28anatomy%29]] (big lump) of the femur (thigh bone). Another 2.5 units below that is a condyle for the tibia (shin bone).
+
+	ball(unit, $class="cranium bone"){
+        align(-z)
+        rod(d=1/3*unit, h=unit, $class="cervical bone"){
+            align(-z, $class="ribs bone")
+            ball(unit){
+                //lower center
+                align(-z)
+                ball(unit)                    
+                align(-z)
+                rod(d=1/3*unit, h=unit, anchor=z, $class="lumbar bone"){
+                    align(-y-z)
+                    ball(unit, anchor=-y+z, $class="ilium bone");
+                    align(-z)
+                    ball(unit, anchor=z, $class="ilium bone"){
+
+                        align(-z)
+                        translate(2.5*unit*down)
+                        translate(25*y)
+                        ball(1/2*unit, anchor=-y+z, $class="condyle bone"){
+                            align(x-z)
+                            ball(1/2*unit, anchor=x+z, $class="condyle bone")
+                            align(z)
+                            translate(2.5*unit*down)
+                            ball(1/4*unit, anchor=-z, $class="tibia bone");
+                        }
+                    }
+                }
+            }
+        }
+    }
 
 ## Muscle
 
