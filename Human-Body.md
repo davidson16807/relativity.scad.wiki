@@ -66,8 +66,7 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
         align(-z)
         rod(d=1/3*unit, h=unit, $class="cervical bone"){
             align(-z, $class="ribs bone")
-            ball(unit){                    
-                //lower center
+            ball(unit){            
                 align(-z)
                 ball(unit)                    
                 align(-z)
