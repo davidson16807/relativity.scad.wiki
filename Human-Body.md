@@ -260,11 +260,11 @@ In addition, we'll add a set of new modules to represent the way we want to view
 
 The first such module we add takes a body segment module as a child and renders it as a skeleton.
 
-module skeleton(){
-	color("white")
-	mirrored(y)
-	children();
-}
+	module skeleton(){
+		color("white")
+		mirrored(y)
+		children();
+	}
 
 Its not much now, but we'll add to it as time goes on.
 
