@@ -59,6 +59,8 @@ The cranium, as mentioned, is a simple sphere.
     
 	ball(unit, $class="cranium bone");
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/0.png)
+
 Note the conventions we will use for class names: "bone" is appended to anything that's a bone. This will help us later when selectively rendering different parts of the body.
 
 We won't fuss with details yet, so we'll skip the face. The neck starts at the base of the cranium and is also 1 cranial unit in length. Its diameter is smaller, we'll say a third of the cranial unit. Below that are the ribs, which for now will be 2 spheres of 1 unit each. The lower back ("lumbar") is another unit past this, followed by the hip bones ("ilium"), which in males are two unit spheres placed side-by-side. The human body is roughly symmetric, so we will invoke mirrored(y) to save us from doing everything twice. Since everything is mirrored along the y axis, we ought to pick a side to work with, for consistency. Every we do will be done in the +y region
@@ -82,6 +84,8 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
             }
         }
     }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/1.png)
 
 2.5 units below the Ilium is the lower [[condyle|http://en.wikipedia.org/wiki/Condyle_%28anatomy%29]] (big lump) of the femur (thigh bone). Another 2.5 units below that is a condyle for the tibia (shin bone).
 
@@ -115,6 +119,7 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
         }
     }
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/2.png)
 
 The arms begin at 1.5 units over from the bottom of the neck. The distance from the shoulder to the elbow ("humerus") is 2 units, and the distance from the elbow to the hand ("ulna") is 1.75. 
 
@@ -163,6 +168,8 @@ The arms begin at 1.5 units over from the bottom of the neck. The distance from 
             }
         }
     }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/3.png)
  
 ### Housekeeping
 
