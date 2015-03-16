@@ -256,7 +256,17 @@ Fortunately, the `attach()` module makes this easy. We can write modules for eac
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/3.png)
 
-In addition, we'll add a set of new modules to represent the way we want the body. This will demonstrate something software developers call the "Model-View" pattern. Geometric primitives that represent the body will be kept seperate from CSG operations that indicate how we wish to view the body. This allows us to switch our view of the body without changing the code used to body itself. We can, for instance, view the skeleton of the upper body, then with a single line of code view only the muscles of the upper body. Then, with another line we can switch to viewing only the muscles of the lower body.
+In addition, we'll add a set of new modules to represent the way we want to view the body. This will demonstrate something software developers call the "Model-View" pattern. Geometric primitives that represent the body will be kept seperate from CSG operations that indicate how we wish to view the body. This allows us to switch our view of the body without changing the code used to body itself. We can, for instance, view the skeleton of the upper body, then with a single line of code view only the muscles of the upper body. Then, with another line we can switch to viewing only the muscles of the lower body.
+
+The first such module we add takes a body segment module as a child and renders it as a skeleton.
+
+module skeleton(){
+	color("white")
+	mirrored(y)
+	children();
+}
+
+Its not much now, but we'll add to it as time goes on.
 
 ### Head
 
