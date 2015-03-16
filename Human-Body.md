@@ -48,6 +48,8 @@ So let's bone up on the skeleton. Here's the link to a video:
 
 We'll try to use the same methods from this video, but from time to time we'll need to fall back on our own observations, particularly when there's no other information available. We'll use our own reference image so we can mark it up as we please. For consistency, this reference will be used for all measurements.
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/full.png)
+
 ### Outline
 
 First, we'll need to establish a size for our cranial unit. The [[height of the average male|http://www.wolframalpha.com/input/?i=height+of+the+average+male]] is around 5'6" or 1670mm. We observe from our reference that the total body height is around 12.5 cranial units.
@@ -256,7 +258,7 @@ Fortunately, the `attach()` module makes this easy. We can write modules for eac
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/3.png)
 
-In addition, we'll add a set of new modules to represent the way we want to view the body. This will demonstrate something software developers call the "Model-View" pattern. Geometric primitives that represent the body will be kept seperate from CSG operations that indicate how we wish to view the body. This allows us to switch our view of the body without changing the code used to body itself. We can, for instance, view the skeleton of the upper body, then with a single line of code view only the muscles of the upper body. Then, with another line we can switch to viewing only the muscles of the lower body.
+In addition, we'll add a set of new modules to represent the way we want to view the body. This will demonstrate something software developers call the "Model-View" pattern. Geometric primitives that represent the body will be kept separate from CSG operations that indicate how we wish to view the body. This allows us to switch our view of the body without changing the code used to render the body itself. We can, for instance, view the skeleton of the upper body, then with a single line of code view only the muscles. Then, with another line we can switch to viewing muscles of the lower body.
 
 The first such module we add takes a body segment module as a child and renders it as a skeleton.
 
