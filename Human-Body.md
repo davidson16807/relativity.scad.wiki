@@ -270,6 +270,8 @@ The first such module we add takes a body segment module as a child and renders 
 
 Its not much now, but we'll add to it as time goes on.
 
+Making these changes doesn't just reduce mental overhead. As time goes on, a full body render will take many minutes to complete. Having to wait several minutes to view a small change is unacceptable. This is a large project after all, and we have a lot of small changes to make. Having the ability to render the body in small segments saves us valuable turnaround time.
+
 ### Head
 
 ### Chest
