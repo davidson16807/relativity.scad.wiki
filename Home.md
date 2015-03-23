@@ -24,7 +24,7 @@ All the original geometry primitives are still there if you need them, and you c
 
 First, in place of `center` is a new attribute, `anchor`. This attribute specifies where the axis of rotation is to be placed relative to the object. The `anchor` attribute is given as a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates the anchor is to be centered along an axis. 
 
- | -1 | 0 | +1
+ | +1 | 0 | -1
 --------- | --------- | --------- | ---------
 X| ![anchor = \[1,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor100.png) anchor = [1,0,0] | ![anchor = \[0,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor000.png) anchor = [0,0,0]| ![anchor = \[-1,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor-100.png) anchor = [-1,0,0] 
 Y| ![anchor = \[0,1,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor010.png) anchor = [0,1,0] | ![anchor = \[0,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor000.png) anchor = [0,0,0] | ![anchor = \[0,-1,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor0-10.png) anchor = [0,-1,0]
