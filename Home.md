@@ -129,6 +129,8 @@ relativity.scad exposes a dynamic variable, `$parent_size`, in case there are an
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/parent_size1.png)
 
+The [[tree demo]] provides a good example for the `parent()` and `$parent_size` functionality.
+
 To ease the use of `$parent_size`, geometric primitives for `rod` and `ball` accept `size` as their first parameter argument, much like `cube` and `box`. 
 
 	rod([50,50,50])
@@ -150,18 +152,6 @@ An interesting consequence to this means you can pass `rod` and `ball` different
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/parent_size3.png)
 
 Another, more unfortunate side effect means `rod` does not currently support multiple diameters/radii through the `d1` and `d2` parameters. This may change as need arises, but for now you can still use the original `cylinder` primitive when circumstances call for it.
-
-In the examples above, we often create a child object that has the same shape as its parent but with a slightly smaller size. relativity.scad also offers an additional module, `parent()` for these circumstances. When invoked as a child, the `parent()` module creates an object with the same size and shape as its parent.  Size can be optionally supplied if one only wants to copy the shape.
-
-	ball(d=50)
-	align(top)
-	parent(anchor=bottom)
-	align(top)
-	parent(.5*$parent_size, anchor=bottom);
-
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/parent1.png)
-
-The [[tree demo]] provides a good example for the `parent()` and `$parent_size` functionality.
 
 ### CSG
 
