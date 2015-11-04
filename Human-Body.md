@@ -272,15 +272,20 @@ Its not much now, but we'll add to it as time goes on.
 
 Making these changes doesn't just reduce mental overhead. As time goes on, a full body render will take many minutes to complete. Having to wait several minutes to view a small change is unacceptable. This is a large project after all, and we have a lot of small changes to make. Having the ability to render the body in small segments saves us valuable turnaround time.
 
+### Limbs
+
+Our body so far is rather crude. Right now it's just a bunch of balls floating in space. We want to connect those balls to make limbs. The quickest way to do this is to take the hull between certain ball pairs. 
+
+You'll notice the bones we render are quite a bit thicker than they are in real life. This is because we took the hull between condyles, which are usually the thickest part of the bones. For some added realism, we'll have to create some placeholder balls within the condyles. These will indicate how thick the bones should be at a given point. They'll also help when we start designating muscle attachment points.
+
+
 ### Head
 
 ### Chest
 
-### Legs
+### Hands
 
-### Legs
-
-### Arms
+### Feet
 
 ## Muscle
 
