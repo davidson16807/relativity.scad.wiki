@@ -276,8 +276,9 @@ Making these changes doesn't just reduce mental overhead. As time goes on, a ful
 
 Our body so far is rather crude. Right now it's just a bunch of balls floating in space. We want to connect those balls to make limbs. The quickest way to do this is to take the hull between certain ball pairs. 
 
-You'll notice the bones we render are quite a bit thicker than they are in real life. This is because we took the hull between condyles, which are usually the thickest part of the bones. For some added realism, we'll have to create some placeholder balls within the condyles. These will indicate how thick the bones should be at a given point. They'll also help when we start designating muscle attachment points.
+You'll notice the bones we render are a bit thicker than they are in real life. This is because we took the hull between condyles, which are usually the thickest part of a bone. For some added realism, we'll have to create placeholder balls within the condyles. These will indicate how thick the bones should be at a given point. Do note that these placeholders should not always be located at the center of their respective condyles. 
 
+There's another thing you might notice. Look at the distal bones on the limbs of a real skeleton (that is to say, look at the bones further out from the torso). These bones come in pairs. On the arms, we have the radius and ulna, and on the legs we have the tibia and fibula. These bones exist so that we can twist our feet and hands. We'll need to specify additional condyles for these bones. 
 
 ### Head
 
