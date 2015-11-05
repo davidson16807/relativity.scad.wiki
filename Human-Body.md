@@ -8,7 +8,7 @@ In this tutorial we will show you how to model the human body. This is an ongoin
 
 ![](http://thingiverse-production-new.s3.amazonaws.com/renders/40/ce/9e/36/03/Screenshot_2015-03-09_22.41.58_preview_featured.jpg)
 
-We're striving for realism, here - this is not meant to be a mannequin or cartoon character. We will attempt to maintain correct body proportions using a method that's common to classical figure drawing. Bone, muscle, and cartilage will all be present. If you have any experience in figure drawing, your input is welcome. Feel free to edit this document or submit a [pull request](https://github.com/davidson16807/relativity.scad/pulls) with your changes to the body.scad script.
+We're striving for realism, here - this is not meant to be a mannequin or cartoon character, at least not in its finished form. We will attempt to maintain correct body proportions using a method that's common to classical figure drawing. Bone, muscle, and cartilage will all be present. If you have any experience in figure drawing, your input is welcome. Feel free to edit this document or submit a [pull request](https://github.com/davidson16807/relativity.scad/pulls) with your changes to the body.scad script.
 
 Also please note this is a project that is meant to push the limits of OpenSCAD. As of 3/10/2015, rendering a model of the full body takes 2-3 minutes on my machine. This is done on an overclocked liquid cooled CPU. If you wish to follow along, it is *highly* recommended you do so by rendering one small region of the body at a time. As you will see, relativity.scad makes this rather easy with some help from the [[attach()|CSG-operations#attach]] module. You can still render the full body, but it is recommended your computer have at minimum 16 GB of memory. It is also recommended you use a stable release of OpenSCAD - I've tried this on development builds but have gotten  mixed results. 
 
@@ -177,7 +177,7 @@ The arms begin at 1.5 units over from the bottom of the neck. The distance from 
  
 ### Housekeeping
 
-Here we have the simplest model possible and we've already taken 50 lines of code. The human body is a great deal more complex than a stepper motor. We've got to organize this code. 
+Here we have the simplest model possible and we've already taken 50 lines of code. The human body is a great deal more complex than a [[stepper motor]]. We've got to organize this code. 
 
 Fortunately, the `attach()` module makes this easy. We can write modules for each segment of the body, detail each segment in isolation, then stitch them all back together in one final render. 
 
@@ -265,7 +265,7 @@ The above code renders identically to our previous illustrations.
 
 Making this change doesn't just reduce mental overhead. As time goes on, a full body render will take many minutes to complete. Having to wait several minutes to view a small change is unacceptable. This is a large project after all, and we have a lot of small changes to make. Having the ability to render the body in small segments saves us valuable turnaround time.
 
-Before we go any further, there's one more change we need to make. We'll add a set of new modules to represent the way we want to view the body. These modules will be known as "views", and they're part of a larger concept that software developers call the "Model-View" pattern. Geometric primitives that represent the body (called "models") will be kept separate from CSG operations that indicate how we wish to view the body (called "views"). The first view we add will take a body segment model as a child and render it as a skeleton.
+Before we go any further, there's one more change we need to make. We'll add a set of new modules to represent the way we want to view the body. These modules will be known as "views", and they're part of a larger concept that software developers call the [Model-View](https://en.wikipedia.org/wiki/Model–view–controller) pattern. Geometric primitives that represent the body (called "models") will be kept separate from CSG operations that indicate how we wish to view the body (called "views"). The first view we add will take a body segment model as a child and render it as a skeleton.
 
     module skeleton(){
         color("white")
