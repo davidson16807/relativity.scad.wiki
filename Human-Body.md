@@ -91,6 +91,7 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
 
 2.5 units below the Ilium is the lower [[condyle|http://en.wikipedia.org/wiki/Condyle_%28anatomy%29]] (big lump) of the femur (thigh bone). Another 2.5 units below that is a condyle for the tibia (shin bone).
 
+    mirrored(y)
     ball(unit, $class="cranium bone"){
     align(-z)
     rod(d=1/3*unit, h=unit, $class="cervical bone"){
@@ -125,6 +126,7 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
 
 The arms begin at 1.5 units over from the bottom of the neck. The distance from the shoulder to the elbow ("humerus") is 2 units, and the distance from the elbow to the hand ("ulna") is 1.75. 
 
+	mirrored(y)
 	ball(unit, $class="cranium bone"){
         align(-z)
         rod(d=1/3*unit, h=unit, $class="cervical bone"){
