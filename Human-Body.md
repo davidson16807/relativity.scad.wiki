@@ -273,7 +273,9 @@ The first such module we add takes a body segment module as a child and renders 
 		children();
 	}
 
-Its not much now, but we'll add to it as time goes on.
+Its not much now, but we'll add to it as time goes on. On a side note, our skeletons are white, now.
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/4.png)
 
 Making these changes doesn't just reduce mental overhead. As time goes on, a full body render will take many minutes to complete. Having to wait several minutes to view a small change is unacceptable. This is a large project after all, and we have a lot of small changes to make. Having the ability to render the body in small segments saves us valuable turnaround time.
 
@@ -281,7 +283,46 @@ Making these changes doesn't just reduce mental overhead. As time goes on, a ful
 
 Our body so far is rather crude. Right now it's just a bunch of balls floating in space. We want to connect those balls to make limbs. The quickest way to do this is to take the hull between certain ball pairs. 
 
-You'll notice the bones we render are a bit thicker than they are in real life. This is because we took the hull between condyles, which are usually the thickest part of a bone. For some added realism, we'll have to create placeholder balls within the condyles. These will indicate how thick the bones should be at a given point. Do note that these placeholders should not always be located at the center of their respective condyles. 
+    module skeleton(){
+        color("white")
+        mirrored(y)
+        hulled("ulna", $class="ulna")
+        hulled("humerus", $class="humerus")
+        hulled("femur", $class="femur")
+        hulled("tibia", $class="tibia")
+        children();
+    }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/5.png)
+
+A few problems exist. We can obviously tell the femur is missing because we never specified a second condyle for it. That's because the position of this condyle requires some attention to detail. Let's take a look at our reference photo, again. We see the top condyle of the femur is oblong. We can approximate it by two balls of different size. The first ball is 1/4 cranial units in diameter and it's center is aligned with the y axis of the rear pubis (that is, the bottom part of the pelvis). The second ball is half a cranial unit and its top part aligns with the y axis of the first ball.
+
+    module leg(){
+        ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
+            align(-x+y)
+            ball(d=1/4*unit, anchor=-y, $class="femur condyle bone")
+            ball(d=1/2*unit, anchor=-y+z, $class="femur condyle bone");
+        }
+
+        translate(2.5*unit*down)
+        translate(25*y)
+        ball(1/2*unit, anchor=-y+z, $class="femur condyle bone")
+        align(x-z)
+        ball(1/2*unit, anchor=x+z, $class="tibia condyle bone")
+        align(z)
+        translate(2.5*unit*down)
+        ball(1/4*unit, anchor=-z, $class="tibia bone");
+    }
+
+Here's the model by its lonesome:
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/6.png)
+
+And here's the model with the view:
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/7.png)
+
+We can also see the bones we render are a bit thicker than they should be. This is because we took the hull between condyles, which are usually the thickest part of a bone. For some added realism, we'll have to create placeholder balls within the condyles. These will indicate how thick the bones should be at a given point. Do note that these placeholders should not always be located at the center of their respective condyles. 
 
 There's another thing you might notice. Look at the distal bones on the limbs of a real skeleton (that is to say, look at the bones further out from the torso). These bones come in pairs. On the arms, we have the radius and ulna, and on the legs we have the tibia and fibula. These bones exist so that we can twist our feet and hands. We'll need to specify additional condyles for these bones. 
 
