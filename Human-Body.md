@@ -322,7 +322,61 @@ And here's the model with the view:
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/7.png)
 
-We can also see the bones we render are a bit thicker than they should be. This is because we took the hull between condyles, which are usually the thickest part of a bone. For some added realism, we'll have to create placeholder balls within the condyles. These will indicate how thick the bones should be at a given point. Do note that these placeholders should not always be located at the center of their respective condyles. 
+We can also see the bones we render are a bit thicker than they should be. This is because we took the hull between condyles, which are usually the thickest part of a bone. We need to decouple the condyles from the balls that designate the rest of the bone. This requires creating new balls. While we're at it, let's refine the condyles we created from the last step.
+
+    module leg(){
+        ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
+            align(-x+y)
+            ball(d=1/4*unit, anchor=-y, $class="condyle")
+            ball(d=1/2*unit, anchor=-y+z, $class="condyle"){
+                ball(d=1/4*unit,            $class="femur");
+            }
+        }
+
+        translate(2.5*unit*down)
+        translate(1*inch*y)
+        ball(d=1/4*unit, anchor=-y+z, $class="condyle bone"){
+            
+            align(y)
+            ball(d=1/4*unit, anchor=-y, $class="condyle bone");
+
+            align(x+y)
+            ball(d=1/4*unit, anchor=x, $class="femur bone");
+
+            align(y-z)
+            ball(d=1/2*unit, anchor=z, $class="condyle bone"){
+                align(x)
+                ball(d=1/4*unit, anchor=x, $class="tibia bone")
+                align(z)
+                translate(2.5*unit*down)
+                ball(d=1/4*unit, anchor=-z, $class="tibia bone");
+            }
+        }
+    }
+
+    module arm(){
+        ball(d=1/4*unit, anchor=center, $class="humerus bone");
+
+        translate(2*unit*y)
+        ball(d=1/4*unit, anchor=center, $class="humerus bone"){
+            ball(d=1/4*unit, anchor=z, $class="condyle bone");
+            ball(d=1/4*unit, anchor=-z, $class="condyle bone");
+            align(y){
+                ball(d=1/4*unit, anchor=-y+z, $class="ulna bone");
+                translate(1.75*unit*y){
+                    ball(d=1/8*unit, anchor=y+z, $class="ulna bone");
+                }
+            }
+        }
+    }
+
+Again, without the view:
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/8.png)
+
+And with the view:
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/9.png)
 
 There's another thing you might notice. Look at the distal bones on the limbs of a real skeleton (that is to say, look at the bones further out from the torso). These bones come in pairs. On the arms, we have the radius and ulna, and on the legs we have the tibia and fibula. These bones exist so that we can twist our feet and hands. We'll need to specify additional condyles for these bones. 
 
