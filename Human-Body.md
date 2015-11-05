@@ -293,13 +293,9 @@ Our body so far is rather crude. Right now it's just a bunch of balls floating i
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/5.png)
 
-A few problems exist. 
+A few problems exist. The bones aren't as "bumpy" as we'd hope, and the femur is still missing. This is because we haven't yet gotten into details. The condyles can often be pretty complex, and they only represent the outermost segment of the bone. The upper condyle of the femur was so complex we left it out entirely. We need to break these components down some.
 
-
-
-We can also see the bones we render aren't as "bumpy" as we'd hope. This is because we took the hull between condyles, which are usually the thickest part of a bone. We need to decouple the condyles from the balls that designate the inner portion of the bone. This requires adding more balls. While we're at it, let's refine the condyles we created from the last step.
-
-This is part of the reason our femur is missing. We never specified a second condyle for it, since the position of this condyle requires some attention to detail. Let's take a look at our reference photo, again. We see the top condyle of the femur is oblong. We can approximate it by two balls of different size. The first ball is 1/4 cranial units in diameter and it's center is aligned with the y axis of the rear pubis (that is, the bottom part of the pelvis). The second ball is half a cranial unit and its top part aligns with the y axis of the first ball.
+First, the femur. Let's take a look at our reference photo, again. We see the top condyle of the femur is oblong. We can approximate it by two balls of different size. The first ball is 1/4 cranial units in diameter and it's center is aligned with the y axis of the rear pubis (that is, the bottom part of the pelvis). The second ball is half a cranial unit and its top part aligns with the y axis of the first ball.
 
     module leg(){
         ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
@@ -442,9 +438,9 @@ And here's what it looks like when we reapply the view:
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/11.png)
 
-### Head
-
 ### Chest
+
+### Head
 
 ### Hands
 
