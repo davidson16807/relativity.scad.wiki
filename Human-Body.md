@@ -59,7 +59,7 @@ First, we'll need to establish a size for our cranial unit. The [[height of the 
 
 The cranium, as mentioned, is a simple sphere.
     
-	ball(unit, $class="cranium bone");
+    ball(unit, $class="cranium bone");
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/0.png)
 
@@ -126,8 +126,8 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
 
 The arms begin at 1.5 units over from the bottom of the neck. The distance from the shoulder to the elbow ("humerus") is 2 units, and the distance from the elbow to the hand ("ulna") is 1.75. 
 
-	mirrored(y)
-	ball(unit, $class="cranium bone"){
+    mirrored(y)
+    ball(unit, $class="cranium bone"){
         align(-z)
         rod(d=1/3*unit, h=unit, $class="cervical bone"){
             
@@ -265,11 +265,11 @@ In addition, we'll add a set of new modules to represent the way we want to view
 
 The first such module we add takes a body segment module as a child and renders it as a skeleton.
 
-	module skeleton(){
-		color("white")
-		mirrored(y)
-		children();
-	}
+    module skeleton(){
+        color("white")
+        mirrored(y)
+        children();
+    }
 
 Its not much now, but we'll add to it as time goes on. On a side note, our skeleton is white, now.
 
@@ -318,6 +318,8 @@ This is part of the reason our femur is missing. We never specified a second con
         ball(1/4*unit, anchor=-z, $class="tibia bone");
     }
 
+Let's turn off the white "skeleton" view for now. This way we'll better see the balls we placed:
+
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/6.png)
 
 Now, the lower condyle of the femur also requires some detail. We can break the condyle down into 3 balls, one of which designates the attatchment to the rest of the bone.
@@ -352,6 +354,8 @@ Now, the lower condyle of the femur also requires some detail. We can break the 
         }
     }
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/7.5.png)
+
 The distal condyle of the humerus can be similarly broken into 3 parts. The ulna can also be offset a little bit, so that it aligns with the botttom ball of the distal humerus condyle.
 
     module arm(){
@@ -373,7 +377,6 @@ The distal condyle of the humerus can be similarly broken into 3 parts. The ulna
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/8.png)
 
 There's another thing you might notice. Look at the distal bones on the limbs of a real skeleton (that is to say, look at the bones further out from the torso). These bones come in pairs. On the arms, we have the radius and ulna, and on the legs we have the tibia and fibula. These bones exist so that we can twist our feet and hands. We'll need to specify additional condyles for these bones. 
-
 
     module leg(){
         ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
