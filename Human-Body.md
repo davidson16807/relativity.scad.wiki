@@ -436,6 +436,10 @@ There's another thing you might notice. Look at the distal bones on the limbs of
         }
     }
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/10.png)
+
+And here's what it looks like when we reapply the view:
+
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/11.png)
 
 ### Head
