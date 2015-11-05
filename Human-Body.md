@@ -215,7 +215,7 @@ Fortunately, the `attach()` module makes this easy. We can write modules for eac
             align(-x-1.5*z, $class="shoulder")
             translate(1.5*unit*y)
             children();
-            
+
             align(-z, $class="ribs bone")
             ball(unit)
             align(-z)
@@ -461,7 +461,7 @@ Compared with the limbs, we find the torso is now way under-detailed. Fortunatel
     module skeleton(){
         color("white")
         mirrored(y)
-        hulled("pelvis", $class="pelvis")
+        hulled("ilium,pubis", $class="ilium,pubis")
         hulled("ulna", $class="ulna")
         hulled("humerus", $class="humerus")
         hulled("femur", $class="femur")
@@ -470,6 +470,53 @@ Compared with the limbs, we find the torso is now way under-detailed. Fortunatel
     }
 
 Now, the chest. The chest is a surprisingly complicated blob. We can't simply approximate it by a oblong spheroid. We can however model it by a series of cranial unit spheres. 
+
+
+    module chest(){
+        rod(d=1/3*unit, h=unit, $class="cervical bone"){
+            align(-x-1.5*z, $class="shoulder")
+            translate(1.5*unit*y)
+            children();
+
+            align(-2*z)
+            assign($class="ribs bone"){
+                //upper center
+                ball(d=unit, anchor=center){
+                    //lower center
+                    align(-z)
+                    ball(d=unit);
+
+                    box(1/6*unit, anchor=-y-z, $class="shoulderblade bone");
+                }
+
+                //upper front
+                align(-x)
+                ball(d=unit, anchor=-x+z);
+
+                //upper back
+                align(-x)
+                ball(d=unit, anchor=-y+z){
+                    align(x+z)
+                    ball(1/6*unit, anchor=-x+y-z, $class="collarbone bone");
+
+                    //lower back
+                    ball(d=unit, anchor=top)
+                    align(-x)
+                    box(1/8*unit, anchor=x, $class="shoulderblade bone");
+
+                    //lower front
+                    align(x)
+                    ball(d=unit, anchor=top){
+                        ball(d=unit, anchor=top)
+                        align(-x-y-z, $class="waist")
+                        children();
+                    }
+                }
+            }
+        }
+    }
+
+We are also missing the shoulder blades. 
 
     module chest(){
         rod(d=1/3*unit, h=unit, $class="cervical"){
