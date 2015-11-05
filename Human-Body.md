@@ -111,7 +111,7 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
                         translate(25*y)
                         ball(1/2*unit, anchor=-y+z, $class="condyle bone"){
                             align(x-z)
-                            ball(1/2*unit, anchor=x+z, $class="condyle bone")
+                            ball(1/2*unit, anchor=x+z, $class="tibia condyle bone")
                             align(z)
                             translate(2.5*unit*down)
                             ball(1/4*unit, anchor=-z, $class="tibia bone");
@@ -162,7 +162,7 @@ The arms begin at 1.5 units over from the bottom of the neck. The distance from 
                         translate(25*y)
                         ball(1/2*unit, anchor=-y+z, $class="condyle bone"){
                             align(x-z)
-                            ball(1/2*unit, anchor=x+z, $class="condyle bone")
+                            ball(1/2*unit, anchor=x+z, $class="tibia condyle bone")
                             align(z)
                             translate(2.5*unit*down)
                             ball(1/4*unit, anchor=-z, $class="tibia bone");
@@ -242,7 +242,7 @@ Fortunately, the `attach()` module makes this easy. We can write modules for eac
         translate(25*y)
         ball(1/2*unit, anchor=-y+z, $class="condyle bone")
         align(x-z)
-        ball(1/2*unit, anchor=x+z, $class="condyle bone")
+        ball(1/2*unit, anchor=x+z, $class="tibia condyle bone")
         align(z)
         translate(2.5*unit*down)
         ball(1/4*unit, anchor=-z, $class="tibia bone");
