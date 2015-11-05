@@ -380,6 +380,67 @@ And with the view:
 
 There's another thing you might notice. Look at the distal bones on the limbs of a real skeleton (that is to say, look at the bones further out from the torso). These bones come in pairs. On the arms, we have the radius and ulna, and on the legs we have the tibia and fibula. These bones exist so that we can twist our feet and hands. We'll need to specify additional condyles for these bones. 
 
+
+    module leg(){
+        ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
+            align(-x+y)
+            ball(d=1/4*unit, anchor=-y, $class="condyle")
+            ball(d=1/2*unit, anchor=-y+z, $class="condyle"){
+                ball(d=1/4*unit,            $class="femur");
+            }
+        }
+
+        translate(2.5*unit*down)
+        translate(1*inch*y)
+        ball(d=1/4*unit, anchor=-y+z, $class="condyle bone"){
+            
+            align(y)
+            ball(d=1/4*unit, anchor=-y, $class="condyle bone");
+
+            align(x+y)
+            ball(d=1/4*unit, anchor=x, $class="femur bone");
+
+            align(y-z)
+            ball(d=1/2*unit, anchor=z, $class="condyle bone"){
+                align(-x+y)
+                ball(d=1/6*unit, anchor=-x+y, $class="fibula bone");
+
+                align(x)
+                ball(d=1/4*unit, anchor=x, $class="tibia bone")
+                align(z)
+                translate(2.5*unit*down)
+                ball(d=1/4*unit, anchor=-z, $class="tibia bone"){
+
+                    align(-x+y)
+                    ball(d=1/6*unit, anchor=center, $class="fibula bone");
+                }
+            }
+        }
+    }
+    module arm(){
+        ball(d=1/4*unit, anchor=center, $class="humerus bone");
+
+        translate(2*unit*y)
+        ball(d=1/4*unit, anchor=center, $class="humerus bone"){
+            ball(d=1/4*unit, anchor=z, $class="condyle bone");
+            ball(d=1/4*unit, anchor=-z, $class="condyle bone");
+            align(y){
+                ball(d=1/4*unit, anchor=-y+z, $class="ulna bone");
+                ball(d=1/8*unit, anchor=-y-z, $class="radius bone");
+                translate(1.75*unit*y){
+                    ball(d=1/8*unit, anchor=y-z, $class="radius bone")
+                    assign($class="wrist")
+                    children();
+
+                    //hand
+                    ball(d=1/8*unit, anchor=y+z, $class="ulna bone");
+                }
+            }
+        }
+    }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/11.png)
+
 ### Head
 
 ### Chest
