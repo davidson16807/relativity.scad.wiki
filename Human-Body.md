@@ -54,7 +54,7 @@ We'll try to use the same methods from this video, but from time to time we'll n
 
 First, we'll need to establish a size for our cranial unit. The [[height of the average male|http://www.wolframalpha.com/input/?i=height+of+the+average+male]] is around 5'6" or 1670mm. We observe from our reference that the total body height is around 12.5 cranial units.
 
-    height = 1670mm;
+    height = 1670;
     unit = height/11.5;
 
 The cranium, as mentioned, is a simple sphere.
@@ -65,10 +65,10 @@ The cranium, as mentioned, is a simple sphere.
 
 Note the conventions we will use for class names: "bone" is appended to anything that's a bone. This will help us later when selectively rendering different parts of the body.
 
-We won't fuss with details yet, so we'll skip the face. The neck starts at the base of the cranium and is also 1 cranial unit in length. Its diameter is smaller, we'll say a third of the cranial unit. Below that are the ribs, which for now will be 2 spheres of 1 unit each. The lower back ("lumbar") is another unit past this, followed by the hip bones ("ilium"), which in males are two unit spheres placed side-by-side. The human body is roughly symmetric, so we will invoke mirrored(y) to save us from doing everything twice. Since everything is mirrored along the y axis, we ought to pick a side to work with, for consistency. Every we do will be done in the +y region
+We won't fuss with details yet, so we'll skip the face. The neck starts at the base of the cranium and is also 1 cranial unit in length. Its diameter is smaller, we'll say a third of the cranial unit. Below that are the ribs, which for now will be 2 spheres of 1 unit each. The lower back ("lumbar") is another unit past this, followed by the hip bones ("ilium"), which in males are two unit spheres placed side-by-side. The human body is roughly symmetric, so we will invoke mirrored(y) to save us from doing everything twice. Since everything is mirrored along the y axis, we ought to pick a side to work with, for consistency. Everything we do will be done in the +y region.
 
-	mirrored(y)
-	ball(unit, $class="cranium bone"){
+    mirrored(y)
+    ball(unit, $class="cranium bone"){
         align(-z)
         rod(d=1/3*unit, h=unit, $class="cervical bone"){
             align(-z, $class="ribs bone")
@@ -91,9 +91,9 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
 
 2.5 units below the Ilium is the lower [[condyle|http://en.wikipedia.org/wiki/Condyle_%28anatomy%29]] (big lump) of the femur (thigh bone). Another 2.5 units below that is a condyle for the tibia (shin bone).
 
-	ball(unit, $class="cranium bone"){
-        align(-z)
-        rod(d=1/3*unit, h=unit, $class="cervical bone"){
+    ball(unit, $class="cranium bone"){
+    align(-z)
+    rod(d=1/3*unit, h=unit, $class="cervical bone"){
             align(-z, $class="ribs bone")
             ball(unit){
                 align(-z)
@@ -178,6 +178,9 @@ The arms begin at 1.5 units over from the bottom of the neck. The distance from 
 Here we have the simplest model possible and we've already taken 50 lines of code. The human body is a great deal more complex than a stepper motor. We've got to organize this code. 
 
 Fortunately, the `attach()` module makes this easy. We can write modules for each segment of the body, detail each segment in isolation, then stitch them all back together in one final render. 
+
+    height = 1670;
+    unit = height/11.5;
 
     body();
     
