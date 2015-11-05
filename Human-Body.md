@@ -36,7 +36,7 @@ Tied in with this problem is the fact that parts of the body such as the head ca
 
 You might think using OpenSCAD is crippling us in a way, forcing us to work with geometric primitives, but artists have already worked with geometric primitives for some time. It turns out to be much easier drawing simple objects like spheres, as opposed to nebulous things like heads. 
 
-[[http://www.conceptart.org/forums/attachment.php?attachmentid=1309337&stc=1&d=1314354863.jpg|width=500px]]
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head.jpg|width=500px]]
 
 The method we use for this exercise was developed in order to combat the problems we outlined. It was first developed by an man named [Robert Beverley Hale](http://en.wikipedia.org/wiki/Robert_Beverly_Hale). Like with past methods, he established a way to compare sizes among certain parts of the body. Unlike his predecessors, though, he based his measurements off the skeleton, with the cranium acting as the primary unit of measure. There is a unique advantage towards using the cranium as a unit of measure - it has roughly the same diameter no matter what the vantage point. In other words, we can model it as a simple sphere. All other measurements in the body can be derived from this unit by simply observing the body from the right vantage point. As an added benefit, bones like the cranium are much less subject to variation, which means we do not need to rely on arbitrary measurement when OpenSCAD calls for precise values.
 
