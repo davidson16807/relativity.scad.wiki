@@ -295,7 +295,20 @@ Our body so far is rather crude. Right now it's just a bunch of balls floating i
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/5.png)
 
-A few problems exist. We can obviously tell the femur is missing because we never specified a second condyle for it. That's because the position of this condyle requires some attention to detail. Let's take a look at our reference photo, again. We see the top condyle of the femur is oblong. We can approximate it by two balls of different size. The first ball is 1/4 cranial units in diameter and it's center is aligned with the y axis of the rear pubis (that is, the bottom part of the pelvis). The second ball is half a cranial unit and its top part aligns with the y axis of the first ball.
+A few problems exist. 
+
+
+Here's the model by its lonesome:
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/6.png)
+
+And here's the model with the view:
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/7.png)
+
+We can also see the bones we render aren't as "bumpy" as we'd hope. This is because we took the hull between condyles, which are usually the thickest part of a bone. We need to decouple the condyles from the balls that designate the inner portion of the bone. This requires adding more balls. While we're at it, let's refine the condyles we created from the last step.
+
+This is part of the reason our femur is missing. We never specified a second condyle for it, since the position of this condyle requires some attention to detail. Let's take a look at our reference photo, again. We see the top condyle of the femur is oblong. We can approximate it by two balls of different size. The first ball is 1/4 cranial units in diameter and it's center is aligned with the y axis of the rear pubis (that is, the bottom part of the pelvis). The second ball is half a cranial unit and its top part aligns with the y axis of the first ball.
 
     module leg(){
         ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
@@ -314,15 +327,7 @@ A few problems exist. We can obviously tell the femur is missing because we neve
         ball(1/4*unit, anchor=-z, $class="tibia bone");
     }
 
-Here's the model by its lonesome:
-
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/6.png)
-
-And here's the model with the view:
-
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/7.png)
-
-We can also see the bones we render are a bit thicker than they should be. This is because we took the hull between condyles, which are usually the thickest part of a bone. We need to decouple the condyles from the balls that designate the rest of the bone. This requires creating new balls. While we're at it, let's refine the condyles we created from the last step.
+Now, the lower condyle of the femur also requires some detail. We can break the condyle down into 3 balls, one of which designates the attatchment to the rest of the bone.
 
     module leg(){
         ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
@@ -354,6 +359,8 @@ We can also see the bones we render are a bit thicker than they should be. This 
         }
     }
 
+The distal condyle of the humerus can be similarly broken into 3 parts. The ulna can also be offset a little bit, so that it aligns with the botttom ball of the distal humerus condyle.
+
     module arm(){
         ball(d=1/4*unit, anchor=center, $class="humerus bone");
 
@@ -370,13 +377,7 @@ We can also see the bones we render are a bit thicker than they should be. This 
         }
     }
 
-Again, without the view:
-
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/8.png)
-
-And with the view:
-
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/9.png)
 
 There's another thing you might notice. Look at the distal bones on the limbs of a real skeleton (that is to say, look at the bones further out from the torso). These bones come in pairs. On the arms, we have the radius and ulna, and on the legs we have the tibia and fibula. These bones exist so that we can twist our feet and hands. We'll need to specify additional condyles for these bones. 
 
