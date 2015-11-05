@@ -261,9 +261,11 @@ Fortunately, the `attach()` module makes this easy. We can write modules for eac
         }
     }
 
-In addition, we'll add a set of new modules to represent the way we want to view the body. This will demonstrate something software developers call the "Model-View" pattern. Geometric primitives that represent the body will be kept separate from CSG operations that indicate how we wish to view the body. This allows us to switch our view of the body without changing the code used to render the body itself. We can, for instance, view the skeleton of the upper body, then with a single line of code view only the muscles. Then, with another line we can switch to viewing muscles of the lower body.
+The above code renders identically to our previous illustrations.
 
-The first such module we add takes a body segment module as a child and renders it as a skeleton.
+Making this change doesn't just reduce mental overhead. As time goes on, a full body render will take many minutes to complete. Having to wait several minutes to view a small change is unacceptable. This is a large project after all, and we have a lot of small changes to make. Having the ability to render the body in small segments saves us valuable turnaround time.
+
+Before we go any further, there's one more change we need to make. We'll add a set of new modules to represent the way we want to view the body. These modules will be known as "views", and they're part of a larger concept that software developers call the "Model-View" pattern. Geometric primitives that represent the body (called "models") will be kept separate from CSG operations that indicate how we wish to view the body (called "views"). The first view we add will take a body segment model as a child and render it as a skeleton.
 
     module skeleton(){
         color("white")
@@ -271,11 +273,25 @@ The first such module we add takes a body segment module as a child and renders 
         children();
     }
 
-Its not much now, but we'll add to it as time goes on. On a side note, our skeleton is white, now.
+We invoke it like so:
+
+    skeleton() body();
+
+Its not much now, but we'll add to it as time goes on. 
+
+We'll also add another view to illustrate the whole "model-view" concept. This view also takes a body segment model as a child, but unlike the `skeleton()` view, it renders only muscle.
+
+    module muscles(){
+        color("red")
+        show("muscle")
+        children();
+    }
+
+Seperating model and view allows us to swap out view without changing model, and vice versa. We can, for instance, view the skeleton of the upper body (`skeleton() upper_body();`), then with a slight tweak view only the muscles (`muscles() upper_body()`). Then, with another slight tweak we can switch to viewing muscles of the lower body (`muscles() lower_body()`). We don't have to pour over hundreds of lines expressing body proportion if all we want to do is change view. 
+
+Oh, and by the way, our skeleton is white, now.
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/4.png)
-
-Making these changes doesn't just reduce mental overhead. As time goes on, a full body render will take many minutes to complete. Having to wait several minutes to view a small change is unacceptable. This is a large project after all, and we have a lot of small changes to make. Having the ability to render the body in small segments saves us valuable turnaround time.
 
 ### Limbs
 
