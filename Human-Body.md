@@ -261,8 +261,6 @@ Fortunately, the `attach()` module makes this easy. We can write modules for eac
         }
     }
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/3.png)
-
 In addition, we'll add a set of new modules to represent the way we want to view the body. This will demonstrate something software developers call the "Model-View" pattern. Geometric primitives that represent the body will be kept separate from CSG operations that indicate how we wish to view the body. This allows us to switch our view of the body without changing the code used to render the body itself. We can, for instance, view the skeleton of the upper body, then with a single line of code view only the muscles. Then, with another line we can switch to viewing muscles of the lower body.
 
 The first such module we add takes a body segment module as a child and renders it as a skeleton.
@@ -273,7 +271,7 @@ The first such module we add takes a body segment module as a child and renders 
 		children();
 	}
 
-Its not much now, but we'll add to it as time goes on. On a side note, our skeletons are white, now.
+Its not much now, but we'll add to it as time goes on. On a side note, our skeleton is white, now.
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/4.png)
 
@@ -298,13 +296,6 @@ Our body so far is rather crude. Right now it's just a bunch of balls floating i
 A few problems exist. 
 
 
-Here's the model by its lonesome:
-
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/6.png)
-
-And here's the model with the view:
-
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/7.png)
 
 We can also see the bones we render aren't as "bumpy" as we'd hope. This is because we took the hull between condyles, which are usually the thickest part of a bone. We need to decouple the condyles from the balls that designate the inner portion of the bone. This requires adding more balls. While we're at it, let's refine the condyles we created from the last step.
 
@@ -326,6 +317,8 @@ This is part of the reason our femur is missing. We never specified a second con
         translate(2.5*unit*down)
         ball(1/4*unit, anchor=-z, $class="tibia bone");
     }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/6.png)
 
 Now, the lower condyle of the femur also requires some detail. We can break the condyle down into 3 balls, one of which designates the attatchment to the rest of the bone.
 
