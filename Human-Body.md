@@ -456,7 +456,7 @@ And here's what it looks like when we reapply the view:
 
 ### Torso
 
-Compared with the limbs, we find the torso is now way under detailed. Fortunately enough, we worked on the pelvis a little bit while detailing the femur. It only takes one of code to perform the hull.
+Compared with the limbs, we find the torso is now way under-detailed. Fortunately enough, we worked on the pelvis a little bit while detailing the femur. It only takes one line of code to perform the hull.
 
     module skeleton(){
         color("white")
@@ -471,29 +471,11 @@ Compared with the limbs, we find the torso is now way under detailed. Fortunatel
 
 Now, the chest. The chest is a surprisingly complicated blob. We can't simply approximate it by a oblong spheroid. We can however model it by a series of cranial unit spheres. 
 
-
     module chest(){
         rod(d=1/3*unit, h=unit, $class="cervical"){
-            align(-x+z)
-            box(point, $class="splenius");
-            align(x)
-            box(point, $class="scalenus muscle");
-            align(y)
-            box(point, $class="scalenus muscle");
-            align(x+y-z)
-            box(point, $class="trapezius");
-            align(-x-z)
-            box(point, $class="trapezius");
-
             align(-x-1.5*z)
             translate(1.5*unit*y)
             box(1/6*unit, anchor=x+y-z, $class="shoulderblade"){
-                align(-x)
-                box(point, $class="trapezius");
-
-                align(-x)
-                box(point, $class="triceps muscle");
-
                 align(x-y+z)
                 ball(1/6*unit, anchor=-x+y+z, $class="collarbone");
 
@@ -507,64 +489,31 @@ Now, the chest. The chest is a surprisingly complicated blob. We can't simply ap
             assign($class="ribs"){
                 //upper center
                 ball(d=unit, anchor=center){
-                    align(x)
-                    box(point, $class="pectoralis-major muscle");
-
-                    align(-x)
-                    box(point, $class="splenius");
-
-                    align(y)
-                    box(point, $class="scalenus");
-
-                    align(x)
-                    box(point, anchor=x, $class="subclavius muscle");
-                    
                     //lower center
                     align(-z)
                     ball(d=unit);
 
                     box(1/6*unit, anchor=-y-z, $class="shoulderblade");
-
-                    align(z)
-                    box(point, $class="trapezius");
                 }
 
                 //upper front
                 align(-x)
-                ball(d=unit, anchor=-x+z)
-                align(x)
-                box(point, $class="pectoralis-major muscle");
+                ball(d=unit, anchor=-x+z);
 
                 //upper back
                 align(-x)
                 ball(d=unit, anchor=-y+z){
                     align(x+z)
-                    ball(1/6*unit, anchor=-x+y-z, $class="collarbone")
-                    align(x)
-                    box(point, anchor=x, $class="subclavius muscle");
-
-                    align(x+z)
-                    box(point, $class="trapezius");
-                    align(x)
-                    box(point, $class="scalenus muscle");
-
-                    align(-x)
-                    box(point, $class="latisimus-dorsi muscle");
+                    ball(1/6*unit, anchor=-x+y-z, $class="collarbone");
 
                     //lower back
                     ball(d=unit, anchor=top)
                     align(-x)
-                    box(point, $class="latisimus-dorsi muscle")
                     box(1/8*unit, anchor=x, $class="shoulderblade");
                     
                     //lower front
                     align(x)
                     ball(d=unit, anchor=top){
-                        align(y)
-                        box(point, $class="pectoralis-major muscle");
-                        align(x)
-                        box(point, $class="pectoralis-major muscle");
-
                         ball(d=unit, anchor=top)
                         align(-x-y-z, $class="waist")
                         children();
@@ -573,7 +522,6 @@ Now, the chest. The chest is a surprisingly complicated blob. We can't simply ap
             }
         }
     }
-
 
 ### Head
 
