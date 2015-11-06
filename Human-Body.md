@@ -456,12 +456,19 @@ And here's what it looks like when we reapply the view:
 
 ### Torso
 
-Compared with the limbs, we find the torso is now way under-detailed. Fortunately enough, we worked on the pelvis a little bit while detailing the femur. It only takes one line of code to perform the hull.
+At this point our renders are getting slow. From now on we'll only display the body in segments, starting with the torso:
+
+    skeleton() 
+    chest()
+    attach("waist")
+    pelvis();
+
+Compared with the limbs, we find the torso is now waay under-detailed. Fortunately enough, we worked on the pelvis a little bit while detailing the femur. It only takes one line of code to perform the hull. Unlike most hull operations, this needs to be invoked *after* performing the `mirrored()` operation, so make sure it precedes this line in code, like so:
 
     module skeleton(){
         color("white")
+        hulled("ilium,pubis")
         mirrored(y)
-        hulled("ilium,pubis", $class="ilium,pubis")
         hulled("ulna", $class="ulna")
         hulled("humerus", $class="humerus")
         hulled("femur", $class="femur")
@@ -471,50 +478,43 @@ Compared with the limbs, we find the torso is now way under-detailed. Fortunatel
 
 Now, the chest. The chest is a surprisingly complicated blob. We can't simply approximate it by a oblong spheroid. We can however model it by a series of cranial unit spheres. 
 
+module chest(){
+    rod(d=1/3*unit, h=unit, $class="cervical bone"){
+        align(-x-1.5*z, $class="shoulder")
+        translate(1.5*unit*y)
+        children();
 
-    module chest(){
-        rod(d=1/3*unit, h=unit, $class="cervical bone"){
-            align(-x-1.5*z, $class="shoulder")
-            translate(1.5*unit*y)
-            children();
+        align(-2*z)
+        assign($class="ribs bone"){
+            //upper center
+            ball(d=unit, anchor=center){
+                //lower center
+                align(-z)
+                ball(d=unit);
+            }
 
-            align(-2*z)
-            assign($class="ribs bone"){
-                //upper center
-                ball(d=unit, anchor=center){
-                    //lower center
-                    align(-z)
-                    ball(d=unit);
+            //upper front
+            align(-x)
+            ball(d=unit, anchor=-x+z);
 
-                    box(1/6*unit, anchor=-y-z, $class="shoulderblade bone");
-                }
+            //upper back
+            align(-x)
+            ball(d=unit, anchor=-y+z){
 
-                //upper front
-                align(-x)
-                ball(d=unit, anchor=-x+z);
+                //lower back
+                ball(d=unit, anchor=top);
 
-                //upper back
-                align(-x)
-                ball(d=unit, anchor=-y+z){
-                    align(x+z)
-                    ball(1/6*unit, anchor=-x+y-z, $class="collarbone bone");
-
-                    //lower back
+                //lower front
+                align(x)
+                ball(d=unit, anchor=top){
                     ball(d=unit, anchor=top)
-                    align(-x)
-                    box(1/8*unit, anchor=x, $class="shoulderblade bone");
-
-                    //lower front
-                    align(x)
-                    ball(d=unit, anchor=top){
-                        ball(d=unit, anchor=top)
-                        align(-x-y-z, $class="waist")
-                        children();
-                    }
+                    align(-x-y-z, $class="waist")
+                    children();
                 }
             }
         }
     }
+}
 
 We are also missing the shoulder blades. 
 
