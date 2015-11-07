@@ -518,6 +518,8 @@ Now, the chest. The chest is a surprisingly complicated blob. We can't simply ap
 
 
 We are also missing the shoulder blades. 
+
+
     module chest(){
         rod(d=1/3*unit, h=unit, $class="cervical bone"){
             align(-x-z)
