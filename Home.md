@@ -4,8 +4,8 @@
 [Centering](#centering)  
 [Alignment](#alignment)  
 [Orientation](#orientation)  
-[Scaling](#scaling)  
-[CSG](#CSG)  
+[Sizing](#sizing)  
+[CSG](#csg)  
 [Demos](#demos)
 
 This OpenSCAD library adds functionality to size, position, and orient objects relative to other geometric primitives.   
