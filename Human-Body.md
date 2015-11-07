@@ -518,55 +518,45 @@ Now, the chest. The chest is a surprisingly complicated blob. We can't simply ap
 
 
 We are also missing the shoulder blades. 
-
     module chest(){
-        rod(d=1/3*unit, h=unit, $class="cervical"){
-            align(-x-1.5*z)
-            translate(1.5*unit*y)
-            box(1/6*unit, anchor=x+y-z, $class="shoulderblade"){
-                align(x-y+z)
-                ball(1/6*unit, anchor=-x+y+z, $class="collarbone");
-
-                assign($class="shoulder")
-                align(x-z)
+        rod(d=1/3*unit, h=unit, $class="cervical bone"){
+            align(-x-z)
+            translate(-unit/2*z){
+                //back
+                ball(unit, anchor=-y+z, $class="ribs bone")
+                color("purple")
+                align(-x-z)
+                box(1/6*unit, anchor=-x-y, $class="shoulderblade");
+                
+                color("green")
+                translate(3/2*unit*y)
+                box(1/6*unit, anchor=x+y-z, $class="shoulderblade"){
+                    align(x-z, $class="shoulder")
+                    children();
+                }
+                
+                translate(1.5*unit*y, $class="shoulder")
                 children();
             }
 
-
-            align(-2*z)
-            assign($class="ribs"){
-                //upper center
-                ball(d=unit, anchor=center){
-                    //lower center
-                    align(-z)
-                    ball(d=unit);
-
-                    box(1/6*unit, anchor=-y-z, $class="shoulderblade");
-                }
-
-                //upper front
-                align(-x)
-                ball(d=unit, anchor=-x+z);
-
-                //upper back
-                align(-x)
-                ball(d=unit, anchor=-y+z){
-                    align(x+z)
-                    ball(1/6*unit, anchor=-x+y-z, $class="collarbone");
-
-                    //lower back
-                    ball(d=unit, anchor=top)
-                    align(-x)
-                    box(1/8*unit, anchor=x, $class="shoulderblade");
-                    
-                    //lower front
-                    align(x)
-                    ball(d=unit, anchor=top){
-                        ball(d=unit, anchor=top)
-                        align(-x-y-z, $class="waist")
-                        children();
-                    }
-                }
+            //center
+            align(-z, $class="ribs bone")
+            ball(unit){
+                //front
+                align(x-z)
+                ball(unit, anchor=z)
+                ball(unit, anchor=-y)
+                ball(unit, anchor=z);
+                
+                //bottom center
+                align(-z)
+                ball(unit)
+                align(-z, $class="waist")
+                children();
+                
+                color("blue")
+                align(-x+y)
+                box(1/6*unit, anchor=-y, $class="shoulderblade");
             }
         }
     }
