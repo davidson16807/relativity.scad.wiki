@@ -579,7 +579,7 @@ aand colarbone.
                     
                     color("green")
                     align(x-y+z)
-                    ball(1/6*unit, anchor=-x+y+z, $class="collarbone");
+                    ball(1/6*unit, anchor=-x+y, $class="collarbone");
                     
                     align(x-z, $class="shoulder")
                     children();
@@ -607,7 +607,7 @@ aand colarbone.
                 color("blue")
                 align(x)
                 translate(1/6*unit*y)
-                ball(1/6*unit, anchor=-y, $class="collarbone");
+                ball(1/6*unit, anchor=-y-z, $class="collarbone");
                 
                 align(-x+y)
                 box(1/6*unit, anchor=-y, $class="shoulderblade");
