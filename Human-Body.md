@@ -463,59 +463,40 @@ At this point our renders are getting slow. From now on we'll only display the b
     attach("waist")
     pelvis();
 
-Compared with the limbs, we find the torso is now waay under-detailed. Fortunately enough, we worked on the pelvis a little bit while detailing the femur. It only takes one line of code to perform the hull. Unlike most hull operations, this needs to be invoked *after* performing the `mirrored()` operation, so make sure it precedes this line in code, like so:
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/1.png)
 
-    module skeleton(){
-        color("white")
-        hulled("ilium,pubis")
-        mirrored(y)
-        hulled("ulna", $class="ulna")
-        hulled("humerus", $class="humerus")
-        hulled("femur", $class="femur")
-        hulled("tibia", $class="tibia")
-        children();
-    }
-
-Now, the chest. The chest is a surprisingly complicated blob. We can't simply approximate it by a oblong spheroid. We can however model it by a series of cranial unit spheres. 
+Compared with the limbs, we find the torso is now waay under-detailed. As it turns out, the chest is a surprisingly complicated blob. We can't simply approximate it by a oblong spheroid. We can however model it by a series of cranial unit spheres. 
 
     module chest(){
-        rod(d=1/3*unit, h=unit, $class="cervical bone"){
-            align(-x-1.5*z, $class="shoulder")
-            translate(1.5*unit*y)
+    rod(d=1/3*unit, h=unit, $class="cervical bone"){
+        align(-x-z)
+        translate(-unit/2*z){
+            //back
+            ball(unit, anchor=-y+z, $class="ribs bone");
+
+            translate(1.5*unit*y, $class="shoulder")
             children();
+        }
 
-            align(-2*z)
-            assign($class="ribs bone"){
-                //upper center
-                ball(d=unit, anchor=center){
-                    //lower center
-                    align(-z)
-                    ball(d=unit);
-                }
+        //center
+        align(-z, $class="ribs bone")
+        ball(unit){
+            //front
+            align(x-z)
+            ball(unit, anchor=z)
+            ball(unit, anchor=-y)
+            ball(unit, anchor=z);
 
-                //upper front
-                align(-x)
-                ball(d=unit, anchor=-x+z);
-
-                //upper back
-                align(-x)
-                ball(d=unit, anchor=-y+z){
-
-                    //lower back
-                    ball(d=unit, anchor=top);
-
-                    //lower front
-                    align(x)
-                    ball(d=unit, anchor=top){
-                        ball(d=unit, anchor=top)
-                        align(-x-y-z, $class="waist")
-                        children();
-                    }
-                }
-            }
+            //bottom center
+            align(-z)
+            ball(unit)
+            align(-z, $class="waist")
+            children();
         }
     }
+}
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/2.png)
 
 We are also missing the shoulder blades...
 
@@ -562,6 +543,8 @@ We are also missing the shoulder blades...
             }
         }
     }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/3.png)
 
 aand colarbone.
 
@@ -614,6 +597,8 @@ aand colarbone.
             }
         }
     }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/4.png)
 
 ### Head
 
