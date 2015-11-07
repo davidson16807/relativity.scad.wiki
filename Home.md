@@ -5,7 +5,7 @@
 [Alignment](#alignment)  
 [Orientation](#orientation)  
 [Sizing](#sizing)  
-[CSG](#csg)  
+[Styling](#csg)  
 [Demos](#demos)
 
 This OpenSCAD library adds functionality to size, position, and orient objects relative to other geometric primitives.   
@@ -153,9 +153,9 @@ An interesting consequence to this means you can pass `rod` and `ball` different
 
 Another, more unfortunate side effect means `rod` does not currently support multiple diameters/radii through the `d1` and `d2` parameters. This may change as need arises, but for now you can still use the original `cylinder` primitive when circumstances call for it.
 
-### CSG
+### Styling (AKA "CSG")
 
-Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures, where geometric primitives nest inside one another. The library borrows heavily from web development technologies like [jQuery](http://jquery.com/) to help you manipulate these structures. Object manipulation is done by specifying the class of object on which you want to perform an operation. There are [[several functions|CSG-operations]] that expose this behavior:
+Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures, where geometric primitives nest inside one another. This is similar to the way you write using nested tags in html. Just like html, there is a system for performing operations on the tree-like structure. In html, there's css. In relativity, there's the CSG operators:
 
 Module | Description
 --------- | --------------
@@ -169,6 +169,7 @@ Module | Description
 [[rotated]] | forms radially symmetric objects by repeated calls to rotate() 
 [[translated]] | forms repeating patterns by repeated calls to translate() 
 
+Object manipulation is done by specifying the class of object on which you want to perform an operation. There are [[several functions|CSG-operations]] that expose this behavior.
 ### Demos
 
 * [[Stepper Motor]]
