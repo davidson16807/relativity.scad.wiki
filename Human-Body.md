@@ -517,7 +517,7 @@ Now, the chest. The chest is a surprisingly complicated blob. We can't simply ap
     }
 
 
-We are also missing the shoulder blades. 
+We are also missing the shoulder blades...
 
 
     module chest(){
@@ -557,6 +557,58 @@ We are also missing the shoulder blades.
                 children();
                 
                 color("blue")
+                align(-x+y)
+                box(1/6*unit, anchor=-y, $class="shoulderblade");
+            }
+        }
+    }
+
+aand colarbone.
+
+    module chest(){
+        rod(d=1/3*unit, h=unit, $class="cervical bone"){
+            align(-x-z)
+            translate(-unit/2*z){
+                //back
+                ball(unit, anchor=-y+z, $class="ribs bone")
+                align(-x-z)
+                box(1/6*unit, anchor=-x-y, $class="shoulderblade");
+                
+                translate(3/2*unit*y)
+                box(1/6*unit, anchor=x+y-z, $class="shoulderblade"){
+                    
+                    color("green")
+                    align(x-y+z)
+                    ball(1/6*unit, anchor=-x+y+z, $class="collarbone");
+                    
+                    align(x-z, $class="shoulder")
+                    children();
+                }
+                
+                translate(1.5*unit*y, $class="shoulder")
+                children();
+            }
+
+            //center
+            align(-z, $class="ribs bone")
+            ball(unit){
+                //front
+                align(x-z)
+                ball(unit, anchor=z)
+                ball(unit, anchor=-y)
+                ball(unit, anchor=z);
+                
+                //bottom center
+                align(-z)
+                ball(unit)
+                align(-z, $class="waist")
+                children();
+                
+                color("blue")
+                align(x)
+                translate(1/6*unit*y)
+                ball(1/6*unit, anchor=-y, $class="collarbone");
+                
                 align(-x+y)
                 box(1/6*unit, anchor=-y, $class="shoulderblade");
             }
