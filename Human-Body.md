@@ -625,6 +625,11 @@ The only thing left is to perform the hull over relevant primitives:
 
 ### Head
 
+So here's the body as it stands, now:
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/15.png)
+
+
 ### Hands
 
 ### Feet
