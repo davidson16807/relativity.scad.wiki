@@ -375,28 +375,6 @@ Now, the lower condyle of the femur also requires some detail. We can break the 
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/7.5.png)
 
-### Arms
-
-The distal condyle of the humerus can be similarly broken into 3 parts. The ulna can also be offset a little bit, so that it aligns with the botttom ball of the distal humerus condyle.
-
-    module arm(){
-        ball(d=1/4*unit, anchor=center, $class="humerus bone");
-
-        translate(2*unit*y)
-        ball(d=1/4*unit, anchor=center, $class="humerus bone"){
-            ball(d=1/4*unit, anchor=z, $class="condyle bone");
-            ball(d=1/4*unit, anchor=-z, $class="condyle bone");
-            align(y){
-                ball(d=1/4*unit, anchor=-y+z, $class="ulna bone");
-                translate(1.75*unit*y){
-                    ball(d=1/8*unit, anchor=y+z, $class="ulna bone");
-                }
-            }
-        }
-    }
-
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/8.png)
-
 There's another thing you might notice. Look at the distal bones on the limbs of a real skeleton (that is to say, look at the bones further out from the torso). These bones come in pairs. On the arms, we have the radius and ulna, and on the legs we have the tibia and fibula. These bones exist so that we can twist our feet and hands. We'll need to specify additional condyles for these bones. 
 
     module leg(){
@@ -435,6 +413,31 @@ There's another thing you might notice. Look at the distal bones on the limbs of
             }
         }
     }
+
+### Arms
+
+The distal condyle of the humerus can be similarly broken into 3 parts. The ulna can also be offset a little bit, so that it aligns with the botttom ball of the distal humerus condyle.
+
+    module arm(){
+        ball(d=1/4*unit, anchor=center, $class="humerus bone");
+
+        translate(2*unit*y)
+        ball(d=1/4*unit, anchor=center, $class="humerus bone"){
+            ball(d=1/4*unit, anchor=z, $class="condyle bone");
+            ball(d=1/4*unit, anchor=-z, $class="condyle bone");
+            align(y){
+                ball(d=1/4*unit, anchor=-y+z, $class="ulna bone");
+                translate(1.75*unit*y){
+                    ball(d=1/8*unit, anchor=y+z, $class="ulna bone");
+                }
+            }
+        }
+    }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/8.png)
+
+Now distinguish the radius from the ulna:
+
     module arm(){
         ball(d=1/4*unit, anchor=center, $class="humerus bone");
 
