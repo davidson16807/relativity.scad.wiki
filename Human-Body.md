@@ -445,6 +445,12 @@ The tail bone looks a little odd, but remember - this is still just an approxima
 
 ### Arms
 
+Now let's switch to the arm:
+
+    arm();
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/1.png)
+
 The distal condyle of the humerus can be similarly broken into 3 parts. The ulna can also be offset a little bit, so that it aligns with the botttom ball of the distal humerus condyle.
 
     module arm(){
@@ -463,7 +469,7 @@ The distal condyle of the humerus can be similarly broken into 3 parts. The ulna
         }
     }
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/8.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/2.png)
 
 Now distinguish the radius from the ulna:
 
@@ -489,11 +495,11 @@ Now distinguish the radius from the ulna:
         }
     }
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/10.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/2.png)
 
 And here's what it looks like when we reapply the view:
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/11.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/3.png)
 
 ### Torso
 
