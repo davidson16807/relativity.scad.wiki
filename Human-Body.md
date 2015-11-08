@@ -3,7 +3,7 @@
  * [Skeleton](#skeleton)  
   * [Outline](#outline) 
   * [Limbs](#limbs)   
-  * [chest](#chest)
+  * [Torso](#torso)
  * [Muscle](#muscle)  
  * [Skin](#skin)  
 
