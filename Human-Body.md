@@ -320,6 +320,8 @@ Before we go any further, we should note: beyond this point, full body renders b
     attach("crotch")
     leg();
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/1.png)
+
 First, the femur. Let's take a look at our reference photo, again. We see the top condyle of the femur is oblong. We can approximate it by two balls of different size. The first ball is 1/4 cranial units in diameter and it's center is aligned with the y axis of the rear pubis (that is, the bottom part of the pelvis). The second ball is half a cranial unit and its top part aligns with the y axis of the first ball.
 
 module leg(){
@@ -340,7 +342,7 @@ module leg(){
     ball(1/4*unit, anchor=-z, $class="tibia bone");
 }
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/6.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/2.png)
 
 Now, the lower condyle of the femur also requires some detail. We can break the condyle down into 3 balls, one of which designates the attatchment to the rest of the bone.
 
@@ -374,7 +376,7 @@ Now, the lower condyle of the femur also requires some detail. We can break the 
         }
     }
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/7.5.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/3.png)
 
 There's another thing you might notice. Look at the distal bones on the limbs of a real skeleton (that is to say, look at the bones further out from the torso). These bones come in pairs. On the arms, we have the radius and ulna, and on the legs we have the tibia and fibula. These bones exist so that we can twist our feet and hands. We'll need to specify additional condyles for these bones. 
 
@@ -415,6 +417,8 @@ There's another thing you might notice. Look at the distal bones on the limbs of
         }
     }
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/4.png)
+
 One last thing before we go. While we're detailing the pelvis region, we should get around to rendering the coccyx/tail bone.
 
     module pelvis(){
@@ -433,6 +437,8 @@ One last thing before we go. While we're detailing the pelvis region, we should 
             }
         }
     }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/5.png)
 
 ### Arms
 
