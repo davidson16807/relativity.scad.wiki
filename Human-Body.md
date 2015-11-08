@@ -468,33 +468,35 @@ At this point our renders are getting slow. From now on we'll only display the b
 Compared with the limbs, we find the torso is now waay under-detailed. As it turns out, the chest is a surprisingly complicated blob. We can't simply approximate it by a oblong spheroid. We can however model it by a series of cranial unit spheres. 
 
     module chest(){
-    rod(d=1/3*unit, h=unit, $class="cervical bone"){
-        align(-x-z)
-        translate(-unit/2*z){
-            //back
-            ball(unit, anchor=-y+z, $class="ribs bone");
+        rod(d=1/3*unit, h=unit, $class="cervical bone"){
+            align(-x-z)
+            translate(-unit/2*z){
+                //back
+                color("green")
+                ball(unit, anchor=-y+z, $class="ribs bone");
 
-            translate(1.5*unit*y, $class="shoulder")
-            children();
-        }
+                translate(1.5*unit*y, $class="shoulder")
+                children();
+            }
 
-        //center
-        align(-z, $class="ribs bone")
-        ball(unit){
-            //front
-            align(x-z)
-            ball(unit, anchor=z)
-            ball(unit, anchor=-y)
-            ball(unit, anchor=z);
+            //center
+            align(-z, $class="ribs bone")
+            ball(unit){
+                //front
+                color("blue")
+                align(x-z)
+                ball(unit, anchor=z)
+                ball(unit, anchor=-y)
+                ball(unit, anchor=z);
 
-            //bottom center
-            align(-z)
-            ball(unit)
-            align(-z, $class="waist")
-            children();
+                //bottom center
+                align(-z)
+                ball(unit)
+                align(-z, $class="waist")
+                children();
+            }
         }
     }
-}
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/2.png)
 
