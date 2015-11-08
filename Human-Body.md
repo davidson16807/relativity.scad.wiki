@@ -1,8 +1,11 @@
 ### Table of Contents  
-[Methodology](#methodology)  
-[Skeleton](#skeleton)  
-[Muscle](#muscle)  
-[Skin](#skin)  
+ * [Methodology](#methodology)  
+ * [Skeleton](#skeleton)  
+  * [Outline](#outline) 
+  * [Limbs](#limbs)   
+  * [chest](#chest)
+ * [Muscle](#muscle)  
+ * [Skin](#skin)  
 
 In this tutorial we will show you how to model the human body. This is an ongoing project so make sure to check back for updates.
 
