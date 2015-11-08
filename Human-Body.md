@@ -200,7 +200,7 @@ Fortunately, the `attach()` module makes this easy. We can write modules for eac
 
             attach("waist")
             pelvis()
-            attach("hip")
+            attach("crotch")
             leg()
             attach("ankle")
             foot();
@@ -229,13 +229,13 @@ Fortunately, the `attach()` module makes this easy. We can write modules for eac
     }
 
     module pelvis(){
-        rod(d=1/3*unit, h=unit, anchor=z, $class="lumbar bone"){
+        rod(d=1/3*unit, h=unit, anchor=-x+z, $class="lumbar bone"){
             align(-y-z)
             ball(unit, anchor=-y+z, $class="ilium bone");
-            
+
             align(-z)
             ball(unit, anchor=z, $class="ilium bone")
-            align(-z, $class="hip")
+            align(-z, $class="crotch")
             children();
         }
     }
@@ -296,7 +296,7 @@ Oh, and by the way, our skeleton is white, now.
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/4.png)
 
-### Limbs
+### Legs
 
 Our body so far is rather crude. Right now it's just a bunch of balls floating in space. We want to connect those balls to make limbs. The quickest way to do this is to take the hull between certain ball pairs. 
 
@@ -313,6 +313,12 @@ Our body so far is rather crude. Right now it's just a bunch of balls floating i
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/5.png)
 
 A few problems exist. The bones aren't as "bumpy" as we'd hope, and the femur is still missing. This is because we haven't yet gotten into details. The condyles can often be pretty complex, and they only represent the outermost segment of the bone. The upper condyle of the femur was so complex we left it out entirely. We need to break these components down some.
+
+Before we go any further, we should note: beyond this point, full body renders become slow. From now on we'll only work with the body in segments. We'll only use the `skeleton()` view when needed. Not only does this speed up renders, but we'll also better see the balls we place. We start with the lower body:
+
+    pelvis()
+    attach("crotch")
+    leg();
 
 First, the femur. Let's take a look at our reference photo, again. We see the top condyle of the femur is oblong. We can approximate it by two balls of different size. The first ball is 1/4 cranial units in diameter and it's center is aligned with the y axis of the rear pubis (that is, the bottom part of the pelvis). The second ball is half a cranial unit and its top part aligns with the y axis of the first ball.
 
@@ -332,8 +338,6 @@ First, the femur. Let's take a look at our reference photo, again. We see the to
         translate(2.5*unit*down)
         ball(1/4*unit, anchor=-z, $class="tibia bone");
     }
-
-Let's turn off the white "skeleton" view for now. This way we'll better see the balls we placed:
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/6.png)
 
@@ -370,6 +374,8 @@ Now, the lower condyle of the femur also requires some detail. We can break the 
     }
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/7.5.png)
+
+### Arms
 
 The distal condyle of the humerus can be similarly broken into 3 parts. The ulna can also be offset a little bit, so that it aligns with the botttom ball of the distal humerus condyle.
 
@@ -458,8 +464,6 @@ And here's what it looks like when we reapply the view:
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/11.png)
 
 ### Torso
-
-At this point our renders are getting slow. From now on we'll only display the body in segments, starting with the torso:
 
     skeleton() 
     chest()
