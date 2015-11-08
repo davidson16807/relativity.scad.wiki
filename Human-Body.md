@@ -495,11 +495,11 @@ Now distinguish the radius from the ulna:
         }
     }
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/2.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/3.png)
 
 And here's what it looks like when we reapply the view:
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/3.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/11.png)
 
 ### Torso
 
