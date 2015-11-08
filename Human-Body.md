@@ -414,6 +414,25 @@ There's another thing you might notice. Look at the distal bones on the limbs of
         }
     }
 
+One last thing before we go. While we're detailing the pelvis region, we should get around to rendering the coccyx/tail bone.
+
+    module pelvis(){
+        mirrored(y)
+        rod(d=1/3*unit, h=unit, anchor=-x+z, $class="lumbar bone"){
+            align(-y-z)
+            ball(unit, anchor=-y+z, $class="ilium bone");
+
+            align(-z)
+            ball(unit, anchor=z, $class="ilium bone"){
+                translate(1/4*unit*(-x-z))
+                ball(unit, anchor=center, $class="coccyx");
+                
+                align(-z, $class="crotch")
+                children();
+            }
+        }
+    }
+
 ### Arms
 
 The distal condyle of the humerus can be similarly broken into 3 parts. The ulna can also be offset a little bit, so that it aligns with the botttom ball of the distal humerus condyle.
