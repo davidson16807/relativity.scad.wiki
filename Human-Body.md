@@ -625,10 +625,32 @@ The only thing left is to perform the hull over relevant primitives:
 
 ### Head
 
-So here's the body as it stands, now:
+Here's where we stand, so far:
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/15.png)
 
+The head needs work. Let's turn off the skeleton view and focus in on the head:
+
+    head();
+
+Let's again consult our reference image. The forehead can be seen as imperfection in the otherwise spherical cranium. In another light, the forehead is a second sphere of similar size. Our reference head could also be characterized by a 1/4 unit rectangular jaw and a 1/2 unit spherical chin. 
+
+    module head(){
+        ball(d=unit, $class="cranium"){
+            color("blue")
+            align(1/2*x)
+            ball(d=unit, $class="forehead"){
+                align(bottom)
+                box([1/2*unit, 2/3*unit, 1/4*unit], anchor=z, $class="jaw")
+                align(x-z)
+                ball(d=1/4*unit, anchor=-x+z, orientation=x, $class="chin");
+            }
+            
+            align(-z)
+            assign($class="neck")
+            children();
+        }
+    }
 
 ### Hands
 
