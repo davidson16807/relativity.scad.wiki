@@ -503,6 +503,8 @@ And here's what it looks like when we reapply the view:
 
 ### Torso
 
+Compared with the limbs, we find the torso is now waay under-detailed:
+
     skeleton() 
     chest()
     attach("waist")
@@ -510,7 +512,7 @@ And here's what it looks like when we reapply the view:
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/1.png)
 
-Compared with the limbs, we find the torso is now waay under-detailed. As it turns out, the chest is a surprisingly complicated blob. We can't simply approximate it by a oblong spheroid. We can however model it by a series of cranial unit spheres. 
+As it turns out, the chest is a surprisingly complicated blob. We can't simply approximate it by a oblong spheroid. We can however model it by a series of cranial unit spheres. 
 
     module chest(){
         rod(d=1/3*unit, h=unit, $class="cervical bone"){
