@@ -441,6 +441,8 @@ One last thing before we go. While we're detailing the pelvis region, we should 
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/5.png)
 
+The tail bone looks a little odd, but remember - this is still just an approximation. The only thing that matters is that it's a better approximation than the one before.
+
 ### Arms
 
 The distal condyle of the humerus can be similarly broken into 3 parts. The ulna can also be offset a little bit, so that it aligns with the botttom ball of the distal humerus condyle.
