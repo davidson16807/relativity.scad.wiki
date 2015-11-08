@@ -602,6 +602,24 @@ aand colarbone.
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/4.png)
 
+The only thing left is to perform the hull over relevant primitives:
+
+    module skeleton(){
+        color("white")
+        hulled("ilium,pubis")
+        mirrored(y)
+        hulled("collarbone", $class="collarbone")
+        hulled("shoulderblade", $class="shoulderblade")
+        hulled("ribs", $class="ribs")
+        hulled("ulna", $class="ulna")
+        hulled("humerus", $class="humerus")
+        hulled("femur", $class="femur")
+        hulled("tibia", $class="tibia")
+        children();
+    }
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/5.png)
+
 ### Head
 
 ### Hands
