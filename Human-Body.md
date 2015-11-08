@@ -322,22 +322,23 @@ Before we go any further, we should note: beyond this point, full body renders b
 
 First, the femur. Let's take a look at our reference photo, again. We see the top condyle of the femur is oblong. We can approximate it by two balls of different size. The first ball is 1/4 cranial units in diameter and it's center is aligned with the y axis of the rear pubis (that is, the bottom part of the pelvis). The second ball is half a cranial unit and its top part aligns with the y axis of the first ball.
 
-    module leg(){
-        ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
-            align(-x+y)
-            ball(d=1/4*unit, anchor=-y, $class="femur condyle bone")
-            ball(d=1/2*unit, anchor=-y+z, $class="femur condyle bone");
-        }
-
-        translate(2.5*unit*down)
-        translate(25*y)
-        ball(1/2*unit, anchor=-y+z, $class="femur condyle bone")
-        align(x-z)
-        ball(1/2*unit, anchor=x+z, $class="tibia condyle bone")
-        align(z)
-        translate(2.5*unit*down)
-        ball(1/4*unit, anchor=-z, $class="tibia bone");
+module leg(){
+    color("blue")
+    ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
+        align(-x+y)
+        ball(d=1/4*unit, anchor=-y, $class="femur condyle bone")
+        ball(d=1/2*unit, anchor=-y+z, $class="femur condyle bone");
     }
+
+    translate(2.5*unit*down)
+    translate(25*y)
+    ball(1/2*unit, anchor=-y+z, $class="femur condyle bone")
+    align(x-z)
+    ball(1/2*unit, anchor=x+z, $class="tibia condyle bone")
+    align(z)
+    translate(2.5*unit*down)
+    ball(1/4*unit, anchor=-z, $class="tibia bone");
+}
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/6.png)
 
@@ -385,7 +386,6 @@ There's another thing you might notice. Look at the distal bones on the limbs of
                 ball(d=1/4*unit,            $class="femur");
             }
         }
-
         translate(2.5*unit*down)
         translate(1*inch*y)
         ball(d=1/4*unit, anchor=-y+z, $class="condyle bone"){
@@ -398,6 +398,7 @@ There's another thing you might notice. Look at the distal bones on the limbs of
 
             align(y-z)
             ball(d=1/2*unit, anchor=z, $class="condyle bone"){
+                color("blue")
                 align(-x+y)
                 ball(d=1/6*unit, anchor=-x+y, $class="fibula bone");
 
@@ -406,7 +407,7 @@ There's another thing you might notice. Look at the distal bones on the limbs of
                 align(z)
                 translate(2.5*unit*down)
                 ball(d=1/4*unit, anchor=-z, $class="tibia bone"){
-
+                    color("green")
                     align(-x+y)
                     ball(d=1/6*unit, anchor=center, $class="fibula bone");
                 }
@@ -417,13 +418,13 @@ There's another thing you might notice. Look at the distal bones on the limbs of
 One last thing before we go. While we're detailing the pelvis region, we should get around to rendering the coccyx/tail bone.
 
     module pelvis(){
-        mirrored(y)
         rod(d=1/3*unit, h=unit, anchor=-x+z, $class="lumbar bone"){
             align(-y-z)
             ball(unit, anchor=-y+z, $class="ilium bone");
 
             align(-z)
             ball(unit, anchor=z, $class="ilium bone"){
+                color("blue")
                 translate(1/4*unit*(-x-z))
                 ball(unit, anchor=center, $class="coccyx");
                 
