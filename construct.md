@@ -1,1 +1,0 @@
-`construct` has been renamed. Please see [[differed|CSG Operations#differed]] for its replacement.
