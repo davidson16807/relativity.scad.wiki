@@ -677,18 +677,24 @@ The head needs work. Let's turn off the skeleton view and focus in on the head:
 
     head();
 
-Let's again consult our reference image. The forehead can be seen as imperfection in the otherwise spherical cranium. In another light, the forehead is a second sphere of similar size. Our reference head could also be characterized by a 1/4 unit rectangular jaw and a 1/2 unit spherical chin. 
+Oftentimes artists will adopt a smaller unit of measure when addressing the head. This unit of measure is the *eye*, and it is one fifth the diameter of the cranium. 
+
+Like the cranium, the eye is a near perfect sphere, however it is difficult to reference the eye when the head is viewed in profile. For this reason, we'll normally limit our use the eye to object widths and (sometimes) heights.
+
+
 
     module head(){
         ball(d=unit, $class="cranium"){
             color("blue")
-            align(1/2*x)
-            ball(d=unit, $class="forehead"){
-                align(bottom)
-                box([1/2*unit, 2/3*unit, 1/4*unit], anchor=z, $class="jaw")
-                align(x-z)
-                ball(d=1/4*unit, anchor=-x+z, orientation=x, $class="chin");
-            }
+            translated(1/5*unit*x)
+            ball(d=unit, $class="forehead");
+
+            color("green")
+            translated(1/5*unit*x)
+            align(bottom)
+            box([1/2*unit, 3*eye, eye], anchor=z, $class="jaw")
+            align(x-z)
+            ball(d=eye, anchor=-x+z, orientation=x, $class="chin");
             
             align(-z)
             assign($class="neck")
