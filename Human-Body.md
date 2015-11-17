@@ -15,7 +15,7 @@ We're striving for realism, here - this is not meant to be a mannequin or cartoo
 
 Also please note this is a project that is meant to push the limits of OpenSCAD. As of 3/10/2015, rendering a model of the full body takes 2-3 minutes on my machine. This is done on an overclocked liquid cooled CPU. If you wish to follow along, it is *highly* recommended you do so by rendering one small region of the body at a time. As you will see, relativity.scad makes this rather easy with some help from the [[attach()|CSG-operations#attach]] module. You can still render the full body, but it is recommended your computer have at minimum 16 GB of memory. It is also recommended you use a stable release of OpenSCAD - I've tried this on development builds but have gotten  mixed results. 
 
-With that out of the way, let's begin. First we'll introduce you to the method of drawing we'll be using. We'll model the skeleton over several iterations of increasing complexity. This skeleton will provide us with a framework for modeling the rest of the body. We'll add attachment points to the skeleton, and the hull of these points will render the muscle. Then using the muscle, we can perform another set of hull operations in order to render the skin.
+With that out of the way, let's begin. First we'll introduce you to some important background information. We'll go over our general approach, explaining how we decide to size and position our geometric primitives. We'll model the skeleton over several iterations of increasing complexity. This skeleton will provide us with a framework for modeling the rest of the body. We'll add attachment points to the skeleton, and the hull of these points will render the muscle. Then using the muscle, we can perform another set of hull operations in order to render the skin.
 
 ## Methodology
 
@@ -43,7 +43,7 @@ You might think using OpenSCAD is crippling us in a way, forcing us to work with
 
 The method we use for this exercise was developed in order to combat the problems we outlined. It was first developed by an man named [Robert Beverley Hale](http://en.wikipedia.org/wiki/Robert_Beverly_Hale). Like with past methods, he established a way to compare sizes among certain parts of the body. Unlike his predecessors, though, he based his measurements off the skeleton, with the cranium acting as the primary unit of measure. There is a unique advantage towards using the cranium as a unit of measure - it has roughly the same diameter no matter what the vantage point. In other words, we can model it as a simple sphere. All other measurements in the body can be derived from this unit by simply observing the body from the right vantage point. As an added benefit, bones like the cranium are much less subject to variation, which means we do not need to rely on arbitrary measurement when OpenSCAD calls for precise values.
 
-We are not strictly limited to the cranium, of course - other body parts have the same exact traits that make the cranium so useful. The eye, for instance, is a near perfect sphere that is approximately one fifth the diameter of the cranium. From time to time, we'll use other units of measure, where appropriate. 
+We are not strictly limited to the cranium, of course. We only use the cranium because it's so spherical. Other body parts are spherical, too. The eye, for instance, is a near perfect sphere that is approximately one fifth the diameter of the cranium, and we will use it when describing facial features. From time to time, we'll use other units of measure, where appropriate. 
 
 ## Skeleton
 
