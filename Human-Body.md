@@ -681,25 +681,25 @@ Oftentimes artists will adopt a smaller unit of measure when addressing the head
 
 Like the cranium, the eye is a near perfect sphere, however it is difficult to reference the eye when the head is viewed in profile. For this reason, we'll normally limit our use the eye to object widths and (sometimes) heights.
 
-module head(){
-    ball(d=unit, $class="cranium"){
-        color("blue")
-        translated(1/5*unit*x)
-        ball(d=unit, $class="forehead");
+    module head(){
+        ball(d=unit, $class="cranium"){
+            color("blue")
+            translated(1/5*unit*x)
+            ball(d=unit, $class="forehead");
 
-        color("green")
-        align(-z)
-        translated(1/5*unit*x)
-        box([infinitesimal, 3*eye, eye], anchor=-x+z, $class="jaw")
-        translate(1/2*unit*x)
-        align(-z)
-        ball(d=eye, anchor=x+z, orientation=x, $class="chin");
+            color("green")
+            align(-z)
+            translated(1/5*unit*x)
+            box([infinitesimal, 3*eye, eye], anchor=-x+z, $class="jaw")
+            translate(1/2*unit*x)
+            align(-z)
+            ball(d=eye, anchor=x+z, orientation=x, $class="chin");
 
-        align(-z)
-        assign($class="neck")
-        children();
+            align(-z)
+            assign($class="neck")
+            children();
+        }
     }
-}
 
 ### Hands
 
