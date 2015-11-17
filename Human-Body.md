@@ -691,7 +691,7 @@ The jaw itself is rectangular. Dimensions will differ from canon to canon, but i
             translated(1/5*unit*x)
             ball(d=unit, $class="forehead");
 
-            color("green")
+            color("red")
             align(-z)
             translated(1/5*unit*x)
             box([infinitesimal, 3*eye, eye], anchor=-x+z, $class="jaw")
@@ -704,6 +704,8 @@ The jaw itself is rectangular. Dimensions will differ from canon to canon, but i
             children();
         }
     }
+
+The eyes are another feature that can be easily positioned. As mentioned previously, the eyes are around one fifth the width of the cranium. The eyes are also conveniently placed one eye width apart, which leaves about an eye's worth of buffer on either side of the cranium. Within this buffer the eyes exert a certain influence on the shape of the skull. Let's draw two circles around the eyes. Let's make them just large enough to make contact with each other. We find these two very nicely trace out the orbits of the eye. 
 
 ### Hands
 
