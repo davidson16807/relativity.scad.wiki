@@ -733,7 +733,7 @@ Let's draw these spheres of influence. We'll align these spheres so that their t
     }
 
 
-
+The eyeballs are obviously at the center of these spheres.
 
 
     module head(){
@@ -744,9 +744,6 @@ Let's draw these spheres of influence. We'll align these spheres so that their t
             align(x)
             ball(1.5*eye, anchor=z, $class="orbit"){
                 color("blue")
-                ball(7/4*eye, $class="arch");
-                
-                color("green")
                 ball(eye, $class="eye");
             }
 
@@ -775,10 +772,10 @@ Let's draw these spheres of influence. We'll align these spheres so that their t
 
             align(x)
             ball(1.5*eye, anchor=z, $class="orbit"){
-                
+                color("blue")
                 ball(7/4*eye, $class="arch");
                 
-                color("purple")
+                color("green")
                 ball(3/2*eye, anchor=-x, $class="socket")
                 ball(3/2*eye, anchor=-y);
                 
