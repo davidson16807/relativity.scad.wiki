@@ -761,8 +761,7 @@ The eyeballs are obviously at the center of these spheres.
     }
 
 
-
-
+Past the *orbit* you'll find the zygomatic *arch*, which can be described by a second, larger sphere of influence that is emitted from the eye. Obviously, not all of this sphere is comprised of bone, since that would block light out to the eye. There is a hole that is cut out from this sphere, and this hole is described by yet another collection of spheres.
 
 
     module head(){
@@ -795,7 +794,13 @@ The eyeballs are obviously at the center of these spheres.
         }
     }
 
+Past this point things get trickier. It helps to have an existing 3D scan to help us out. 
 
+    color([1,1,1,1.5]*0.5)
+    translate(-10*x +1.8*y -5*z)
+    rotate(27*y)
+    rotate((40.+90)*z)
+    import(".../skull_Fill_Build_Space.stl");
 
 
 
