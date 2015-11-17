@@ -43,6 +43,8 @@ You might think using OpenSCAD is crippling us in a way, forcing us to work with
 
 The method we use for this exercise was developed in order to combat the problems we outlined. It was first developed by an man named [Robert Beverley Hale](http://en.wikipedia.org/wiki/Robert_Beverly_Hale). Like with past methods, he established a way to compare sizes among certain parts of the body. Unlike his predecessors, though, he based his measurements off the skeleton, with the cranium acting as the primary unit of measure. There is a unique advantage towards using the cranium as a unit of measure - it has roughly the same diameter no matter what the vantage point. In other words, we can model it as a simple sphere. All other measurements in the body can be derived from this unit by simply observing the body from the right vantage point. As an added benefit, bones like the cranium are much less subject to variation, which means we do not need to rely on arbitrary measurement when OpenSCAD calls for precise values.
 
+We are not strictly limited to the cranium, of course - other body parts have the same exact traits that make the cranium so useful. The eye, for instance, is a near perfect sphere that is approximately one fifth the diameter of the cranium. From time to time, we'll use other units of measure, where appropriate. 
+
 ## Skeleton
 
 So let's bone up on the skeleton. Here's the link to a video:
