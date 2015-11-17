@@ -679,7 +679,11 @@ The head needs work. Let's turn off the skeleton view and focus in on the head:
 
 Oftentimes artists will adopt a smaller unit of measure when addressing the head. This unit of measure is the *eye*, and it is one fifth the diameter of the cranium. 
 
-Like the cranium, the eye is a near perfect sphere, however it is difficult to reference the eye when the head is viewed in profile. For this reason, we'll normally limit our use the eye to object widths and (sometimes) heights.
+Like the cranium, the eye is a near perfect sphere, however it is difficult to reference the eye when the head is viewed in profile. For this reason, we'll normally limit our use of the eye to object widths and (sometimes) heights.
+
+When most people are asked to described the shape of a head, they think of an oval, maybe an egg. The cranium is a sphere, and the jaw sticks out to make the egg shape. We can take this to mean the jaw is the first thing we should work on. 
+
+The jaw itself is rectangular. Dimensions will differ from canon to canon, but it's about 3 eyes wide and 1 eye tall. Its lowest extent is 1 eye's distance beyond the bottom of the jaw. When you examine a skull in profile you'll see the jaw juts out a little bit from the cranium, maybe 1/5 unit. The forehead does the same.
 
     module head(){
         ball(d=unit, $class="cranium"){
