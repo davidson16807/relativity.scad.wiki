@@ -705,7 +705,108 @@ The jaw itself is rectangular. Dimensions will differ from canon to canon, but i
         }
     }
 
-The eyes are another feature that can be easily positioned. As mentioned previously, the eyes are around one fifth the width of the cranium. The eyes are also conveniently placed one eye width apart, which leaves about an eye's worth of buffer on either side of the cranium. Within this buffer the eyes exert a certain influence on the shape of the skull. Let's draw two circles around the eyes. Let's make them just large enough to make contact with each other. We find these two very nicely trace out the orbits of the eye. 
+The eyes are another feature that can be easily positioned. As mentioned previously, the eyes are around one fifth the width of the cranium. The eyes are also conveniently placed one eye width apart, which leaves about an eye's worth of buffer on either side of the cranium. Within this buffer the eyes exert a certain influence on the shape of the skull. 
+
+Let's draw these spheres of influence. We'll align these spheres so that their top parts make contact with the center of the cranium. The spheres will be just just large enough for them to make contact with each other. Because the eyes are themselves 1 eye width apart, this means each sphere of influence will be 1.5 eye widths in length. When we finally hit build we'll find these spheres will very nicely trace the orbits of the eye. 
+
+
+    module head(){
+        ball(d=unit, $class="cranium"){
+            translated(1/5*unit*x)
+            ball(d=unit, $class="forehead");
+
+            color("blue")
+            align(x)
+            ball(1.5*eye, anchor=z, $class="orbit");
+
+            align(-z)
+            translated(1/5*unit*x)
+            box([infinitesimal, 3*eye, eye], anchor=-x+z, $class="jaw")
+            translate(1/2*unit*x)
+            align(-z)
+            ball(d=eye, anchor=x+z, orientation=x, $class="chin");
+
+            align(-z)
+            assign($class="neck")
+            children();
+        }
+    }
+
+
+
+
+
+    module head(){
+        ball(d=unit, $class="cranium"){
+            translated(1/5*unit*x)
+            ball(d=unit, $class="forehead");
+
+            align(x)
+            ball(1.5*eye, anchor=z, $class="orbit"){
+                color("blue")
+                ball(7/4*eye, $class="arch");
+                
+                color("green")
+                ball(eye, $class="eye");
+            }
+
+            align(-z)
+            translated(1/5*unit*x)
+            box([infinitesimal, 3*eye, eye], anchor=-x+z, $class="jaw")
+            translate(1/2*unit*x)
+            align(-z)
+            ball(d=eye, anchor=x+z, orientation=x, $class="chin");
+
+            align(-z)
+            assign($class="neck")
+            children();
+        }
+    }
+
+
+
+
+
+
+    module head(){
+        ball(d=unit, $class="cranium"){
+            translated(1/5*unit*x)
+            ball(d=unit, $class="forehead");
+
+            align(x)
+            ball(1.5*eye, anchor=z, $class="orbit"){
+                
+                ball(7/4*eye, $class="arch");
+                
+                color("purple")
+                ball(3/2*eye, anchor=-x, $class="socket")
+                ball(3/2*eye, anchor=-y);
+                
+                ball(eye, $class="eye");
+            }
+
+            align(-z)
+            translated(1/5*unit*x)
+            box([infinitesimal, 3*eye, eye], anchor=-x+z, $class="jaw")
+            translate(1/2*unit*x)
+            align(-z)
+            ball(d=eye, anchor=x+z, orientation=x, $class="chin");
+
+            align(-z)
+            assign($class="neck")
+            children();
+        }
+    }
+
+
+
+
+
+
+
+
+
+
 
 ### Hands
 
