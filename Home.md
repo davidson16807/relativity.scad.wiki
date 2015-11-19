@@ -159,15 +159,15 @@ Relativity.scad transforms the way you work with objects in OpenSCAD. You'll fin
 
 Module | Description
 --------- | --------------
-[[differed|CSG-operations#differed]] | performs difference() between two object classes
-[[hulled|CSG-operations#hulled]] |  performs hull() on all objects of a class
-[[intersected|CSG-operations#intersected]] |  performs intersection() between two object classes
-[[show|CSG-operations#show]] |  shows only objects of a given class
-[[hide|CSG-operations#hide]] |  hides all objects of a given class
-[[attach|CSG-operations#attach]] |  attaches child module to a specific location within its parent
-[[mirrored]] | forms bilaterally symmetric objects using the mirror() function 
-[[rotated]] | forms radially symmetric objects by repeated calls to rotate() 
-[[translated]] | forms repeating patterns by repeated calls to translate() 
+[[differed|CSG-operations#differed]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/differed.png) | performs difference() between two object classes
+[[hulled|CSG-operations#hulled]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hulled.png) |  performs hull() on all objects of a class
+[[intersected|CSG-operations#intersected]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/intersected.png) |  performs intersection() between two object classes
+[[show|CSG-operations#show]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/show.png) | shows only objects of a given class
+[[hide|CSG-operations#hide]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hide.png) | hides all objects of a given class
+[[attach|CSG-operations#attach]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/attach.png) | attaches child module to a specific location within its parent
+[[mirrored]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/mirrored.png) | forms bilaterally symmetric objects using the mirror() function 
+[[rotated]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/rotated.png) | forms radially symmetric objects by repeated calls to rotate() 
+[[translated]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/translated.png) | forms repeating patterns by repeated calls to translate() 
 
 Object manipulation is done by specifying the class of object on which you want to perform an operation. There are [[several functions|CSG-operations]] that expose this behavior.
 ### Demos
