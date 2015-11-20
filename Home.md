@@ -160,7 +160,7 @@ Another, more unfortunate side effect means `rod` does not currently support mul
 
 ### Styling (AKA "CSG")
 
-Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures, where geometric primitives nest inside one another. This is similar to the way you write using nested tags in html. Just like html, there is a system for performing operations on the tree-like structure. In html, there's css. In relativity, there's the CSG operators:
+Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures, where geometric primitives nest inside one another. This is similar to the way you write using nested tags in html. Just like html, there is a system for performing operations on the tree-like structure. In html, there's css. In relativity, there's the [[CSG operations|CSG-operations]]:
 
 Module | Demo | Code
 --------- | -------------- | -------------
@@ -177,7 +177,6 @@ Module | Demo | Code
 [[translated]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/translated.png) | <pre>translated(10*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms repeating patterns by repeated calls to translate() 
 
 
-Object manipulation is done by specifying the class of object on which you want to perform an operation. There are [[several functions|CSG-operations]] that expose this behavior.
 
 
 
