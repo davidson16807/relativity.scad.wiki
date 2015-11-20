@@ -100,29 +100,6 @@ The `anchor` parameter defaults to `$inward`. This is meant to facilitate stacki
 	rod(50);
 
 
-### Styling (AKA "CSG")
-
-Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures, where geometric primitives nest inside one another. This is similar to the way you write using nested tags in html. Just like html, there is a system for performing operations on the tree-like structure. In html, there's css. In relativity, there's the CSG operators:
-
-Module | Demo | Code
---------- | -------------- | -------------
-[[differed|CSG-operations#differed]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/differed.png) | <pre>differed("hole") <br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole"); </pre> | performs difference() between two object classes
-[[hulled|CSG-operations#hulled]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hulled.png) | <pre>hulled("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs hull() on all objects of a class
-[[intersected|CSG-operations#intersected]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/intersected.png) | <pre>intersected("hole", "not(hole)")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs intersection() between two object classes
-[[show|CSG-operations#show]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/show.png) | <pre>show("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | shows only objects of a given class
-[[hide|CSG-operations#hide]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hide.png) | <pre>hide("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | hides all objects of a given class
-[[colored]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/colored.png) | <pre>colored("red", "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
-[[scaled]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/scaled.png) | <pre>scaled(0.95, "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
-[[resized]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/resized.png) | <pre>resized([47,47,47], "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
-[[mirrored]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/mirrored.png) | <pre> mirrored(y) <br/> rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms bilaterally symmetric objects using the mirror() function 
-[[rotated]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/rotated.png) | <pre>rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms radially symmetric objects by repeated calls to rotate() 
-[[translated]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/translated.png) | <pre>translated(10*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms repeating patterns by repeated calls to translate() 
-
-
-Object manipulation is done by specifying the class of object on which you want to perform an operation. There are [[several functions|CSG-operations]] that expose this behavior.
-
-
-
 ### Orientation
 Child objects by default will maintain the same z-axis orientation as their parent objects
 
@@ -140,6 +117,7 @@ This, however, can be changed with the use of another module, `orient`. The [[or
 	rod(d=50, h=50, anchor=[0,0,-1]);
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/orient.png)
+
 
 ### Sizing
 
@@ -175,9 +153,36 @@ An interesting consequence to this means you can pass `rod` and `ball` different
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/parent_size3.png)
 
-Another, more unfortunate side effect means `rod` does not currently support multiple diameters/radii through the `d1` and `d2` parameters. This may change as need arises, but for now you can still use the original `cylinder` primitive when circumstances call for it.
+Another, more unfortunate side effect means `rod` does not currently support multiple diameters/radii through the `d1` and `d2` parameters. This may change as need arises. You can still use the original `cylinder` primitive when circumstances call for it, but a better idea might be to perform the hull between two rods, one of infinitesimal height.
+ 
+    hulled() rod(d=30, h=infinitesimal) rod(d=10, h=20);
 
 
+### Styling (AKA "CSG")
+
+Relativity.scad transforms the way you work with objects in OpenSCAD. You'll find yourself working a lot more with "tree-like" structures, where geometric primitives nest inside one another. This is similar to the way you write using nested tags in html. Just like html, there is a system for performing operations on the tree-like structure. In html, there's css. In relativity, there's the CSG operators:
+
+Module | Demo | Code
+--------- | -------------- | -------------
+[[differed|CSG-operations#differed]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/differed.png) | <pre>differed("hole") <br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole"); </pre> | performs difference() between two object classes
+[[hulled|CSG-operations#hulled]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hulled.png) | <pre>hulled("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs hull() on all objects of a class
+[[intersected|CSG-operations#intersected]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/intersected.png) | <pre>intersected("hole", "not(hole)")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs intersection() between two object classes
+[[show|CSG-operations#show]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/show.png) | <pre>show("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | shows only objects of a given class
+[[hide|CSG-operations#hide]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hide.png) | <pre>hide("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | hides all objects of a given class
+[[colored]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/colored.png) | <pre>colored("red", "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+[[scaled]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/scaled.png) | <pre>scaled(0.95, "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+[[resized]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/resized.png) | <pre>resized([47,47,47], "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+[[mirrored]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/mirrored.png) | <pre> mirrored(y) <br/> rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms bilaterally symmetric objects using the mirror() function 
+[[rotated]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/rotated.png) | <pre>rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms radially symmetric objects by repeated calls to rotate() 
+[[translated]] | ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/translated.png) | <pre>translated(10*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms repeating patterns by repeated calls to translate() 
+
+
+Object manipulation is done by specifying the class of object on which you want to perform an operation. There are [[several functions|CSG-operations]] that expose this behavior.
+
+
+
+ 
+ 
 ### Demos
 
 * [[Stepper Motor]]
