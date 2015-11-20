@@ -6,20 +6,22 @@ CSG operations in relativity.scad follow the same naming convention that's used 
 
 All CSG operations work by specifying the class of objects on which they should operate. Object class is assigned through a special variable, `$class`. Classes should be a familiar concept to anyone who's spent some time in html, css, jquery, etc., but if they aren't, no worries - just read on.
 
+
+
+
+
+
+
+
 ##differed
 
     differed(positive, negative, unaffected=undef)
 
 `differed()` takes two arguments: the first argument gives the class name for objects representing positive space, the second argument gives the class name for objects representing negative space. 
 
-`differed()` is best demonstrated by example:
-
-    differed("positive", "negative"){
-        box(50, $class="positive")
-            rod(d=30, h=60, $class="negative");
-    }
-
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/construct.png)
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/differed.png) | <pre>differed("hole") <br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole"); </pre> | performs difference() between two object classes
 
 An additional parameter, `unaffected`, specifies the class or classes that should be unaffected by the presence of negative space. By default, `unaffected` is set to any class that is not already covered under the `positive` or `negative` parameters.
 
@@ -42,6 +44,10 @@ In essence, `differed()` can be thought of as follows:
 
 `hulled()` takes a single argument expressing an object class. `hulled()` finds all primitives with that class and performs a hull operation over them. Everything not specified by the `class` selector is left untouched.
 
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hulled.png) | <pre>hulled("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs hull() on all objects of a class
+
 In essence, `hulled()` can be thought of as follows:
 
 	module hulled(class){
@@ -59,6 +65,10 @@ In essence, `hulled()` can be thought of as follows:
 
 `intersected()` takes two arguments expressing object class. `intersected()` finds all primitives with those classes and performs an intersection between them.
 
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/intersected.png) | <pre>intersected("hole", "not(hole)")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs intersection() between two object classes
+
 An additional parameter, `unaffected`, specifies the class or classes that should render as if no intersection was applied. By default, `unaffected` is set to anything that is not covered by the `class1` or `class2` parameters.
 
 ##show
@@ -67,12 +77,19 @@ An additional parameter, `unaffected`, specifies the class or classes that shoul
 
 `show()` will exclusively render primitives that match the class selector you provide. 
  
- 
+ Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/show.png) | <pre>show("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | shows only objects of a given class
+
 ##hide
 
     hide(class)
 
 `hide()` will exclusively render primitives that do *not* match the class selector you provide. Its implementation is complementary to `show()` - `show("not(foo)")` is functionally equivalent to hide("foo").
+
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hide.png) | <pre>hide("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | hides all objects of a given class
 
 ##attach
  
@@ -129,9 +146,28 @@ An interesting consequence of this behavior means you can also use attach to ren
 		rod(d=10,h=10, $class="wrapper");
 	}
 
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/colored.png) | <pre>colored("red", "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/scaled.png) | <pre>scaled(0.95, "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/resized.png) | <pre>resized([47,47,47], "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/mirrored.png) | <pre> mirrored(y) <br/> rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms bilaterally symmetric objects using the mirror() function 
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/rotated.png) | <pre>rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms radially symmetric objects by repeated calls to rotate() 
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/translated.png) | <pre>translated(10*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms repeating patterns by repeated calls to translate() 
+
 ##Classes
 
-Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. By convention, compound words are "dash-delimited", however relativity.scad is able to support other conventions as well, including "underscore_delimited" and "CamelCase" class names. As with other special variable, $class will be inherited from a parent unless explicitly stated otherwise.
+Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. In css, compound words are "dash-delimited" by convention, however "underscore_delimited" and "CamelCase" conventions are also possible in relativity.scad. As with other special variable, $class will be inherited from a parent unless explicitly stated otherwise.
 
 On its own, a class doesn't affect the render in any way. It's only through modules like `differed()` that a class gets its meaning. 
  
