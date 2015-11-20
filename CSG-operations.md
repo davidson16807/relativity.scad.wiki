@@ -12,6 +12,25 @@ All CSG operations work by specifying the class of objects on which they should 
 
 
 
+##show
+
+    show(class)
+
+`show()` will exclusively render primitives that match the class selector you provide. 
+ 
+ Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/show.png) | <pre>show("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | shows only objects of a given class
+
+##hide
+
+    hide(class)
+
+`hide()` will exclusively render primitives that do *not* match the class selector you provide. Its implementation is complementary to `show()` - `show("not(foo)")` is functionally equivalent to hide("foo").
+
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hide.png) | <pre>hide("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | hides all objects of a given class
 
 ##differed
 
@@ -71,25 +90,43 @@ Render | Code
 
 An additional parameter, `unaffected`, specifies the class or classes that should render as if no intersection was applied. By default, `unaffected` is set to anything that is not covered by the `class1` or `class2` parameters.
 
-##show
-
-    show(class)
-
-`show()` will exclusively render primitives that match the class selector you provide. 
- 
- Render | Code
---------- | --------------
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/show.png) | <pre>show("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | shows only objects of a given class
-
-##hide
-
-    hide(class)
-
-`hide()` will exclusively render primitives that do *not* match the class selector you provide. Its implementation is complementary to `show()` - `show("not(foo)")` is functionally equivalent to hide("foo").
+##rotated
 
 Render | Code
 --------- | --------------
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hide.png) | <pre>hide("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | hides all objects of a given class
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/rotated.png) | <pre>rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms radially symmetric objects by repeated calls to rotate() 
+
+##translated
+
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/translated.png) | <pre>translated(10*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms repeating patterns by repeated calls to translate() 
+
+##scaled
+
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/scaled.png) | <pre>scaled(0.95, "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+
+##resized
+
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/resized.png) | <pre>resized([47,47,47], "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+
+##mirrored
+
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/mirrored.png) | <pre> mirrored(y) <br/> rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms bilaterally symmetric objects using the mirror() function 
+
+##colored
+
+Render | Code
+--------- | --------------
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/colored.png) | <pre>colored("red", "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+
+
 
 ##attach
  
@@ -146,24 +183,6 @@ An interesting consequence of this behavior means you can also use attach to ren
 		rod(d=10,h=10, $class="wrapper");
 	}
 
-Render | Code
---------- | --------------
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/colored.png) | <pre>colored("red", "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
-Render | Code
---------- | --------------
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/scaled.png) | <pre>scaled(0.95, "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
-Render | Code
---------- | --------------
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/resized.png) | <pre>resized([47,47,47], "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
-Render | Code
---------- | --------------
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/mirrored.png) | <pre> mirrored(y) <br/> rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms bilaterally symmetric objects using the mirror() function 
-Render | Code
---------- | --------------
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/rotated.png) | <pre>rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms radially symmetric objects by repeated calls to rotate() 
-Render | Code
---------- | --------------
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/translated.png) | <pre>translated(10*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms repeating patterns by repeated calls to translate() 
 
 ##Classes
 
