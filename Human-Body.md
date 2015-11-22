@@ -1120,4 +1120,15 @@ Before we go, we'll add a few minor touches to the back of the skull. There will
 
 ## Muscle
 
+At this point you might think that was a lot of work just to get a basic model of the skeleton. We still have yet to even begin work on the muscles! Muscles seem like such a hard thing to the uninitiated. They can't be modeled by simple spheres, as with the skeleton. They tend to weave in and out of one another, oftentimes in ways that are not immediately apparent. And there's so many of them! There are only [206](http://www.wolframalpha.com/input/?i=number+of+bones+in+the+human+body) bones in the human body, but over [600](http://www.wolframalpha.com/input/?i=number+of+muscles+in+the+human+body) muscles!
+
+I'm going to argue that rendering muscle is not as hard as you might imagine. This is for a number of reasons:
+
+ * Muscles get lumped into groups 
+ * Muscles occur in pairs
+ * Muscles come in different sizes
+ * Muscles can be easily summarized
+
+What this 
+
 ## Skin
