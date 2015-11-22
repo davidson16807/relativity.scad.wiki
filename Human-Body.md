@@ -1,4 +1,4 @@
-### Table of Contents  
+# Table of Contents  
  * [Methodology](#methodology)  
  * [Skeleton](#skeleton)  
   * [Outline](#outline) 
@@ -17,7 +17,7 @@ Also please note this is a project that is meant to push the limits of OpenSCAD.
 
 With that out of the way, let's begin. First we'll introduce you to some important background information. We'll go over our general approach, explaining how we decide to size and position our geometric primitives. We'll model the skeleton over several iterations of increasing complexity. This skeleton will provide us with a framework for modeling the rest of the body. We'll add attachment points to the skeleton, and the hull of these points will render the muscle. Then using the muscle, we can perform another set of hull operations in order to render the skin.
 
-## Methodology
+# Methodology
 
 Artists have tried for millennia to model the human body, with varying degrees of success. The Egyptians, for instance, had a pretty well established method that involved drawing a number of dots on a 2d grid. You'd connect the dots and get a human:
 
@@ -45,7 +45,7 @@ The method we use for this exercise was developed in order to combat the problem
 
 We are not strictly limited to the cranium, of course. We only use the cranium because it's so spherical. Other body parts are spherical, too. The eye, for instance, is a near perfect sphere that is approximately one fifth the diameter of the cranium, and we will use it when describing facial features. From time to time, we'll use other units of measure, where appropriate. 
 
-## Skeleton
+# Skeleton
 
 So let's bone up on the skeleton. Here's the link to a video:
 
@@ -1118,7 +1118,7 @@ Before we go, we'll add a few minor touches to the back of the skull. There will
 
 ### Feet
 
-## Muscle
+# Muscle
 
 At this point you might think that was a lot of work just to get a basic model of the skeleton. We still have yet to even begin work on the muscles! Muscles seem like such a hard thing to the uninitiated. They can't be modeled by simple spheres, as with the skeleton. They tend to weave in and out of one another, oftentimes in ways that are not immediately apparent. And there's so many of them! There are only [206](http://www.wolframalpha.com/input/?i=number+of+bones+in+the+human+body) bones in the human body, but over [600](http://www.wolframalpha.com/input/?i=number+of+muscles+in+the+human+body) muscles!
 
