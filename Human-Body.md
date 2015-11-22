@@ -1135,15 +1135,17 @@ In addition, there are a number of principles that make memorizing key muscle gr
 
  * Muscles only pull, so if you move a part of your body, your body generally has to be able to move it back, otherwise it might get stuck in an unrecoverable position. You don't need to memorize every muscle in the body. You only need to remember the ways your body can move, and for every motion the body has two muscles. You can generally guess where the muscles must then attach in order to get a certain motion.
 
- * humans evolved from four legged creatures. Nothing is so special about an animal's hindlegs or forelegs that they require different muscles. This means all the muscles in the arm have counterparts in the leg. One way to identify these counterparts is by what they do. What they do is classified by what sort of rotation they cause in 3D space. If it's rotation along the y axis in our model, it's called *abduction* or *adduction*. If it's rotation along the x axis in our model, it's called *flexion* or *extension*. 
+ * humans evolved from four legged creatures. Nothing is so special about an animal's hindlegs or forelegs that they require different muscles. This means all the muscles in the arm have counterparts in the leg. One way to identify these counterparts is by what they do. What they do is classified by what sort of rotation they cause in 3D space. If it's rotation along the y axis in our model, it's called *abduction* or *adduction*. If it's rotation along the x axis in our model, it's called *flexion* or *extension*.
 
-Description | Technical term | Arm muscle | Leg equivalent
---- | --- | --- | ---
-lifts | abductor | delts | sartorius
-lowers | adductor | lats | adductor
-pulls to the front | flexor | pecs | iliopsoas
-pulls arm to the back | extender | lats | glutes
-bends arm | flexor | biceps | hams
-unbends arm | extender | triceps | quads
+Lets compile a list of prominent muscles we can easily remember using these principles:
+
+Action | Arm muscle | Leg muscle
+--- | --- | ---
+lifts | delts | sartorius
+lowers | lats | adductor
+pulls to the front | pecs | iliopsoas
+pulls to the back | lats | glutes
+bends | biceps | hams
+straightens | triceps | quads
 
 ## Skin
