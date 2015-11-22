@@ -1132,11 +1132,19 @@ In short, we only need to concern ourselves with just a few of the largest and m
 
 In addition, there are a number of principles that make memorizing key muscle groups easier:
 
- * The body only moves through the contraction of muscle. Muscles never push - they only pull. As a result, every muscle has to be able to pull something. In order to do that it has to latch on to something else. That means for every muscle there must be at least two *attachment points*. Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so the body use *tendons* to store muscles offsite, in other body parts. In this case, *ligament* is used like an attachment point, allowing tendon to slide around inside. As an example, the fingers and toes are moved through muscles in the upper forearm. Very long tendons are used to transfer power to the hands. These tendons are wrapped by ligament in the wrist, so its almost like there's a very small but powerful muscle that attaches near the wrist. The fingers are moved about by muscles in the forearm.
+ * The body only moves through the contraction of muscle. Muscles never push - they only pull. As a result, every muscle has to be able to pull something. In order to do that it has to latch on to something else. That means for every muscle there must be at least two *attachment points*. Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so the body use *tendons* to store muscles offsite, in other body parts. In this case, *ligament* is used like an attachment point, allowing tendon to slide around inside. As an example, the fingers are moved through muscles that start in the upper forearm. Very long tendons are used to transfer power to the hands. These tendons are wrapped by ligament in the wrist, so its almost like there's a very small but powerful muscle that attaches near the wrist. 
 
  * If you move a part of your body, your body generally has to be able to move it back, otherwise it might get stuck in an unrecoverable position. You don't need to memorize every muscle in the body. You only need to remember the ways your body can move, and for every motion the body has two muscles. You can generally guess where the muscles must then attach in order to get a certain motion.
 
- * humans evolved from four legged creatures. Nothing is so special about the hindlegs or forelegs of an animal to require different muscles. This means all the muscles in the arms have counterparts in the leg. 
+ * humans evolved from four legged creatures. Nothing is so special about an animal's hindlegs or forelegs that they require different muscles. This means all the muscles in the arm have counterparts in the leg. One way to identify these counterparts is by what they do. What they do is classified by what sort of rotation they cause in 3D space. If it's rotation along the y axis in our model, it's called *abduction* or *adduction*. If it's rotation along the x axis in our model, it's called *flexion* or *extension*. 
 
+Description | Technical term | Arm muscle | Leg equivalent
+--- | --- | ---
+lifts | abductor | delts | sartorius
+lowers | adductor | lats | adductor
+pulls to the front | flexor | pecs | iliopsoas
+pulls arm to the back | extender | lats | glutes
+bends arm | extender | biceps | hams
+unbends arm | extender | triceps | quads
 
 ## Skin
