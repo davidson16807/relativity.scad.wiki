@@ -1122,13 +1122,21 @@ Before we go, we'll add a few minor touches to the back of the skull. There will
 
 At this point you might think that was a lot of work just to get a basic model of the skeleton. We still have yet to even begin work on the muscles! Muscles seem like such a hard thing to the uninitiated. They can't be modeled by simple spheres, as with the skeleton. They tend to weave in and out of one another, oftentimes in ways that are not immediately apparent. And there's so many of them! There are only [206](http://www.wolframalpha.com/input/?i=number+of+bones+in+the+human+body) bones in the human body, but over [600](http://www.wolframalpha.com/input/?i=number+of+muscles+in+the+human+body) muscles!
 
-I'm going to argue that rendering muscle is not as hard as you might imagine. This is for a number of reasons:
+I'm going to argue that rendering muscle is not as hard as you might think. This is for a number of reasons:
 
- * Muscles get lumped into groups 
- * Muscles occur in pairs
- * Muscles come in different sizes
- * Muscles can be easily summarized
+ * **Some muscles are hidden** These are known as *deep muscles*. They appear very close to the bone. *Superficial muscles* lie very close to the skin. We're only going to concern ourselves with superficial muscles.
+ * **Some muscles occur in groups** These muscles have similar function and so tend to blend in with one another. 
+ * **Some muscles are bigger than others** You only need to remember a few of the largest muscles to capture the majority of human musculature.
 
-What this 
+In short, we only need to concern ourselves with just a few of the largest and most noticeable muscle groups.
+
+In addition, there are a number of principles that make memorizing key muscle groups easier:
+
+ * The body only moves through the contraction of muscle. Muscles never push - they only pull. As a result, every muscle has to be able to pull something. In order to do that it has to latch on to something else. That means for every muscle there must be at least two *attachment points*. Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so the body use *tendons* to store muscles offsite, in other body parts. In this case, *ligament* is used like an attachment point, allowing tendon to slide around inside. As an example, the fingers and toes are moved through muscles in the upper forearm. Very long tendons are used to transfer power to the hands. These tendons are wrapped by ligament in the wrist, so its almost like there's a very small but powerful muscle that attaches near the wrist. The fingers are moved about by muscles in the forearm.
+
+ * If you move a part of your body, your body generally has to be able to move it back, otherwise it might get stuck in an unrecoverable position. You don't need to memorize every muscle in the body. You only need to remember the ways your body can move, and for every motion the body has two muscles. You can generally guess where the muscles must then attach in order to get a certain motion.
+
+ * humans evolved from four legged creatures, so all the muscles in the arms have counterparts in the leg. 
+
 
 ## Skin
