@@ -1144,7 +1144,7 @@ lifts | abductor | delts | sartorius
 lowers | adductor | lats | adductor
 pulls to the front | flexor | pecs | iliopsoas
 pulls arm to the back | extender | lats | glutes
-bends arm | extender | biceps | hams
+bends arm | flexor | biceps | hams
 unbends arm | extender | triceps | quads
 
 ## Skin
