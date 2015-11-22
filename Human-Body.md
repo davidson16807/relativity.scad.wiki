@@ -688,7 +688,7 @@ When most people are asked to described the shape of a head, they think of an ov
 The jaw itself is rectangular. Dimensions will differ from canon to canon, but it's about 3 eyes wide and 1 eye tall. Its lowest extent is 1 eye's distance beyond the bottom of the jaw. When you examine a skull in profile you'll see the jaw juts out a little bit from the cranium, maybe 1/5 unit. The forehead does the same.
 
     module head(){
-        ball(d=unit, $class="cranium"){
+        ball(d=unit, anchor=-z, $class="cranium"){
             color("blue")
             translated(1/5*unit*x)
             ball(d=unit, $class="forehead");
@@ -713,7 +713,7 @@ Let's draw these spheres of influence. We'll align these spheres so that their t
 
 
     module head(){
-        ball(d=unit, $class="cranium"){
+        ball(d=unit, anchor=-z, $class="cranium"){
             translated(1/5*unit*x)
             ball(d=unit, $class="forehead");
 
@@ -739,7 +739,7 @@ The eyeballs are obviously at the center of these spheres.
 
 
     module head(){
-        ball(d=unit, $class="cranium"){
+        ball(d=unit, anchor=-z, $class="cranium"){
             translated(1/5*unit*x)
             ball(d=unit, $class="forehead");
 
@@ -767,7 +767,7 @@ Past the *orbit* you'll find the zygomatic *arch*, which can be described by a s
 
 
     module head(){
-        ball(d=unit, $class="cranium"){
+        ball(d=unit, anchor=-z, $class="cranium"){
             translated(1/5*unit*x)
             ball(d=unit, $class="forehead");
 
@@ -796,16 +796,134 @@ Past the *orbit* you'll find the zygomatic *arch*, which can be described by a s
         }
     }
 
-Past this point things get trickier. It helps to have an existing 3D scan to help us out. 
+Past this point things get trickier. It helps to have an existing 3D scan to help us out. You can download one such scan [here](http://www.thingiverse.com/thing:43591)
 
-    color([1,1,1,1.5]*0.5)
+    color([.2,.2,.2,0.5])
     translate(-10*x +1.8*y -5*z)
     rotate(27*y)
     rotate((40.+90)*z)
     import(".../skull_Fill_Build_Space.stl");
 
+We now see a few inaccuracies with our model. First, the forehead should be smaller. It should be placed further back. It is also a complex shape - towards the front it is more rectangular. We will model this by a combination of 3 spheres: two in the front to form the rectangular portion, and an third oblong sphere in the back. 
 
+    module head(){
+        ball(d=unit, anchor=-z, $class="cranium"){
+                
+        align(z)
+        translate(1/8*unit*x)
+        ball([1, 3/4, 1]*unit, anchor=z, $class="forehead");
 
+        align(x)
+        translate(1/2*eye*x+1/12*unit*y+1/2*eye*z)
+        ball(2/3*unit, anchor=x, $class="forehead");
+            
+            align(x)
+            ball(1.5*eye, anchor=z, $class="orbit"){
+                color("blue")
+                ball(7/4*eye, $class="arch");
+                
+                color("green")
+                ball(3/2*eye, anchor=-x, $class="socket")
+                ball(3/2*eye, anchor=-y);
+                
+                ball(eye, $class="eye");
+            }
+
+            align(-z)
+            translated(1/5*unit*x)
+            box([infinitesimal, 3*eye, eye], anchor=-x+z, $class="jaw")
+            translate(1/2*unit*x)
+            align(-z)
+            ball(d=eye, anchor=x+z, orientation=x, $class="chin");
+
+            align(-z)
+            assign($class="neck")
+            children();
+        }
+    }
+
+The mouth should have greater presence. It is easier to model than the forehead. It is a sphere, 1/3 units in diameter. It's a half unit from the front of the mouth to the back of the jaw.
+
+    module head(){
+        ball(d=unit, anchor=-z, $class="cranium"){
+                
+        align(z)
+        translate(1/8*unit*x)
+        ball([1, 3/4, 1]*unit, anchor=z, $class="forehead");
+
+        align(x)
+        translate(1/2*eye*x+1/12*unit*y+1/2*eye*z)
+        ball(2/3*unit, anchor=x, $class="forehead");
+            
+            align(x)
+            ball(1.5*eye, anchor=z, $class="orbit"){
+                color("blue")
+                ball(7/4*eye, $class="arch");
+                
+                color("green")
+                ball(3/2*eye, anchor=-x, $class="socket")
+                ball(3/2*eye, anchor=-y);
+                
+                ball(eye, $class="eye");
+            }
+
+            align(-z)
+            translated(1/5*unit*x)
+            box([infinitesimal, 3*eye, eye], anchor=-x+z, $class="jaw")
+            translate(1/2*unit*x){
+                ball(d=1/3*unit, anchor=x);
+                
+                align(-z)
+                ball(d=eye, anchor=x+z, orientation=x, $class="chin");
+            }
+
+            align(-z)
+            assign($class="neck")
+            children();
+        }
+    }
+
+The chin should be smaller, as well. In our 3D scan, the chin takes on the form of a sphere. The top of the chin is 1 eye unit from the center of the mouth.
+
+    module head(){
+        ball(d=unit, anchor=-z, $class="cranium"){
+                
+        align(z)
+        translate(1/8*unit*x)
+        ball([1, 3/4, 1]*unit, anchor=z, $class="forehead");
+
+        align(x)
+        translate(1/2*eye*x+1/12*unit*y+1/2*eye*z)
+        ball(2/3*unit, anchor=x, $class="forehead");
+            
+            align(x)
+            ball(1.5*eye, anchor=z, $class="orbit"){
+                color("blue")
+                ball(7/4*eye, $class="arch");
+                
+                color("green")
+                ball(3/2*eye, anchor=-x, $class="socket")
+                ball(3/2*eye, anchor=-y);
+                
+                ball(eye, $class="eye");
+            }
+
+            align(-z)
+            translated(1/5*unit*x)
+            box([infinitesimal, 3*eye, eye], anchor=-x+z, $class="jaw")
+            translate(1/2*unit*x){
+                ball(d=1/3*unit, anchor=x)
+                
+                translate(-eye*z)
+                ball(1/2*eye,anchor=-x-y+z);
+                
+            }
+
+            align(-z)
+            assign($class="neck")
+            children();
+        }
+    }
 
 
 
