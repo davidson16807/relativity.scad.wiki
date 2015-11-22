@@ -66,7 +66,9 @@ The cranium, as mentioned, is a simple sphere.
 
 Render | Code 
 --- | ---
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/0.png | width=200px]] | <pre>ball(unit, $class="cranium bone");</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/0.png) | <pre>ball(unit, $class="cranium bone");</pre>
+
+
 
 Note the conventions we will use for class names: "bone" is appended to anything that's a bone. This will help us later when selectively rendering different parts of the body.
 
@@ -95,13 +97,13 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
 -->
 
 Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/1.png | width=200px]] | <pre>mirrored(y)<br/>ball(unit, $class="cranium bone"){<br/>align(-z)<br/>rod(d=1/3*unit, h=unit, $class="cervical bone"){<br/>        align(-z, $class="ribs bone")<br/>        ball(unit){<br/>            align(-z)<br/>            ball(unit)                    <br/>            align(-z)<br/>            rod(d=1/3*unit, h=unit, anchor=z, $class="lumbar bone"){<br/>                align(-y-z)<br/>                ball(unit, anchor=-y+z, $class="ilium bone");<br/>                align(-z)<br/>                ball(unit, anchor=z, $class="ilium bone"){<br/><br/>                    align(-z)<br/>                    translate(2.5*unit*down)<br/>                    translate(25*y)<br/>                    ball(1/2*unit, anchor=-y+z, $class="condyle bone"){<br/>                        align(x-z)<br/>                        ball(1/2*unit, anchor=x+z, $class="tibia condyle bone")<br/>                        align(z)<br/>                        translate(2.5*unit*down)<br/>                        ball(1/4*unit, anchor=-z, $class="tibia bone");<br/>                    }<br/>                }<br/>            }<br/>        }<br/>    }<br/>}</pre>
+-- | -- 
+![]() | <pre>mirrored(y) ball(unit, $class="cranium bone"){ align(-z) rod(d=1/3*unit, h=unit, $class="cervical bone"){ align(-z, $class="ribs bone") ball(unit){ align(-z) ball(unit) align(-z) rod(d=1/3*unit, h=unit, anchor=z, $class="lumbar bone"){ align(-z) ball(unit, anchor=z, $class="ilium bone"); align(-y-z) ball(unit, anchor=-y+z, $class="ilium bone"); }; } } }</pre>
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/1.png)
 
 2.5 units below the Ilium is the lower [[condyle|http://en.wikipedia.org/wiki/Condyle_%28anatomy%29]] (big lump) of the femur (thigh bone). Another 2.5 units below that is a condyle for the tibia (shin bone).
 
-<!--
     mirrored(y)
     ball(unit, $class="cranium bone"){
     align(-z)
@@ -132,15 +134,11 @@ Render | Code
             }
         }
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/2.png | width=200px]] | <pre>    mirrored(y)<br/>    ball(unit, $class="cranium bone"){<br/>    align(-z)<br/>    rod(d=1/3*unit, h=unit, $class="cervical bone"){<br/>            align(-z, $class="ribs bone")<br/>            ball(unit){<br/>                align(-z)<br/>                ball(unit)                    <br/>                align(-z)<br/>                rod(d=1/3*unit, h=unit, anchor=z, $class="lumbar bone"){<br/>                    align(-y-z)<br/>                    ball(unit, anchor=-y+z, $class="ilium bone");<br/>                    align(-z)<br/>                    ball(unit, anchor=z, $class="ilium bone"){<br/><br/>                        align(-z)<br/>                        translate(2.5*unit*down)<br/>                        translate(25*y)<br/>                        ball(1/2*unit, anchor=-y+z, $class="condyle bone"){<br/>                            align(x-z)<br/>                            ball(1/2*unit, anchor=x+z, $class="tibia condyle bone")<br/>                            align(z)<br/>                            translate(2.5*unit*down)<br/>                            ball(1/4*unit, anchor=-z, $class="tibia bone");<br/>                        }<br/>                    }<br/>                }<br/>            }<br/>        }<br/>    }</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/2.png)
 
 The arms begin at 1.5 units over from the bottom of the neck. The distance from the shoulder to the elbow ("humerus") is 2 units, and the distance from the elbow to the hand ("ulna") is 1.75. 
 
-<!--
     mirrored(y)
     ball(unit, $class="cranium bone"){
         align(-z)
@@ -187,12 +185,9 @@ The arms begin at 1.5 units over from the bottom of the neck. The distance from 
             }
         }
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/3.png | width=200px]] | <pre>    mirrored(y)<br/>    ball(unit, $class="cranium bone"){<br/>        align(-z)<br/>        rod(d=1/3*unit, h=unit, $class="cervical bone"){<br/>            <br/>            align(-x-1.5*z)<br/>            translate(1.5*unit*y){<br/>                ball(d=1/4*unit, anchor=center, $class="humerus bone");<br/><br/>                translate(2*unit*y)<br/>                ball(d=1/4*unit, anchor=center, $class="humerus bone"){<br/>                    align(y){<br/>                        ball(d=1/4*unit, anchor=-y, $class="ulna bone");<br/>                        translate(1.75*unit*y)<br/>                        ball(d=1/8*unit, anchor=y, $class="ulna bone");<br/>                    }<br/>                }<br/>            }<br/>            <br/>            align(-z, $class="ribs bone")<br/>            ball(unit){<br/>                //lower center<br/>                align(-z)<br/>                ball(unit)                    <br/>                align(-z)<br/>                rod(d=1/3*unit, h=unit, anchor=z, $class="lumbar bone"){<br/>                    align(-y-z)<br/>                    ball(unit, anchor=-y+z, $class="ilium bone");<br/>                    align(-z)<br/>                    ball(unit, anchor=z, $class="ilium bone"){<br/><br/>                        align(-z)<br/>                        translate(2.5*unit*down)<br/>                        translate(25*y)<br/>                        ball(1/2*unit, anchor=-y+z, $class="condyle bone"){<br/>                            align(x-z)<br/>                            ball(1/2*unit, anchor=x+z, $class="tibia condyle bone")<br/>                            align(z)<br/>                            translate(2.5*unit*down)<br/>                            ball(1/4*unit, anchor=-z, $class="tibia bone");<br/>                        }<br/>                    }<br/>                }<br/>            }<br/>        }<br/>    }</pre>
-
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/3.png)
+ 
 ### Housekeeping
 
 Here we have the simplest model possible and we've already taken 50 lines of code. The human body is a great deal more complex than a [[stepper motor]]. We've got to organize this code. 
@@ -285,19 +280,15 @@ Making this change doesn't just reduce mental overhead. As time goes on, a full 
 
 Before we go any further, there's one more change we need to make. We'll add a set of new modules to represent the way we want to view the body. These modules will be known as "views", and they're part of a larger concept that software developers call the [Model-View](https://en.wikipedia.org/wiki/Model–view–controller) pattern. Geometric primitives that represent the body (called "models") will be kept separate from CSG operations that indicate how we wish to view the body (called "views"). The first view we add will take a body segment model as a child and render it as a skeleton.
 
-<!--
-    skeleton() body();
-
     module skeleton(){
         color("white")
         mirrored(y)
         children();
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/4.png | width=200px]] | <pre>    skeleton() body();<br/><br/>    module skeleton(){<br/>        color("white")<br/>        mirrored(y)<br/>        children();<br/>    }</pre>
+We invoke it like so:
+
+    skeleton() body();
 
 Its not much now, but we'll add to it as time goes on. 
 
@@ -313,11 +304,12 @@ Seperating model and view allows us to swap out view without changing model, and
 
 Oh, and by the way, our skeleton is white, now.
 
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/4.png)
+
 ### Legs
 
 Our body so far is rather crude. Right now it's just a bunch of balls floating in space. We want to connect those balls to make limbs. The quickest way to do this is to take the hull between certain ball pairs. 
 
-<!--
     module skeleton(){
         color("white")
         mirrored(y)
@@ -327,29 +319,21 @@ Our body so far is rather crude. Right now it's just a bunch of balls floating i
         hulled("tibia", $class="tibia")
         children();
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/5.png | width=200px]] | <pre>    module skeleton(){<br/>        color("white")<br/>        mirrored(y)<br/>        hulled("ulna", $class="ulna")<br/>        hulled("humerus", $class="humerus")<br/>        hulled("femur", $class="femur")<br/>        hulled("tibia", $class="tibia")<br/>        children();<br/>    }</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/5.png)
 
 A few problems exist. The bones aren't as "bumpy" as we'd hope, and the femur is still missing. This is because we haven't yet gotten into details. The condyles can often be pretty complex, and they only represent the outermost segment of the bone. The upper condyle of the femur was so complex we left it out entirely. We need to break these components down some.
 
 Before we go any further, we should note: beyond this point, full body renders become slow. From now on we'll only work with the body in segments. We'll only use the `skeleton()` view when needed. Not only does this speed up renders, but we'll also better see the balls we place. We start with the lower body:
 
-<!--
     pelvis()
     attach("crotch")
     leg();
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/1.png | width=200px]] | <pre>    pelvis()<br/>    attach("crotch")<br/>    leg();</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/1.png)
 
 First, the femur. Let's take a look at our reference photo, again. We see the top condyle of the femur is oblong. We can approximate it by two balls of different size. The first ball is 1/4 cranial units in diameter and it's center is aligned with the y axis of the rear pubis (that is, the bottom part of the pelvis). The second ball is half a cranial unit and its top part aligns with the y axis of the first ball.
 
-<!--
     module leg(){
         color("blue")
         ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
@@ -367,15 +351,12 @@ First, the femur. Let's take a look at our reference photo, again. We see the to
         translate(2.5*unit*down)
         ball(1/4*unit, anchor=-z, $class="tibia bone");
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/2.png | width=200px]] | <pre><br/>    module leg(){<br/>        color("blue")<br/>        ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){<br/>            align(-x+y)<br/>            ball(d=1/4*unit, anchor=-y, $class="femur condyle bone")<br/>            ball(d=1/2*unit, anchor=-y+z, $class="femur condyle bone");<br/>        }<br/><br/>        translate(2.5*unit*down)<br/>        translate(25*y)<br/>        ball(1/2*unit, anchor=-y+z, $class="femur condyle bone")<br/>        align(x-z)<br/>        ball(1/2*unit, anchor=x+z, $class="tibia condyle bone")<br/>        align(z)<br/>        translate(2.5*unit*down)<br/>        ball(1/4*unit, anchor=-z, $class="tibia bone");<br/>    }</pre>
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/2.png)
 
 Now, the lower condyle of the femur also requires some detail. We can break the condyle down into 3 balls, one of which designates the attatchment to the rest of the bone.
 
-<!--
     module leg(){
         ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
             align(-x+y)
@@ -405,15 +386,11 @@ Now, the lower condyle of the femur also requires some detail. We can break the 
             }
         }
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/3.png | width=200px]] | <pre><br/>    module leg(){<br/>        ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){<br/>            align(-x+y)<br/>            ball(d=1/4*unit, anchor=-y, $class="condyle")<br/>            ball(d=1/2*unit, anchor=-y+z, $class="condyle"){<br/>                ball(d=1/4*unit,            $class="femur");<br/>            }<br/>        }<br/><br/>        translate(2.5*unit*down)<br/>        translate(1*inch*y)<br/>        ball(d=1/4*unit, anchor=-y+z, $class="condyle bone"){<br/>            <br/>            align(y)<br/>            ball(d=1/4*unit, anchor=-y, $class="condyle bone");<br/><br/>            align(x+y)<br/>            ball(d=1/4*unit, anchor=x, $class="femur bone");<br/><br/>            align(y-z)<br/>            ball(d=1/2*unit, anchor=z, $class="condyle bone"){<br/>                align(x)<br/>                ball(d=1/4*unit, anchor=x, $class="tibia bone")<br/>                align(z)<br/>                translate(2.5*unit*down)<br/>                ball(d=1/4*unit, anchor=-z, $class="tibia bone");<br/>            }<br/>        }<br/>    }</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/3.png)
 
 There's another thing you might notice. Look at the distal bones on the limbs of a real skeleton (that is to say, look at the bones further out from the torso). These bones come in pairs. On the arms, we have the radius and ulna, and on the legs we have the tibia and fibula. These bones exist so that we can twist our feet and hands. We'll need to specify additional condyles for these bones. 
 
-<!--
     module leg(){
         ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){
             align(-x+y)
@@ -450,17 +427,11 @@ There's another thing you might notice. Look at the distal bones on the limbs of
             }
         }
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/4.png | width=200px]] | <pre><br/>    module leg(){<br/>        ball(d=1/2*unit, anchor=-x-y+z, $class="pubis"){<br/>            align(-x+y)<br/>            ball(d=1/4*unit, anchor=-y, $class="condyle")<br/>            ball(d=1/2*unit, anchor=-y+z, $class="condyle"){<br/>                ball(d=1/4*unit,            $class="femur");<br/>            }<br/>        }<br/>        translate(2.5*unit*down)<br/>        translate(1*inch*y)<br/>        ball(d=1/4*unit, anchor=-y+z, $class="condyle bone"){<br/>            <br/>            align(y)<br/>            ball(d=1/4*unit, anchor=-y, $class="condyle bone");<br/><br/>            align(x+y)<br/>            ball(d=1/4*unit, anchor=x, $class="femur bone");<br/><br/>            align(y-z)<br/>            ball(d=1/2*unit, anchor=z, $class="condyle bone"){<br/>                color("blue")<br/>                align(-x+y)<br/>                ball(d=1/6*unit, anchor=-x+y, $class="fibula bone");<br/><br/>                align(x)<br/>                ball(d=1/4*unit, anchor=x, $class="tibia bone")<br/>                align(z)<br/>                translate(2.5*unit*down)<br/>                ball(d=1/4*unit, anchor=-z, $class="tibia bone"){<br/>                    color("green")<br/>                    align(-x+y)<br/>                    ball(d=1/6*unit, anchor=center, $class="fibula bone");<br/>                }<br/>            }<br/>        }<br/>    }</pre>
-
-
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/4.png)
 
 One last thing before we go. While we're detailing the pelvis region, we should get around to rendering the coccyx/tail bone.
 
-<!--
     module pelvis(){
         rod(d=1/3*unit, h=unit, anchor=-x+z, $class="lumbar bone"){
             align(-y-z)
@@ -477,11 +448,8 @@ One last thing before we go. While we're detailing the pelvis region, we should 
             }
         }
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/5.png | width=200px]] | <pre><br/>    module pelvis(){<br/>        rod(d=1/3*unit, h=unit, anchor=-x+z, $class="lumbar bone"){<br/>            align(-y-z)<br/>            ball(unit, anchor=-y+z, $class="ilium bone");<br/><br/>            align(-z)<br/>            ball(unit, anchor=z, $class="ilium bone"){<br/>                color("blue")<br/>                translate(1/4*unit*(-x-z))<br/>                ball(unit, anchor=center, $class="coccyx");<br/>                <br/>                align(-z, $class="crotch")<br/>                children();<br/>            }<br/>        }<br/>    }</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/leg/5.png)
 
 The tail bone looks a little odd, but remember - this is still just an approximation. The only thing that matters is that it's a better approximation than the one before.
 
@@ -489,13 +457,12 @@ The tail bone looks a little odd, but remember - this is still just an approxima
 
 Now let's switch to the arm:
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/1.png | width=200px]] | <pre>    arm();</pre>
+    arm();
+
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/1.png)
 
 The distal condyle of the humerus can be similarly broken into 3 parts. The ulna can also be offset a little bit, so that it aligns with the botttom ball of the distal humerus condyle.
 
-<!--
     module arm(){
         ball(d=1/4*unit, anchor=center, $class="humerus bone");
 
@@ -511,15 +478,11 @@ The distal condyle of the humerus can be similarly broken into 3 parts. The ulna
             }
         }
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/2.png | width=200px]] | <pre>    module arm(){<br/>        ball(d=1/4*unit, anchor=center, $class="humerus bone");<br/><br/>        translate(2*unit*y)<br/>        ball(d=1/4*unit, anchor=center, $class="humerus bone"){<br/>            ball(d=1/4*unit, anchor=z, $class="condyle bone");<br/>            ball(d=1/4*unit, anchor=-z, $class="condyle bone");<br/>            align(y){<br/>                ball(d=1/4*unit, anchor=-y+z, $class="ulna bone");<br/>                translate(1.75*unit*y){<br/>                    ball(d=1/8*unit, anchor=y+z, $class="ulna bone");<br/>                }<br/>            }<br/>        }<br/>    }</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/2.png)
 
 Now distinguish the radius from the ulna:
 
-<!--
     module arm(){
         ball(d=1/4*unit, anchor=center, $class="humerus bone");
 
@@ -541,13 +504,8 @@ Now distinguish the radius from the ulna:
             }
         }
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/3.png | width=200px]] | <pre><br/>    module arm(){<br/>        ball(d=1/4*unit, anchor=center, $class="humerus bone");<br/><br/>        translate(2*unit*y)<br/>        ball(d=1/4*unit, anchor=center, $class="humerus bone"){<br/>            ball(d=1/4*unit, anchor=z, $class="condyle bone");<br/>            ball(d=1/4*unit, anchor=-z, $class="condyle bone");<br/>            align(y){<br/>                ball(d=1/4*unit, anchor=-y+z, $class="ulna bone");<br/>                ball(d=1/8*unit, anchor=-y-z, $class="radius bone");<br/>                translate(1.75*unit*y){<br/>                    ball(d=1/8*unit, anchor=y-z, $class="radius bone")<br/>                    assign($class="wrist")<br/>                    children();<br/><br/>                    //hand<br/>                    ball(d=1/8*unit, anchor=y+z, $class="ulna bone");<br/>                }<br/>            }<br/>        }<br/>    }</pre>
-
-
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/arm/3.png)
 
 And here's what it looks like when we reapply the view:
 
@@ -557,20 +515,15 @@ And here's what it looks like when we reapply the view:
 
 Compared with the limbs, we find the torso is now waay under-detailed:
 
-<!--
     skeleton() 
     chest()
     attach("waist")
     pelvis();
--->
 
-Render | Code 
---- | --- 
-https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/1.png | width=200px]] | <pre>    skeleton() <br/>    chest()<br/>    attach("waist")<br/>    pelvis();</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/1.png)
 
 As it turns out, the chest is a surprisingly complicated blob. We can't simply approximate it by a oblong spheroid. We can however model it by a series of cranial unit spheres. 
 
-<!--
     module chest(){
         rod(d=1/3*unit, h=unit, $class="cervical bone"){
             align(-x-z)
@@ -601,16 +554,12 @@ As it turns out, the chest is a surprisingly complicated blob. We can't simply a
             }
         }
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/2.png | width=200px]] | <pre><br/>    module chest(){<br/>        rod(d=1/3*unit, h=unit, $class="cervical bone"){<br/>            align(-x-z)<br/>            translate(-unit/2*z){<br/>                //back<br/>                color("green")<br/>                ball(unit, anchor=-y+z, $class="ribs bone");<br/><br/>                translate(1.5*unit*y, $class="shoulder")<br/>                children();<br/>            }<br/><br/>            //center<br/>            align(-z, $class="ribs bone")<br/>            ball(unit){<br/>                //front<br/>                color("blue")<br/>                align(x-z)<br/>                ball(unit, anchor=z)<br/>                ball(unit, anchor=-y)<br/>                ball(unit, anchor=z);<br/><br/>                //bottom center<br/>                align(-z)<br/>                ball(unit)<br/>                align(-z, $class="waist")<br/>                children();<br/>            }<br/>        }<br/>    }</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/2.png)
 
 We are also missing the shoulder blades...
 
 
-<!--
     module chest(){
         rod(d=1/3*unit, h=unit, $class="cervical bone"){
             align(-x-z)
@@ -653,15 +602,11 @@ We are also missing the shoulder blades...
             }
         }
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/3.png | width=200px]] | <pre><br/>    module chest(){<br/>        rod(d=1/3*unit, h=unit, $class="cervical bone"){<br/>            align(-x-z)<br/>            translate(-unit/2*z){<br/>                //back<br/>                ball(unit, anchor=-y+z, $class="ribs bone")<br/>                color("purple")<br/>                align(-x-z)<br/>                box(1/6*unit, anchor=-x-y, $class="shoulderblade");<br/>                <br/>                color("green")<br/>                translate(3/2*unit*y)<br/>                box(1/6*unit, anchor=x+y-z, $class="shoulderblade"){<br/>                    align(x-z, $class="shoulder")<br/>                    children();<br/>                }<br/>                <br/>                translate(1.5*unit*y, $class="shoulder")<br/>                children();<br/>            }<br/><br/>            //center<br/>            align(-z, $class="ribs bone")<br/>            ball(unit){<br/>                //front<br/>                align(x-z)<br/>                ball(unit, anchor=z)<br/>                ball(unit, anchor=-y)<br/>                ball(unit, anchor=z);<br/>                <br/>                //bottom center<br/>                align(-z)<br/>                ball(unit)<br/>                align(-z, $class="waist")<br/>                children();<br/>                <br/>                color("blue")<br/>                align(-x+y)<br/>                box(1/6*unit, anchor=-y, $class="shoulderblade");<br/>            }<br/>        }<br/>    }</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/3.png)
 
 aand colarbone.
 
-<!--
     module chest(){
         rod(d=1/3*unit, h=unit, $class="cervical bone"){
             align(-x-z)
@@ -711,17 +656,11 @@ aand colarbone.
             }
         }
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/4.png | width=200px]] | <pre>    module chest(){<br/>        rod(d=1/3*unit, h=unit, $class="cervical bone"){<br/>            align(-x-z)<br/>            translate(-unit/2*z){<br/>                //back<br/>                ball(unit, anchor=-y+z, $class="ribs bone")<br/>                align(-x-z)<br/>                box(1/6*unit, anchor=-x-y, $class="shoulderblade");<br/>                <br/>                translate(3/2*unit*y)<br/>                box(1/6*unit, anchor=x+y-z, $class="shoulderblade"){<br/>                    <br/>                    color("green")<br/>                    align(x-y+z)<br/>                    ball(1/6*unit, anchor=-x+y, $class="collarbone");<br/>                    <br/>                    align(x-z, $class="shoulder")<br/>                    children();<br/>                }<br/>                <br/>                translate(1.5*unit*y, $class="shoulder")<br/>                children();<br/>            }<br/><br/>            //center<br/>            align(-z, $class="ribs bone")<br/>            ball(unit){<br/>                //front<br/>                align(x-z)<br/>                ball(unit, anchor=z)<br/>                ball(unit, anchor=-y)<br/>                ball(unit, anchor=z);<br/>                <br/>                //bottom center<br/>                align(-z)<br/>                ball(unit)<br/>                align(-z, $class="waist")<br/>                children();<br/>                <br/>                color("blue")<br/>                align(x)<br/>                translate(1/6*unit*y)<br/>                ball(1/6*unit, anchor=-y-z, $class="collarbone");<br/>                <br/>                align(-x+y)<br/>                box(1/6*unit, anchor=-y, $class="shoulderblade");<br/>            }<br/>        }<br/>    }</pre>
-
-
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/4.png)
 
 The only thing left is to perform the hull over relevant primitives:
 
-<!--
     module skeleton(){
         color("white")
         hulled("ilium,pubis")
@@ -735,11 +674,8 @@ The only thing left is to perform the hull over relevant primitives:
         hulled("tibia", $class="tibia")
         children();
     }
--->
 
-Render | Code 
---- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/5.png | width=200px]] | <pre>    module skeleton(){<br/>        color("white")<br/>        hulled("ilium,pubis")<br/>        mirrored(y)<br/>        hulled("collarbone", $class="collarbone")<br/>        hulled("shoulderblade", $class="shoulderblade")<br/>        hulled("ribs", $class="ribs")<br/>        hulled("ulna", $class="ulna")<br/>        hulled("humerus", $class="humerus")<br/>        hulled("femur", $class="femur")<br/>        hulled("tibia", $class="tibia")<br/>        children();<br/>    }</pre>
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/chest/5.png)
 
 ### Head
 
