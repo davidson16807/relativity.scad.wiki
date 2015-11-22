@@ -1136,7 +1136,7 @@ In addition, there are a number of principles that make memorizing key muscle gr
 
  * If you move a part of your body, your body generally has to be able to move it back, otherwise it might get stuck in an unrecoverable position. You don't need to memorize every muscle in the body. You only need to remember the ways your body can move, and for every motion the body has two muscles. You can generally guess where the muscles must then attach in order to get a certain motion.
 
- * humans evolved from four legged creatures, so all the muscles in the arms have counterparts in the leg. 
+ * humans evolved from four legged creatures. Nothing is so special about the hindlegs or forelegs of an animal to require different muscles. This means all the muscles in the arms have counterparts in the leg. 
 
 
 ## Skin
