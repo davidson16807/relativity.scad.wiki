@@ -1142,9 +1142,9 @@ Lets compile a list of prominent muscles we can easily remember using these prin
 Action | Arm muscle | Leg muscle
 --- | --- | ---
 lifts | delts [[https://upload.wikimedia.org/wikipedia/commons/3/3c/Deltoid_muscle_animation.gif | width=150px]] | sartorius [[https://upload.wikimedia.org/wikipedia/commons/f/fd/Sartorius_3D.gif | width=150px]]
-lowers | lats [[https://upload.wikimedia.org/wikipedia/commons/d/df/Latissimus_dorsi_muscle_animation2.gif | width=150px]] | adductor [[https://upload.wikimedia.org/wikipedia/commons/f/fd/Adductor_magnus.gif | width=150px]]
-pulls to the front | pecs | iliopsoas
-pulls to the back | lats [[https://upload.wikimedia.org/wikipedia/commons/d/df/Latissimus_dorsi_muscle_animation2.gif | width=150px]] | glutes [[https://upload.wikimedia.org/wikipedia/commons/4/44/Gluteus_all.gif | width=150px]]
+lowers | lats [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/latissimus-dorsi.gif | width=150px]] | adductor [[https://upload.wikimedia.org/wikipedia/commons/f/fd/Adductor_magnus.gif | width=150px]]
+pulls to the front | pecs [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/pectorals.gif | width=150px]] | iliopsoas [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/iliopsoas.gif | width=150px]]
+pulls to the back | lats [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/latissimus-dorsi.gif | width=150px]] | glutes [[https://upload.wikimedia.org/wikipedia/commons/4/44/Gluteus_all.gif | width=150px]]
 bends | biceps [[https://upload.wikimedia.org/wikipedia/commons/e/ee/Biceps_brachii_muscle_-_animation03.gif | width=150px]] | hams [[https://upload.wikimedia.org/wikipedia/commons/2/27/Hamstrings.gif | width=150px]]
 straightens | triceps [[https://upload.wikimedia.org/wikipedia/commons/5/57/Triceps_brachii_muscle_-_animation04.gif | width=150px]] | quads [[https://upload.wikimedia.org/wikipedia/commons/3/3d/Quadriceps_3D.gif | width=150px]]
 
