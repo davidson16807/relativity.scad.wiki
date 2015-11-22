@@ -63,18 +63,15 @@ First, we'll need to establish a size for our cranial unit. The [[height of the 
     unit = height/11.5;
 
 The cranium, as mentioned, is a simple sphere.
+    
+    ball(unit, $class="cranium bone");
 
-Render | Code 
---- | ---
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/0.png) | <pre>ball(unit, $class="cranium bone");</pre>
-
-
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/0.png)
 
 Note the conventions we will use for class names: "bone" is appended to anything that's a bone. This will help us later when selectively rendering different parts of the body.
 
 We won't fuss with details yet, so we'll skip the face. The neck starts at the base of the cranium and is also 1 cranial unit in length. Its diameter is smaller, we'll say a third of the cranial unit. Below that are the ribs, which for now will be 2 spheres of 1 unit each. The lower back ("lumbar") is another unit past this, followed by the hip bones ("ilium"), which in males are two unit spheres placed side-by-side. The human body is roughly symmetric, so we will invoke mirrored(y) to save us from doing everything twice. Since everything is mirrored along the y axis, we ought to pick a side to work with, for consistency. Everything we do will be done in the +y region.
 
-<!--
     mirrored(y)
     ball(unit, $class="cranium bone"){
         align(-z)
@@ -94,11 +91,6 @@ We won't fuss with details yet, so we'll skip the face. The neck starts at the b
             }
         }
     }
--->
-
-Render | Code 
--- | -- 
-![]() | <pre>mirrored(y) ball(unit, $class="cranium bone"){ align(-z) rod(d=1/3*unit, h=unit, $class="cervical bone"){ align(-z, $class="ribs bone") ball(unit){ align(-z) ball(unit) align(-z) rod(d=1/3*unit, h=unit, anchor=z, $class="lumbar bone"){ align(-z) ball(unit, anchor=z, $class="ilium bone"); align(-y-z) ball(unit, anchor=-y+z, $class="ilium bone"); }; } } }</pre>
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/1.png)
 
