@@ -1142,7 +1142,7 @@ Lets compile a list of prominent muscles we can easily remember using these prin
 Arm muscle | Leg muscle
 --- | ---
 [[https://upload.wikimedia.org/wikipedia/commons/3/3c/Deltoid_muscle_animation.gif | width=150px]] delts  | [[https://upload.wikimedia.org/wikipedia/commons/4/44/Gluteus_all.gif | width=150px]] glutes
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/pectorals.gif | width=150px]] pecs  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/illiopsoas.gif  | width=150px]] psoas
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/pectorals.gif | width=150px]] pecs  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/iliopsoas.gif  | width=150px]] psoas
 [[https://upload.wikimedia.org/wikipedia/commons/e/ee/Biceps_brachii_muscle_-_animation03.gif | width=150px]] biceps  | [[https://upload.wikimedia.org/wikipedia/commons/2/27/Hamstrings.gif | width=150px]] hams 
 [[https://upload.wikimedia.org/wikipedia/commons/5/57/Triceps_brachii_muscle_-_animation04.gif | width=150px]] triceps  | [[https://upload.wikimedia.org/wikipedia/commons/3/3d/Quadriceps_3D.gif | width=150px]] quads 
 
