@@ -1129,20 +1129,24 @@ I'm going to argue that rendering muscle is not as hard as you might think. This
 
 In short, we only need to concern ourselves with just a few of the largest and most noticeable muscle groups.
 
-In addition, there are a number of principles that make memorizing key muscle groups easier:
+In addition, there are a number of principles that make memorizing key muscle groups easier. We'll go over some of those principles in the following sections.
 
- * The body only moves through the contraction of muscle. **Muscles never push - they only pull**. Now, if you move a part of your body, you generally have to be able to move it back, otherwise you might get stuck in an unrecoverable position. This means **For every muscle, there is another muscle that can pull against it**. This muscle is called the *antagonist*. This is great news - it means if you remember one muscle, you can figure out where the muscle must be in order to pull against it. We can use this principle to remember muscles in the core of the body, where muscles in front antagonize the ones in the back.
+###Muscles come in pairs
+
+The body only moves through the contraction of muscle. **Muscles never push - only pull**. Now, if you move a part of your body, you generally have to be able to move it back, otherwise you might get stuck in an unrecoverable position. This means **For every muscle, there is another muscle that can pull against it**. This muscle is called the *antagonist*. This is great news - it means if you remember one muscle, you can figure out where the muscle must be in order to pull against it. We can use this principle to remember muscles in the core of the body, where muscles in front antagonize the ones in the back.
 
 Front | Back
 --- | ---
 [[missing.jpg]] pecs | [[missing.jpg]] lats
 [[missing.jpg]] mastoid | [[missing.jpg]] trapezius
 
- * humans evolved from four legged creatures. Long ago, these creatures had some very simple body plans, sort of like this guy:
+###Muscles in the arm match those in the leg
+
+Long ago, there were these four legged creatures. They had some very simple body plans, sort of like this guy:
 
 [[missing.jpg]]
 
-Just look at him. His front and back are practically mirror images.
+Just look at him! His front and back are practically mirror images.
 
 [[missing.jpg]]
 
@@ -1159,6 +1163,8 @@ Arm muscle | Leg muscle
 [[https://upload.wikimedia.org/wikipedia/commons/5/57/Triceps_brachii_muscle_-_animation04.gif | width=150px]] triceps  | [[https://upload.wikimedia.org/wikipedia/commons/3/3d/Quadriceps_3D.gif | width=150px]] quads 
 
 You may also notice something that was mentioned in the previous section - the triceps are the antagonist to the biceps, and the quads are the antagonist to the hamstrings. Our memory aids are reinforcing one another!
+
+### Muscles take up space
 
 * Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so ** *tendons* are used to store muscles offsite**, in other body parts. If this is the case, then ** *ligament* is used like an attachment point**, allowing tendon to slide around inside. As an example, the fingers are moved through muscles that start in the upper forearm. Very long tendons are used to transfer power to the hands. These tendons are wrapped by ligament in the wrist, so its almost like there's a very small but powerful muscle that attaches near the wrist. 
 ## Skin
