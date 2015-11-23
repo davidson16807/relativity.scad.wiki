@@ -1133,12 +1133,12 @@ In addition, there are a number of principles that make memorizing key muscle gr
 
 ###Muscles come in pairs
 
-The body only moves through the contraction of muscle. **Muscles never push - only pull**. Now, if you move a part of your body, you generally have to be able to move it back, otherwise you might get stuck in an unrecoverable position. This means **For every muscle, there is another muscle that can pull against it**. This muscle is called the *antagonist*. This is great news - it means if you remember one muscle, you can figure out where the other muscle must be in order for it to pull in the opposite direction. We can use this principle to remember muscles in the core of the body, where muscles in front antagonize the ones in the back.
+The body only moves through the contraction of muscle. **Muscles never push - only pull**. Now, if you move a part of your body, you generally have to be able to move it back, otherwise you might get stuck in an unrecoverable position. This means **For every muscle, there is another muscle that can pull against it**. This muscle is called the *antagonist*. This is great news - it means if you remember one muscle, you can generally guess where the other muscle has to be if it pulls in the opposite direction. Muscles in the front antagonize the ones in the back. Muscles on the left antagonize the ones on the right. We can use this principle to easily remember muscles in the core of the body. 
 
-Front | Back
---- | ---
-[[missing.jpg]] pecs | [[missing.jpg]] lats
-[[missing.jpg]] mastoid | [[missing.jpg]] trapezius
+Front | Back | Sides
+--- | --- | ---
+[[missing.jpg]] pecs,obliques | [[missing.jpg]] lats | [[]] obliques,serratus
+[[missing.jpg]] mastoid | [[missing.jpg]] trapezius | [[]] platysma
 
 ###Muscles in the arm match those in the leg
 
