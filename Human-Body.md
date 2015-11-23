@@ -1137,7 +1137,7 @@ The body only moves through the contraction of muscle. **Muscles never push - on
 
 Front | Back | Sides
 --- | --- | ---
-[[missing.jpg]] pecs,obliques | [[missing.jpg]] lats | [[]] obliques,serratus
+[[missing.jpg]] pecs,abs| [[missing.jpg]] lats | [[]] obliques,serratus
 [[missing.jpg]] mastoid | [[missing.jpg]] trapezius | [[]] platysma
 
 ###Muscles in the arm match those in the leg
