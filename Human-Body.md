@@ -1135,8 +1135,8 @@ In addition, there are a number of principles that make memorizing key muscle gr
 
 Front | Back
 --- | ---
-[[]] pecs | [[]] lats
-[[]] mastoid | [[]] trapezius
+[[missing.jpg]] pecs | [[missing.jpg]] lats
+[[missing.jpg]] mastoid | [[missing.jpg]] trapezius
 
  * humans evolved from four legged creatures. Nothing is so special about an animal's hindlegs or forelegs that they require different muscles. This means all the muscles in the arm have counterparts in the leg. One way to identify these counterparts is by what they do. What they do is classified by what sort of rotation they cause in 3D space. If it's rotation along the y axis in our model, it's called *abduction* or *adduction*. If it's rotation along the x axis in our model, it's called *flexion* or *extension*. We can use this principle to easily remember muscles in the arms and legs:
 
