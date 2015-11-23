@@ -1166,5 +1166,6 @@ You may also notice something that was mentioned in the previous section - the t
 
 ### Muscles take up space
 
-* Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so ** *tendons* are used to store muscles offsite**, in other body parts. If this is the case, then ** *ligament* is used like an attachment point**, allowing tendon to slide around inside. As an example, the fingers are moved through muscles that start in the upper forearm. Very long tendons are used to transfer power to the hands. These tendons are wrapped by ligament in the wrist, so its almost like there's a very small but powerful muscle that attaches near the wrist. 
+Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so ** *tendons* are used to store muscles offsite**, in other body parts. If this is the case, then ** *ligament* is used like an attachment point**, allowing tendon to slide around inside. As an example, the fingers are moved through muscles that start in the upper forearm. Very long tendons are used to transfer power to the hands. These tendons are wrapped by ligament in the wrist, so its almost like there's a very small but powerful muscle that attaches near the wrist. 
+
 ## Skin
