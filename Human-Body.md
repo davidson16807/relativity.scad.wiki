@@ -1131,14 +1131,26 @@ In short, we only need to concern ourselves with just a few of the largest and m
 
 In addition, there are a number of principles that make memorizing key muscle groups easier:
 
- * The body only moves through the contraction of muscle. **Muscles never push - they only pull**. Now, if you move a part of your body, you generally have to be able to move it back, otherwise you might get stuck in an unrecoverable position. This means **For every muscle, there is another muscle that can pull against it**. This muscle is called the *antagonist*. This is great news - it means if you remember one muscle, you can figure out where the muscle must be in order to pull against it. We can use this principle to remember muscles in the core of the body, where the muscles in front antagonize the ones in the back:
+ * The body only moves through the contraction of muscle. **Muscles never push - they only pull**. Now, if you move a part of your body, you generally have to be able to move it back, otherwise you might get stuck in an unrecoverable position. This means **For every muscle, there is another muscle that can pull against it**. This muscle is called the *antagonist*. This is great news - it means if you remember one muscle, you can figure out where the muscle must be in order to pull against it. We can use this principle to remember muscles in the core of the body, where muscles in front antagonize the ones in the back.
 
 Front | Back
 --- | ---
 [[missing.jpg]] pecs | [[missing.jpg]] lats
 [[missing.jpg]] mastoid | [[missing.jpg]] trapezius
 
- * humans evolved from four legged creatures. Nothing is so special about an animal's hindlegs or forelegs that they require different muscles. This means all the muscles in the arm have counterparts in the leg. One way to identify these counterparts is by what they do. What they do is classified by what sort of rotation they cause in 3D space. If it's rotation along the y axis in our model, it's called *abduction* or *adduction*. If it's rotation along the x axis in our model, it's called *flexion* or *extension*. We can use this principle to easily remember muscles in the arms and legs:
+ * humans evolved from four legged creatures. Long ago, these creatures had some very simple body plans, sort of like this guy:
+
+[[missing.jpg]]
+
+Just look at him. His front and back are practically mirror images.
+
+[[missing.jpg]]
+
+We can guess he had similar muscles to ours. Let's draw them in.
+
+[[missing.jpg]]
+
+And as it turns out these muscles are also mirror images. It make sense - nothing is so special about an animal's hindlegs or forelegs to require different muscles. This generally means **muscles in the arm have counterparts in the leg.** We can use this principle to easily remember muscles in the arms and legs:
 
 Arm muscle | Leg muscle
 --- | ---
@@ -1146,9 +1158,7 @@ Arm muscle | Leg muscle
 [[https://upload.wikimedia.org/wikipedia/commons/e/ee/Biceps_brachii_muscle_-_animation03.gif | width=150px]] biceps  | [[https://upload.wikimedia.org/wikipedia/commons/2/27/Hamstrings.gif | width=150px]] hams 
 [[https://upload.wikimedia.org/wikipedia/commons/5/57/Triceps_brachii_muscle_-_animation04.gif | width=150px]] triceps  | [[https://upload.wikimedia.org/wikipedia/commons/3/3d/Quadriceps_3D.gif | width=150px]] quads 
 
-You may also notice something from reading the previous section - the triceps are the antagonist to the biceps, and the quads are the antagonist to the hamstrings. Our memory aids are reinforcing one another!
-
-
+You may also notice something that was mentioned in the previous section - the triceps are the antagonist to the biceps, and the quads are the antagonist to the hamstrings. Our memory aids are reinforcing one another!
 
 * Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so ** *tendons* are used to store muscles offsite**, in other body parts. If this is the case, then ** *ligament* is used like an attachment point**, allowing tendon to slide around inside. As an example, the fingers are moved through muscles that start in the upper forearm. Very long tendons are used to transfer power to the hands. These tendons are wrapped by ligament in the wrist, so its almost like there's a very small but powerful muscle that attaches near the wrist. 
 ## Skin
