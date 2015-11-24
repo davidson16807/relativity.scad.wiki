@@ -1136,36 +1136,32 @@ In addition, there are a number of principles that make memorizing key muscle gr
 The body only moves through the contraction of muscle. **Muscles never push - only pull**. Now, if you move a part of your body, you generally have to be able to move it back, otherwise you might get stuck in an unrecoverable position. This means **For every muscle, there is another muscle that can pull against it**. This muscle is called the *antagonist*. This is great news - it means if you remember one muscle, you can generally guess where the other muscle has to be if it pulls in the opposite direction: muscles in the front antagonize the ones in the back. We can use this principle to easily remember muscles in the core of the body. 
 
 Front | Back
---- | --- | ---
-[[missing.jpg]] pecs,abs| [[missing.jpg]] lats 
-[[missing.jpg]] mastoid | [[missing.jpg]] trapezius
+--- | --- 
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/pecs.abs.gif | width=150px]] pecs,abs| [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/latissimus-dorsi2.gif | width=150px]] lats 
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/mastoid.gif | width=150px]] mastoid | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/trapezius.gif | width=150px]] trapezius
 
 ###Muscles in the arm match those in the leg
 
-Long ago, there were these four legged creatures. These guys were our ancestors. They had some very simple body plans, sort of like this thing:
+Long ago, there were these four legged creatures. These guys were our ancestors. They had some very simple body plans, sort of like this thing: 
 
-[[missing.jpg]]
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/symmetry.original.jpg | width=300px]]
 
-Just look at him! His front and back are practically mirror images.
+Just look at him! His front and back are practically mirror images. We can guess he had similar muscles to ours. Let's draw them in.
 
-[[missing.jpg]]
-
-We can guess he had similar muscles to ours. Let's draw them in.
-
-[[missing.jpg]]
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/symmetry.labeled.jpg| width=150px]] [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/symmetry.man.2.still.top.png | width=200px]][[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/symmetry.man.2.still.bottom.png | width=200px]]
 
 And as it turns out these muscles are also mirror images. It make sense - nothing is so special about an animal's hindlegs or forelegs to require different muscles. This generally means **muscles in the arm have counterparts in the leg.** We can use this principle to easily remember muscles in the arms and legs:
 
 Arm muscle | Leg muscle
 --- | ---
-[[https://upload.wikimedia.org/wikipedia/commons/3/3c/Deltoid_muscle_animation.gif | width=150px]] delts  | [[https://upload.wikimedia.org/wikipedia/commons/4/44/Gluteus_all.gif | width=150px]] glutes,iliacus
-[[https://upload.wikimedia.org/wikipedia/commons/e/ee/Biceps_brachii_muscle_-_animation03.gif | width=150px]] biceps  | [[https://upload.wikimedia.org/wikipedia/commons/2/27/Hamstrings.gif | width=150px]] hams 
-[[https://upload.wikimedia.org/wikipedia/commons/5/57/Triceps_brachii_muscle_-_animation04.gif | width=150px]] triceps  | [[https://upload.wikimedia.org/wikipedia/commons/3/3d/Quadriceps_3D.gif | width=150px]] quads 
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/deltoid.gif | width=150px]] delts  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/glutes.iliacus.gif | width=150px]] glutes,iliacus
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/biceps.gif | width=150px]] biceps  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/hamstrings.gif | width=150px]] hams 
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/triceps.gif | width=150px]] triceps  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/quadriceps.gif | width=150px]] quads 
 
 You may also notice something that was mentioned in the previous section - the triceps are the antagonist to the biceps, and the quads are the antagonist to the hamstrings. Our memory aids are reinforcing one another!
 
 ### Muscles take up space
 
-Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so ** *tendons* are used to store muscles offsite**, in other body parts. If this is the case, then ** *ligament* is used like an attachment point**, allowing tendon to slide around inside. As an example, the fingers are moved through muscles that start in the upper forearm. Very long tendons are used to transfer power to the hands. These tendons are wrapped by ligament in the wrist, so its almost like there's a very small but powerful muscle that attaches near the wrist. 
+Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so **tendons are used to store muscles offsite**, in other body parts. If this is the case, then **ligament is used like an attachment point**, allowing tendon to slide around inside. As an example, the fingers are moved through muscles that start in the upper forearm. Very long tendons are used to transfer power to the hands. These tendons are wrapped by ligament in the wrist, so its almost like there's a very small but powerful muscle that attaches near the wrist. 
 
 # Skin
