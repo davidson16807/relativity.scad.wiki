@@ -1142,15 +1142,7 @@ Front | Back
 
 ###Muscles in the arm match those in the leg
 
-Long ago, there were these four legged creatures. These guys were our ancestors. They had some very simple body plans, sort of like this thing: 
-
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/symmetry.original.jpg | width=300px]]
-
-Just look at him! His front and back are practically mirror images. We can guess he had similar muscles to ours. Let's draw them in.
-
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/symmetry.labeled.jpg| width=150px]] [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/symmetry.man.2.still.top.png | width=200px]][[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/symmetry.man.2.still.bottom.png | width=200px]]
-
-And as it turns out these muscles are also mirror images. It make sense - nothing is so special about an animal's hindlegs or forelegs to require different muscles. This generally means **muscles in the arm have counterparts in the leg.** We can use this principle to easily remember muscles in the arms and legs:
+Long ago, there were these four legged creatures. These guys were our ancestors. They had some very simple body plans. The muscles in their forelimbs matched the ones in their hindlimbs. It made sense this way - nothing was so special about any pair of legs to require different muscles. Over time, the leg pairs differentiated and eventually the animals learned to walk upright. Some muscles may have been added or removed, but the overall layout remains much the same. In short, **muscles in the arm have counterparts in the leg.** We can use this principle to easily remember muscles in the arms and legs:
 
 Arm muscle | Leg muscle
 --- | ---
