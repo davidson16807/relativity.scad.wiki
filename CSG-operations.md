@@ -194,18 +194,39 @@ On its own, a class doesn't affect the render in any way. It's only through modu
 
 Selectors are the means through which CSG operations specify class. Selectors are strings whose format is meant to resemble a subset of [CSS selector syntax](http://www.w3schools.com/cssref/css_selectors.asp). 
 
+Selectors below uses the following example:
+
+    colored("blue", ...)
+    ball(50, $class="parent")
+    {
+        align(x)
+        ball(40, $class="child A")
+        align(x)
+        ball(30, $class="grandchild");
+        
+        align(z)
+        ball(40, $class="child B")
+        align(z)
+        ball(30, $class="grandchild");
+        
+        align(-x)
+        ball(40, $class="child C")
+        align(-x)
+        ball(30, $class="grandchild");
+    }
+
 As of version 2015.02.14, selectors support the following syntax:
 
 Selector| Description | Comments
 --------- | -------------- | --------
-* | selects all primitives | 
-foo,bar | Selects all primitives of class "foo" or "bar" | note the lack of whitespace
-foo.bar | Selects all primitives both of class "foo" and "bar" | this differs from CSS, where "." indicates a selection based on class
-foo bar | Selects all primitives of class "bar" with any ancestor of class "foo" | 
-foo>bar | Selects all primitives of class "bar" whose parent is of class "foo" | 
-not(foo) | Selects all primitives where $class does *not* contain "foo" | 
-foo bar,baz boo | Selects primitives with ancestor of class "foo". Selected primitives are either of class "bar", or are of class "boo" while also having an ancestor of class "baz" | Note how operators are applied - operators are applied left to right. There is no order of operation.
-(foo bar),baz boo | Selects two types of primitives. The first type is of class "bar" with ancestor of class "foo". The second type is of class "foo" with ancestor of class "baz". | Normal operator precedence is overridden by parentheses, unlike CSS
+* | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/all.png]] | selects all primitives | 
+A,B | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/A%2CB.png]] | Selects all primitives of class "A" or "B" | note the lack of whitespace
+not(A) | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/not(A).png]] | Selects all primitives where $class does *not* contain "A" | 
+child.A | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/child.A.png]] | Selects all primitives both of class "child" and "A" | this differs from CSS, where "." indicates a selection based on class
+parent grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/parent%20grandchild.png]] | Selects all primitives of class "grandchild" with any ancestor of class "parent" | 
+parent>grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/parent%3Egrandchild.png]] | Selects all primitives of class "grandchild" whose parent is of class "parent" (i.e. nothing) | 
+parent child,B grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/parent%20child%2CB%20grandchild.png]] |  | Note how operators are applied - operators are applied left to right. There is no order of operation.
+(parent child),B grandchild.png | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/(parent%20child)%2CB%20grandchild.png]] | Selects two types of primitives. The first type is of class "grandchild" with ancestor of class "A". The second type is of class "grandchild" with ancestor of class "B". | Normal operator precedence is overridden by parentheses, unlike CSS
 
 Note that syntax shown above may be subject to change. This is particularly the case where incongruities exist with the CSS selector syntax.
 
