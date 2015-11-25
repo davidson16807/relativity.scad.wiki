@@ -117,7 +117,7 @@ relativity.scad exposes a dynamic variable, `$parent_size`, in case there are an
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/parent_size1.png)
 
-The [[tree demo]] provides a good example for the `parent()` and `$parent_size` functionality.
+The [[tree demo | https://github.com/davidson16807/relativity.scad/wiki/Tree]] provides a good example for the `parent()` and `$parent_size` functionality.
 
 To ease the use of `$parent_size`, geometric primitives for `rod` and `ball` accept `size` as their first parameter argument, much like `cube` and `box`. 
 
