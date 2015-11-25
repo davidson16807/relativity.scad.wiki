@@ -31,20 +31,6 @@ Y| ![anchor = \[0,1,0\]](https://raw.githubusercontent.com/davidson16807/relativ
 Z| ![anchor = \[0,0,1\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor001.png) anchor = [0,0,1] | ![anchor = \[0,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor000.png) anchor = [0,0,0]| ![anchor = \[0,0,-1\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor00-1.png) anchor = [0,0,-1] 
  
 
-The following statements are equivalent:
-
-    cube(50, center=false);
-    box(50, anchor=[-1,-1,-1]);
-
-    cube(50, center=true);
-    box(50, anchor=[0,0,0]);
-
-    cylinder(50, center=false);
-    rod(50, anchor=[0,0,-1]);
-
-    sphere(50, center=false);
-    ball(50, anchor=[0,0,0]);
-
 ### Alignment
 The second distinction among these new primitives allows for the creation of child objects. By default, a child object is positioned with its origin at the center of its parent:  
 
