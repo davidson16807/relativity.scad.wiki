@@ -92,21 +92,43 @@ An additional parameter, `unaffected`, specifies the class or classes that shoul
 
 ##rotated
 
+    rotated(offset, n=[1], class="*")
+
+When only `offset` is provided, `rotated()` is equivalent to the built-in `rotate()` operation. 
+
 Render | Code
 --------- | --------------
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/rotated.png) | <pre>rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms radially symmetric objects by repeated calls to rotate() 
 
+An additional parameter, `n`, can be used to form repeating patterns through rotation. Each child will be copied multiple times, and each copy will rotate at an angle that is equal to `n[i] * offset`, where `i` is an index within the list, `n`.
+
+If `class` is supplied, a child object will only rotate if its class matches the selector provided through the `class` parameter.
+
 ##translated
+
+    translated(offset, n=[1], class="*")
+
+When only the `offset` parameter is supplied, `translated()` works exactly like the built-in `translate()` operation. 
 
 Render | Code
 --------- | --------------
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/translated.png) | <pre>translated(10*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms repeating patterns by repeated calls to translate() 
 
+An additional parameter, `n`, can be used to form repeating patterns through translation. Each child will be copied multiple times, and each copy will translate at by an offset that is equal to `n[i] * offset`, where `i` is an index within the list, `n`.
+
+If `class` is supplied, a child object will only translate if its class matches the selector provided through the `class` parameter.
+
 ##scaled
+
+    scaled(v=[0,0,0], class="*")
+
+`scaled()` takes two aruments. The first argument is a vector expressing an amount to scale. The second argument expresses an object class. Child objects of matching class are scaled by the desired amount.
 
 Render | Code
 --------- | --------------
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/scaled.png) | <pre>scaled(0.95, "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+
+Using `scaled()` does not modify the position of objects whose class does not match the selector. Take note of this if you are constructing an object that relies upon the accurate alignment of primitives!
 
 ##resized
 
@@ -116,17 +138,25 @@ Render | Code
 
 ##mirrored
 
+    mirrored(axes=[0,0,0], class="*")
+
+`mirrored()` can be used to form objects with bilateral symmetry.
+
 Render | Code
 --------- | --------------
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/mirrored.png) | <pre> mirrored(y) <br/> rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms bilaterally symmetric objects using the mirror() function 
 
+`mirrored()` takes two arguments. The first argument is a vector indicating a 2D plane. The second argument expresses a class of object. `mirrored()` copies objects of that class and then flips one of the copies along a desired axis. 
+
 ##colored
+
+`colored()` can be used to selectively color portions of an object.
 
 Render | Code
 --------- | --------------
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/colored.png) | <pre>colored("red", "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
 
-
+`colored()` takes two arguments. The first argument is a string or vector indicating color. The second argument expresses a class of object. `colored()` selectively colors primitives matching that object class, leaving the others untouched.
 
 ##attach
  
@@ -194,7 +224,7 @@ On its own, a class doesn't affect the render in any way. It's only through modu
 
 Selectors are the means through which CSG operations specify class. Selectors are strings whose format is meant to resemble a subset of [CSS selector syntax](http://www.w3schools.com/cssref/css_selectors.asp). 
 
-Selectors below uses the following example:
+Illustrations below uses the following code:
 
     colored("blue", ...)
     ball(50, $class="parent")
