@@ -679,6 +679,8 @@
 
      head();
 
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/1.png)
+
  Oftentimes artists will adopt a smaller unit of measure when addressing the head. This unit of measure is the *eye*, and it is one fifth the diameter of the cranium. 
 
  Like the cranium, the eye is a near perfect sphere, however it is difficult to reference the eye when the head is viewed in profile. For this reason, we'll normally limit our use of the eye to object widths and (sometimes) heights.
@@ -704,6 +706,8 @@
         }
     }
 
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/2.png)
+
  The eyes are another feature that can be easily positioned. As mentioned previously, the eyes are around one fifth the width of the cranium. The eyes are also conveniently placed one eye width apart, which leaves about an eye's worth of buffer on either side of the cranium. Within this buffer the eyes exert a certain influence on the shape of the skull. 
 
  Let's draw these spheres of influence. We'll align these spheres so that their top parts make contact with the center of the cranium. The spheres will be just just large enough for them to make contact with each other. Because the eyes are themselves 1 eye width apart, this means each sphere of influence will be 1.5 eye widths in length. When we finally hit build we'll find these spheres will very nicely trace the orbits of the eye. The eyeballs are obviously at the center of these spheres.
@@ -726,6 +730,8 @@
             children();
         }
     }
+
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/3.png)
 
 Past the *orbit* you'll find the zygomatic *arch*, which can be described by a second, larger sphere of influence that is emitted from the eye. Obviously, not all of this sphere is comprised of bone, since that would block light out to the eye. There is a hole that is cut out from this sphere, and this hole is described by yet another collection of spheres.
 
@@ -754,6 +760,7 @@ Past the *orbit* you'll find the zygomatic *arch*, which can be described by a s
         }
     }
 
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/4.png)
 
  Past this point things get trickier. It helps to have an existing 3D scan to help us out. You can download one such scan [here](http://www.thingiverse.com/thing:43591)
 
@@ -763,9 +770,12 @@ Past the *orbit* you'll find the zygomatic *arch*, which can be described by a s
     rotate((40.+90)*z)
     import(".../skull_Fill_Build_Space.stl");
 
- We now see a few inaccuracies with our model. First, the forehead should be smaller. It should be placed further back. It is also a complex shape - towards the front it is more rectangular. We will model this by a combination of 3 spheres: two in the front to form the rectangular portion, and an third oblong sphere in the back. 
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/5.png)
+
+ We now see a few inaccuracies with our model. First, we need a forehead. It is a complex shape - towards the front it is more rectangular. We will model this by a combination of 3 spheres: two in the front to form the rectangular portion, and an third oblong sphere in the back. 
 
     module head(){
+        hide("socket")
         ball(d=unit, anchor=-z, $class="cranium"){
             color("blue")
             align(z)
@@ -797,9 +807,12 @@ Past the *orbit* you'll find the zygomatic *arch*, which can be described by a s
         }
     }
 
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/6.png)
+
  The mouth should have greater presence. It is easier to model than the forehead. It is a sphere, 1/3 units in diameter. It's a half unit from the front of the mouth to the back of the jaw.
 
      module head(){
+         hide("socket")
          ball(d=unit, anchor=-z, $class="cranium"){
                  
              align(z)
@@ -837,9 +850,12 @@ Past the *orbit* you'll find the zygomatic *arch*, which can be described by a s
          }
      }
 
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/7.png)
+
  The chin should be smaller, as well. In our 3D scan, the chin takes on the form of a sphere. The top of the chin is 1 eye unit from the center of the mouth.
 
      module head(){
+         hide("socket")
          ball(d=unit, anchor=-z, $class="cranium"){
                  
              align(z)
@@ -877,6 +893,8 @@ Past the *orbit* you'll find the zygomatic *arch*, which can be described by a s
              children();
          }
      }
+
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/8.png)
 
  Now the nose.
 
@@ -929,6 +947,8 @@ Past the *orbit* you'll find the zygomatic *arch*, which can be described by a s
              children();
          }
      }
+
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/9.png)
 
  The last major feature we'll add to the head is what's known as the *zygomatic process*. We notice from the 3D scan that if we take a ball 1.5 eye units wide and stick it on top of the rear jaw it conveniently aligns with the rear portion of the zygomatic process. The rest of the process is a series of sphere leading up to the cheeks.
 
@@ -994,6 +1014,8 @@ Past the *orbit* you'll find the zygomatic *arch*, which can be described by a s
              children();
          }
      }
+
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/9.png)
 
  Before we go, we'll add a few minor touches to the back of the skull. There will be a new rectangular primitive adjacent to the back of the jaw. We will also add the *occiput*, a protusion of the cranium at the back of the skull.
 
@@ -1066,6 +1088,8 @@ Past the *orbit* you'll find the zygomatic *arch*, which can be described by a s
              children();
          }
      }
+
+ ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/head/11.png)
 
  ### Hands
 
