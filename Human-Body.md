@@ -1114,8 +1114,8 @@ The body only moves through the contraction of muscle. **Muscles never push - on
 
 Front | Back
 --- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/pecs.abs.gif | width=150px]] pecs,abs| [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/latissimus-dorsi2.gif | width=150px]] lats 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/mastoid.gif | width=150px]] mastoid | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/trapezius.gif | width=150px]] trapezius
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/pecs.abs.png | width=150px]] pecs,abs| [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/latissimus-dorsi2.png | width=150px]] lats 
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/mastoid.png | width=150px]] mastoid | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/trapezius.png | width=150px]] trapezius
 
 ###Muscles in the arm match those in the leg
 
@@ -1123,9 +1123,9 @@ Long ago, there were these four legged creatures. These guys were our ancestors.
 
 Arm muscle | Leg muscle
 --- | ---
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/deltoid.gif | width=150px]] delts  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/glutes.iliacus.gif | width=150px]] glutes,iliacus
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/biceps.gif | width=150px]] biceps  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/hamstrings.gif | width=150px]] hams 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/triceps.gif | width=150px]] triceps  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/quadriceps.gif | width=150px]] quads 
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/deltoid.png | width=150px]] delts  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/glutes.iliacus.png | width=150px]] glutes,iliacus
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/biceps.png | width=150px]] biceps  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/hamstrings.png | width=150px]] hams 
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/triceps.png | width=150px]] triceps  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/quadriceps.png | width=150px]] quads 
 
 You may also notice something that was mentioned in the previous section - the triceps are the antagonist to the biceps, and the quads are the antagonist to the hamstrings. Our memory aids are reinforcing one another!
 
