@@ -12,11 +12,11 @@ This OpenSCAD library adds functionality to size, position, and orient objects r
 
 To do so, the library introduces a new set of modules to replace the default geometric primitives in OpenSCAD:
 
-Module | Replaces
---------- | --------------
-[[box]] | [cube](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#cube)
-[[rod]] | [cylinder](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#cylinder)
-[[ball]] | [sphere](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#sphere)
+Render | Module | Replaces
+--- | --- | ---
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/primitives/box.png | width=150px]] | [[box]] | [cube](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#cube)
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/primitives/rod.png | width=150px]] | [[rod]] | [cylinder](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#cylinder)
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/primitives/ball.png | width=150px]] | [[ball]] | [sphere](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#sphere)
 
 All the original geometry primitives are still there if you need them, and you can decide how much or how little to use them. The new primitives have most all the behavior of their old counterparts, but with two important distinctions. 
 
