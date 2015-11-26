@@ -1112,10 +1112,11 @@ In addition, there are a number of principles that make memorizing key muscle gr
 
 The body only moves through the contraction of muscle. **Muscles never push - only pull**. Now, if you move a part of your body, you generally have to be able to move it back, otherwise you might get stuck in an unrecoverable position. This means **For every muscle, there is another muscle that can pull against it**. This muscle is called the *antagonist*. This is great news - it means if you remember one muscle, you can generally guess where the other muscle has to be if it pulls in the opposite direction: muscles in the front antagonize the ones in the back. We can use this principle to easily remember muscles in the core of the body. 
 
+
 Front | Back
 --- | --- 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/pecs.abs.png | width=150px]] pecs,abs| [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/latissimus-dorsi.png | width=150px]] lats 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/mastoid.png | width=150px]] mastoid | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/trapezius.png | width=150px]] trapezius
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/muscle/pecs.abs.png | width=150px]] pecs,abs| [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/muscle/latissimus-dorsi.png | width=150px]] lats 
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/muscle/mastoid.png | width=150px]] mastoid | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/muscle/trapezius.png | width=150px]] trapezius
 
 ###Muscles in the arm match those in the leg
 
@@ -1123,9 +1124,9 @@ Long ago, there were these four legged creatures. These guys were our ancestors.
 
 Arm muscle | Leg muscle
 --- | ---
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/deltoid.png | width=150px]] delts  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/glutes.ilacus.png | width=150px]] glutes,iliacus
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/biceps.png | width=150px]] biceps  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/hamstrings.png | width=150px]] hams 
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/triceps.png | width=150px]] triceps  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/quadriceps.png | width=150px]] quads 
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/muscle/deltoid.png | width=150px]] delts  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/muscle/glutes.ilacus.png | width=150px]] glutes,iliacus
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/muscle/biceps.png | width=150px]] biceps  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/muscle/hamstrings.png | width=150px]] hams 
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/muscle/triceps.png | width=150px]] triceps  | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/body/muscle/quadriceps.png | width=150px]] quads 
 
 You may also notice something that was mentioned in the previous section - the triceps are the antagonist to the biceps, and the quads are the antagonist to the hamstrings. Our memory aids are reinforcing one another!
 
