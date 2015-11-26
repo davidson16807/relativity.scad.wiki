@@ -12,7 +12,7 @@ This might be easier to understand with an example. Let's look at that [motor](h
         rod(d=3,h=7);
     }
 
-![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/mount/4.png)
+![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/motor/4.png)
 
 What if we want to make a motor mount? One way we can do it is to wrap some material around the screws and rotor. 
  
