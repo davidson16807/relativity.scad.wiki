@@ -568,9 +568,6 @@ We are also missing the shoulder blades...
                     align(x-z, $class="shoulder")
                     children();
                 }
-                
-                translate(1.5*unit*y, $class="shoulder")
-                children();
             }
 
             //center
@@ -618,9 +615,6 @@ aand colarbone.
                     align(x-z, $class="shoulder")
                     children();
                 }
-                
-                translate(1.5*unit*y, $class="shoulder")
-                children();
             }
 
             //center
