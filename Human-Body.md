@@ -1126,6 +1126,14 @@ You may also notice something that was mentioned in the previous section - the t
 
 ### Muscles take up space
 
-Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so **tendons are used to store muscles offsite**, in other body parts. If this is the case, then **ligament is used like an attachment point**, allowing tendon to slide around inside. As an example, the fingers are moved through muscles that start in the upper forearm. Very long tendons are used to transfer power to the hands. These tendons are wrapped by ligament in the wrist, so its almost like there's a very small but powerful muscle that attaches near the wrist. 
+Sometimes, the body is space limited and it can't fit all the muscles near the part they're supposed to move, so **muscles are sometimes stored offsite**, in other body parts. When this is the case, *tendons* are used to communicate power across body parts, and *ligament* assumes the function of an attachment point. The ligament pins down the tendon, allowing it to slide up and down but not side to side. Let's take an example. You may think the finger muscles must all attach to somewhere in the hand. This is not the case at all. A number of finger muscles are stored in the upper forearm. Very long tendons are used to transfer power to the fingers. These tendons are wrapped by ligament in the wrist. Its almost like there's a very small but powerful set of muscles that attach near the wrist. 
 
-# Skin
+Let's see an example. Take a look at the back of your hand. As you do this, lift up your fingers one at a time. You'll notice a series of ridges that fan out from the center of your wrist. You might guess these are bones, but that's not the case - relax your fingers and feel out the bones of your hand. You'll notice they're in completely different locations from the ridges you saw. The ridges you saw earlier are *tendons*. The tendons in your hand are bundled together by ligment in your wrist, and that explains why they fan out in the way they do. The muscles that move the tendons are in your upper forearm.
+
+You'll recall how muscles always have an antagonist. The antagonist to these muscles are on the opposite side. You can see the tendons to these muscles. All you have to do is move your fingers in the opposite direction - that is, towards your palm. The antagonist tendons will appear very faintly below your wrist. 
+
+
+
+###Upper body
+
+###Lower body
