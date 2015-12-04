@@ -9,7 +9,7 @@
 
 In this tutorial we will show you how to model the human body. This is an ongoing project so make sure to check back for updates.
 
-![](http://thingiverse-production-new.s3.amazonaws.com/renders/40/ce/9e/36/03/Screenshot_2015-03-09_22.41.58_preview_featured.jpg)
+![](http://thingiverse-production-new.s3.amazonaws.com/renders/ad/09/2b/a0/8c/render_preview_featured.jpg)
 
 We're striving for realism, here - this is not meant to be a mannequin or cartoon character, at least not in its finished form. We will attempt to maintain correct body proportions using a method that's common to classical figure drawing. Bone, muscle, and cartilage will all be present. If you have any experience in figure drawing, your input is welcome. Feel free to edit this document or submit a [pull request](https://github.com/davidson16807/relativity.scad/pulls) with your changes to the body.scad script.
 
