@@ -41,6 +41,7 @@ Support for parsing expression grammars is exposed through the `peg()` function:
 `string` is the plain text string you wish to parse.
 
 `grammar` is an object representing the grammar you wish to parse. The engine is currently too slow to describe complex languages using Backus-Naur form, so `grammar` must instead use an intermediate format that is based around nested lists. Below you will find an example of this format. This example grammar is able to parse several kinds of number, including positive numbers (e.g. "16807"), negative numbers ("-16807"), floating point numbers ("1.6807"), and numbers written in scientific notion ("1.68e4"). 
+
 	["grammar",
 		["rule", "real",
 			["sequence",
