@@ -75,7 +75,7 @@ Support for parsing expression grammars is exposed through the `peg()` function:
 		]
 	]
 
-Every nested list within `grammar` represents an operation. The first element of each list declares the name of operation. Additional elements specify parameters for the operation, which can either be strings or other nested operations. As shown above, the `grammar` object must always start with an operation of type `"grammar"`. Operations of type `"grammar"` accept a non-empty list of `"rule"` operations. The first `"rule"` operation in the list will be used to parse the `string` object. In the example above, the parser will attempt to process `string` using the `"real"` rule. 
+Every nested list within `grammar` represents an operation. The first element of each list declares the name of operation. Additional elements specify parameters for the operation, which can either be strings or other nested operations. As shown above, the `grammar` object must always start with an operation of type `"grammar"`. Operations of type `"grammar"` accept an arbitrary non-zero number of parameters. Each parameter that is fed to the `"grammar"` operation must be an operation of type `"rule"`. The first `"rule"` operation in the list will be used to parse the `string` object. In the example above, the parser will attempt to process `string` using the `"real"` rule. 
 
 The following operations are supported:
 
