@@ -38,7 +38,7 @@ Support for parsing expression grammars is exposed through the `peg()` function:
 
 `string` is the plain text string you wish to parse.
 
-`grammar` is an object representing the grammar you wish to parse with. The engine is currently too slow to describe complex languages using Backus-Naur form, so `grammar` must instead use an intermediate format based around nested lists. Here is an example of this format:
+`grammar` is an object representing the grammar you wish to parse. The engine is currently too slow to describe complex languages using Backus-Naur form, so `grammar` must instead use an intermediate format that is based around nested lists. Below you will find an example of this format. This example grammar is able to parse several kinds of number, including positive numbers (e.g. "16807"), negative numbers ("-16807"), floating point numbers ("1.6807"), and numbers written in scientific notion ("1.68e4"). 
 
 	["grammar",
 		["rule", "real",
@@ -75,7 +75,12 @@ Support for parsing expression grammars is exposed through the `peg()` function:
 		]
 	]
 
-Every nested list within `grammar` represents an operation. The first element of each list declares the name of operation. Additional elements specify parameters for the operation, which can either be strings or other nested operations. As shown above, the `grammar` object must always start with an operation of type `"grammar"`. Operations of type `"grammar"` accept an arbitrary non-zero number of parameters. Each parameter that is fed to the `"grammar"` operation must be an operation of type `"rule"`. The first `"rule"` operation in the list will be used to parse the `string` object. In the example above, the parser will attempt to process `string` using the `"real"` rule. 
+The above example could be written in Backus-Naur form as follows:
+
+	real 	= "-"? (integer / \d* ("." \d+)? ) (("e"/"E") integer )?
+	integer = "-"? \d+
+
+Every nested list within `grammar` represents an operation. The first element of each list declares the name of the operation. Additional elements specify parameters for the operation, which can either be strings or in turn other nested operations. As shown above, the `grammar` object must always start with an operation of type `"grammar"`. Operations of type `"grammar"` accept an arbitrary non-zero number of parameters. Each parameter fed to the `"grammar"` operation must be an operation of type `"rule"`. The first `"rule"` operation in the list will be used to parse the `string` object. In the example above, the parser will attempt to process `string` using the `"real"` rule. 
 
 The following operations are supported:
 
