@@ -1,6 +1,6 @@
 #String Theory
 
-[DOWNLOAD HERE](http://www.thingiverse.com/thing:526023)
+[DOWNLOAD](http://www.thingiverse.com/thing:526023)
 
 String theory is a string processing library for OpenSCAD. It is the underlying library behind Relativity. Relativity uses the library to implement it's css-like selector engine. Every copy of relativity.scad comes bundled with String theory, so chances are you already have the library. There is also a non-bundled version of String theory available [here](http://www.thingiverse.com/thing:526023), which is handy if you don't intend to use the other features offered by relativity.scad.
 
