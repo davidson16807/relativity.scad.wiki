@@ -47,7 +47,7 @@ this however can be changed using of a second operation, [[align]]:
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/children2.png)
 
-You can align objects along any axis. The value passed to `align()` is a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates an object is to be placed at the center of its parent along that axis.
+You can align objects along any axis. The value passed to `align()` is a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates an object is to be placed at the center of its parent along that axis. 
 
  |+1 | 0 | -1
 --------- | --------- | --------- | ---------
@@ -55,8 +55,13 @@ X | ![align([1,0,0])](https://raw.githubusercontent.com/davidson16807/relativity
 Y | ![align([0,1,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align010.png) align([0,1,0]) | ![align([0,0,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align000.png) align([0,0,0]) | ![align([0,-1,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align0-10.png) align([0,-1,0]) 
 Z | ![align([0,0,1])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align001.png) align([0,0,1]) | ![align([0,0,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align000.png) align([0,0,0]) | ![align([0,0,-1])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align00-1.png) align([0,0,-1])
 
+You can also pass a list of vectors. When you pass a list of vectors, `align()` will create duplicates of its children in the locations indicated by your vectors. 
 
-The above examples use `sphere()` as their child object. However, `ball()` can also be be used as a child. Using `ball()` will allow us to combine `align()` and `anchor`, making it easy to stack objects end-to-end:
+	box(50, anchor=[0,0,-1])
+	    align([0,0,1], [0,1,0])
+	    sphere(d=60);
+
+The examples above use `sphere()` as their child object. However, `ball()` can also be be used as a child. Using `ball()` will allow us to combine `align()` and `anchor`, making it easy to stack objects end-to-end:
 
 	box(50, anchor=[0,0,-1])
 	align([0,0,1])
@@ -104,6 +109,13 @@ This, however, can be changed with the use of another module, `orient`. The [[or
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/orient.png)
 
+You can also pass a list of vectors to `orient`. In this case, `orient` will create duplicates of its children with their tops facing the directions you specify in the list. 
+
+    //OpenSCAD logo:  
+    differed("hole")  
+    ball(50)  
+    orient([x,y,z])  
+    rod(d=25, h=50, $class="hole");  
 
 ### Sizing
 
