@@ -73,7 +73,7 @@ Almost done. We can make it even easier to add branches if we use recursion. Mak
         parent(anchor=bottom)
         branch(n-1);
     }
-    *rod(d=20, h=100)
+    rod(d=20, h=100)
     branch(5);
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/tree/7.png)
