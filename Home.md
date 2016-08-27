@@ -79,6 +79,8 @@ To allow for readable code, relativity.scad comes with a few constants represent
 	x = [1,0,0];
 	y = [0,1,0];
 	z = [0,0,1];
+
+It is also possible to combine this constant with `+` or `-` operators, since OpenSCAD does (simple) vector calculations.
         
 There are also two special variables that are exposed by the `align()` module, `$inward` and `$outward`. `$inward` points towards the center of a parent object, while `$outward` points away from it.
 
