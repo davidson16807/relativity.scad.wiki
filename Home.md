@@ -1,12 +1,26 @@
 ##The OpenSCAD General Library of Relativity
 
 ### Table of Contents  
+[Installation](#installation)  
+[Primitives](#primitives)  
 [Centering](#centering)  
 [Alignment](#alignment)  
 [Orientation](#orientation)  
 [Sizing](#sizing)  
 [Styling](#styling-aka-csg)  
 [Demos](#demos)
+
+###Installation
+To use the library on your own machine, download "relativity.scad" from the project page on Thingiverse. This will get you the latest stable release. Alternatively, you can download the latest unstable release of relativity.scad from the root folder of the project page on github.
+
+Once you download the file, place it in the OpenSCAD folder on your machine. The location of this folder varies by operating system. Start OpenSCAD and type the following:
+
+    include <relativity.scad>
+
+Its important you import relativity using the "include" keyword. relativity.scad needs to declare variables during its initialization. If you import relativity.scad with the "use" keyword, OpenSCAD will not load these variables, and strange behavior will result!
+
+
+###Primitives 
 
 This OpenSCAD library adds functionality to size, position, and orient objects relative to other geometric primitives.   
 
