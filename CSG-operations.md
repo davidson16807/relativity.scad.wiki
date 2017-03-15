@@ -34,7 +34,7 @@ Render | Code
 
 ##differed
 
-    differed(positive, negative, unaffected=undef)
+    differed(negative, positive="*", unaffected=undef)
 
 `differed()` takes two arguments: the first argument gives the class name for objects representing positive space, the second argument gives the class name for objects representing negative space. 
 
@@ -46,7 +46,7 @@ An additional parameter, `unaffected`, specifies the class or classes that shoul
 
 In essence, `differed()` can be thought of as follows:
 
-	module differed(positive, negative, unaffected){
+	module differed(negative, positive, unaffected){
 		difference(){
 			show(positive)
 				children();
