@@ -12,7 +12,7 @@ All CSG operations work by specifying the class of objects on which they should 
 
 
 
-##show
+## show
 
     show(class)
 
@@ -22,7 +22,7 @@ All CSG operations work by specifying the class of objects on which they should 
 --------- | --------------
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/show.png) | <pre>show("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | shows only objects of a given class
 
-##hide
+## hide
 
     hide(class)
 
@@ -32,11 +32,11 @@ Render | Code
 --------- | --------------
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hide.png) | <pre>hide("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | hides all objects of a given class
 
-##differed
+## differed
 
     differed(negative, positive="*", unaffected=undef)
 
-`differed()` takes two arguments: the first argument gives the class name for objects representing negative space, the second argument gives the class name for objects representing positive space. The optional `unaffected` argument is there if you just want something to pass through without being affected by the negative space, which is useful if you want to use the result of `differed` further up the tree.
+`differed()` takes two arguments: the first argument gives the class name for objects representing negative space, the second argument gives the class name for objects representing positive space. 
 
 Render | Code
 --------- | --------------
@@ -57,7 +57,7 @@ In essence, `differed()` can be thought of as follows:
 			children();
 	}
 
-##hulled
+## hulled
 
     hulled(class="*")
 
@@ -78,7 +78,7 @@ In essence, `hulled()` can be thought of as follows:
 		children();
 	}
 
-##intersected
+## intersected
 
     intersected(class1, class2, unaffected=undef)
 
@@ -90,7 +90,7 @@ Render | Code
 
 An additional parameter, `unaffected`, specifies the class or classes that should render as if no intersection was applied. By default, `unaffected` is set to anything that is not covered by the `class1` or `class2` parameters.
 
-##rotated
+## rotated
 
     rotated(offset, n=[1], class="*")
 
@@ -104,7 +104,7 @@ An additional parameter, `n`, can be used to form repeating patterns through rot
 
 If `class` is supplied, a child object will only rotate if its class matches the selector provided through the `class` parameter.
 
-##translated
+## translated
 
     translated(offset, n=[1], class="*")
 
@@ -118,7 +118,7 @@ An additional parameter, `n`, can be used to form repeating patterns through tra
 
 If `class` is supplied, a child object will only translate if its class matches the selector provided through the `class` parameter.
 
-##scaled
+## scaled
 
     scaled(v=[0,0,0], class="*")
 
@@ -130,13 +130,13 @@ Render | Code
 
 Using `scaled()` does not modify the position of objects whose class does not match the selector. Take note of this if you are constructing an object that relies upon the accurate alignment of primitives!
 
-##resized
+## resized
 
 Render | Code
 --------- | --------------
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/resized.png) | <pre>resized([47,47,47], "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
 
-##mirrored
+## mirrored
 
     mirrored(axes=[0,0,0], class="*")
 
@@ -148,7 +148,7 @@ Render | Code
 
 `mirrored()` takes two arguments. The first argument is a vector indicating a 2D plane. The second argument expresses a class of object. `mirrored()` copies objects of that class and then flips one of the copies along a desired axis. 
 
-##colored
+## colored
 
 `colored()` can be used to selectively color portions of an object.
 
@@ -158,7 +158,7 @@ Render | Code
 
 `colored()` takes two arguments. The first argument is a string or vector indicating color. The second argument expresses a class of object. `colored()` selectively colors primitives matching that object class, leaving the others untouched.
 
-##attach
+## attach
  
     attach(to)
  
@@ -214,7 +214,7 @@ An interesting consequence of this behavior means you can also use attach to ren
 	}
 
 
-##Classes
+## Classes
 
 Object class is assigned through a special variable, `$class`. `$class` by convention is a string variable expressing the space delimited classes that are associated with an object. In css, compound words are "dash-delimited" by convention, however "underscore_delimited" and "CamelCase" conventions are also possible in relativity.scad. As with other special variable, $class will be inherited from a parent unless explicitly stated otherwise.
 
@@ -260,5 +260,5 @@ parent child,B grandchild | [[https://raw.githubusercontent.com/davidson16807/re
 
 Note that syntax shown above may be subject to change. This is particularly the case where incongruities exist with the CSS selector syntax.
 
-####A note on selector tags
+#### A note on selector tags
 The similarities between relativity and CSS might lead one to believe they can search for objects  in relativity with the help of selector tags such as "." or "#". While this is a really cool idea, it is currently unimplemented to avoid confusing users who are not familiar with CSS. I expect this will change if there turns out to be sufficient demand for this feature. 
