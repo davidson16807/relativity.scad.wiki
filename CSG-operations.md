@@ -36,7 +36,7 @@ Render | Code
 
     differed(negative, positive="*", unaffected=undef)
 
-`differed()` takes two arguments: the first argument gives the class name for objects representing positive space, the second argument gives the class name for objects representing negative space. 
+`differed()` takes two arguments: the first argument gives the class name for objects representing negative space, the second argument gives the class name for objects representing positive space. The optional `unaffected` argument is there if you just want something to pass through without being affected by the negative space, which is useful if you want to use the result of `differed` further up the tree.
 
 Render | Code
 --------- | --------------
