@@ -38,8 +38,8 @@ All the original geometry primitives are still there if you need them, and you c
 
 First, in place of `center` is a new attribute, `anchor`. This attribute specifies where the axis of rotation is to be placed relative to the object. The `anchor` attribute is given as a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates the anchor is to be centered along an axis. 
 
- | +1 | 0 | -1
---------- | --------- | --------- | ---------
+|  | +1 | 0 | -1 |
+| :--- | :--- | :--- | :--- |
 X| ![anchor = \[1,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor100.png) anchor = [1,0,0] | ![anchor = \[0,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor000.png) anchor = [0,0,0]| ![anchor = \[-1,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor-100.png) anchor = [-1,0,0] 
 Y| ![anchor = \[0,1,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor010.png) anchor = [0,1,0] | ![anchor = \[0,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor000.png) anchor = [0,0,0] | ![anchor = \[0,-1,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor0-10.png) anchor = [0,-1,0]
 Z| ![anchor = \[0,0,1\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor001.png) anchor = [0,0,1] | ![anchor = \[0,0,0\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor000.png) anchor = [0,0,0]| ![anchor = \[0,0,-1\]](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/anchor00-1.png) anchor = [0,0,-1] 
@@ -63,8 +63,8 @@ this however can be changed using of a second operation, [[align]]:
 
 You can align objects along any axis. The value passed to `align()` is a vector whose elements range from -1 (e.g. bottom of axis) to 1 (e.g. top of axis). A value of 0 indicates an object is to be placed at the center of its parent along that axis. 
 
- |+1 | 0 | -1
---------- | --------- | --------- | ---------
+|  | +1 | 0 | -1
+| --------- | --------- | --------- | --------- |
 X | ![align([1,0,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align100.png) align([1,0,0]) | ![align([0,0,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align000.png) align([0,0,0]) | ![align([-1,0,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align-100.png) align([-1,0,0]) 
 Y | ![align([0,1,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align010.png) align([0,1,0]) | ![align([0,0,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align000.png) align([0,0,0]) | ![align([0,-1,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align0-10.png) align([0,-1,0]) 
 Z | ![align([0,0,1])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align001.png) align([0,0,1]) | ![align([0,0,0])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align000.png) align([0,0,0]) | ![align([0,0,-1])](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/align00-1.png) align([0,0,-1])
@@ -219,16 +219,16 @@ Illustrations below uses the following code:
 
 As of version 2015.02.14, selectors support the following syntax:
 
-Selector| Description | Comments
---------- | -------------- | --------
-* | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/all.png]] | selects all primitives | 
-A,B | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/A%2CB.png]] | Selects all primitives of class "A" or "B" | note the lack of whitespace
-not(A) | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/not(A).png]] | Selects all primitives where $class does *not* contain "A" | 
-child.A | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/child.A.png]] | Selects all primitives both of class "child" and "A". NOTE: this differs from CSS, where "." indicates a selection based on class
-parent grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/parent%20grandchild.png]] | Selects all primitives of class "grandchild" with any ancestor of class "parent" | 
-parent>grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/parent%3Egrandchild.png]] | Selects all primitives of class "grandchild" whose parent is of class "parent". All "grandchild" objects have "child" objects as their parent, so no object is selected.  | 
-parent child,B grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/parent%20child%2CB%20grandchild.png]] | Note how operators are applied - operators are applied left to right. There is no order of operation.
-(parent child),B grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/(parent%20child)%2CB%20grandchild.png]] | Selects two types of primitives. The first type is of class "grandchild" with ancestor of class "A". The second type is of class "grandchild" with ancestor of class "B". NOTE: Normal operator precedence is overridden by parentheses, unlike CSS.
+| Selector | Description | Comments |
+| --------- | -------------- | -------- |
+| * | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/all.png]] | selects all primitives | 
+| A,B | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/A%2CB.png]] | Selects all primitives of class "A" or "B" | note the lack of whitespace
+| not(A) | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/not(A).png]] | Selects all primitives where $class does *not* contain "A" | 
+| child.A | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/child.A.png]] | Selects all primitives both of class "child" and "A". NOTE: this differs from CSS, where "." indicates a selection based on class
+| parent grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/parent%20grandchild.png]] | Selects all primitives of class "grandchild" with any ancestor of class "parent" | 
+| parent>grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/parent%3Egrandchild.png]] | Selects all primitives of class "grandchild" whose parent is of class "parent". All "grandchild" objects have "child" objects as their parent, so no object is selected.  | 
+| parent child,B grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/parent%20child%2CB%20grandchild.png]] | Note how operators are applied - operators are applied left to right. There is no order of operation.
+| (parent child),B grandchild | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/selectors/(parent%20child)%2CB%20grandchild.png]] | Selects two types of primitives. The first type is of class "grandchild" with ancestor of class "A". The second type is of class "grandchild" with ancestor of class "B". NOTE: Normal operator precedence is overridden by parentheses, unlike CSS.
 
 Note that syntax shown above may be subject to change. This is particularly the case where incongruities exist with the CSS selector syntax.
 
