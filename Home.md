@@ -1,4 +1,4 @@
-## The OpenSCAD General Library of Relativity
+# The OpenSCAD General Library of Relativity
 
 ### Table of Contents  
 [Installation](#installation)  
