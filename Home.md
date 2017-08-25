@@ -72,7 +72,7 @@ Z | ![align([0,0,1])](https://raw.githubusercontent.com/davidson16807/relativity
 You can also pass a list of vectors. When you pass a list of vectors, `align()` will create duplicates of its children in the locations indicated by your vectors. 
 
 	box(50, anchor=[0,0,-1])
-	    align([0,0,1], [0,1,0])
+	    align([[0,0,1], [0,1,0]])
 	    sphere(d=60);
 
 The examples above use `sphere()` as their child object. However, `ball()` can also be be used as a child. Using `ball()` will allow us to combine `align()` and `anchor`, making it easy to stack objects end-to-end:
