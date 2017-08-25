@@ -1,4 +1,4 @@
-##The OpenSCAD General Library of Relativity
+## The OpenSCAD General Library of Relativity
 
 ### Table of Contents  
 [Installation](#installation)  
@@ -10,7 +10,7 @@
 [Styling](#styling-aka-csg)  
 [Demos](#demos)
 
-###Installation
+### Installation
 To use the library on your own machine, download "relativity.scad" from the project page on Thingiverse. This will get you the latest stable release. Alternatively, you can download the latest unstable release of relativity.scad from the root folder of the project page on github.
 
 Once you download the file, place it in the OpenSCAD folder on your machine. The location of this folder varies by operating system. Start OpenSCAD and type the following:
@@ -20,7 +20,7 @@ Once you download the file, place it in the OpenSCAD folder on your machine. The
 Its important you import relativity using the "include" keyword. relativity.scad needs to declare variables during its initialization. If you import relativity.scad with the "use" keyword, OpenSCAD will not load these variables, and strange behavior will result!
 
 
-###Primitives 
+### Primitives 
 
 This OpenSCAD library adds functionality to size, position, and orient objects relative to other geometric primitives.   
 
@@ -128,7 +128,7 @@ This, however, can be changed with the use of another module, `orient`. The [[or
 You can also pass a list of vectors to `orient`. In this case, `orient` will create duplicates of its children with their tops facing the directions you specify in the list. 
 
     //OpenSCAD logo:  
-    differed("hole")  
+    differed("hole", "not(hole)")  
     ball(50)  
     orient([x,y,z])  
     rod(d=25, h=50, $class="hole");  
@@ -179,7 +179,7 @@ Relativity.scad transforms the way you work with objects in OpenSCAD. You'll fin
 
 Module | Demo | Code
 --------- | -------------- | -------------
-[[differed|CSG-operations#differed]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/differed.png | width=100px]] | <pre>differed("hole") <br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole"); </pre> | performs difference() between two object classes
+[[differed|CSG-operations#differed]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/differed.png | width=100px]] | <pre>differed("hole","not(hole)") <br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole"); </pre> | performs difference() between two object classes
 [[hulled|CSG-operations#hulled]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hulled.png | width=100px]] | <pre>hulled("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs hull() on all objects of a class
 [[intersected|CSG-operations#intersected]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/intersected.png | width=100px]] | <pre>intersected("hole", "not(hole)")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs intersection() between two object classes
 [[show|CSG-operations#show]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/show.png | width=100px]] | <pre>show("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | shows only objects of a given class
