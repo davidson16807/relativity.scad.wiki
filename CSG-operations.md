@@ -202,7 +202,7 @@ is equivalent to this:
 
     show("foo *")
 
-An interesting consequence of this behavior means you can also use attach to render the child module exclusively. This is done by calling `align()` *before* invoking the parent class:
+An interesting consequence of this behavior means you can also use attach to render the child module exclusively. This is done by calling `attach()` *before* invoking the parent class:
  
 	attach("rotor,screw")
 	motor(){
