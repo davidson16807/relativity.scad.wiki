@@ -28,9 +28,9 @@ To do so, the library introduces a new set of modules to replace the default geo
 
 Render | Module | Replaces
 --- | --- | ---
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/primitives/box.png | width=150px]] | [[box]] | [cube](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#cube)
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/primitives/rod.png | width=150px]] | [[rod]] | [cylinder](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#cylinder)
-[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/primitives/ball.png | width=150px]] | [[ball]] | [sphere](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#sphere)
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/primitives/box.png \| width=150px]] | [[box]] | [cube](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#cube)
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/primitives/rod.png \| width=150px]] | [[rod]] | [cylinder](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#cylinder)
+[[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/primitives/ball.png \| width=150px]] | [[ball]] | [sphere](http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language#sphere)
 
 All the original geometry primitives are still there if you need them, and you can decide how much or how little to use them. The new primitives have most all the behavior of their old counterparts, but with two important distinctions. 
 
@@ -179,20 +179,20 @@ Relativity.scad transforms the way you work with objects in OpenSCAD. You'll fin
 
 Module | Demo | Code
 --------- | -------------- | -------------
-[[differed|CSG-operations#differed]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/differed.png | width=100px]] | <pre>differed("hole","not(hole)") <br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole"); </pre> | performs difference() between two object classes
-[[hulled|CSG-operations#hulled]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hulled.png | width=100px]] | <pre>hulled("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs hull() on all objects of a class
-[[intersected|CSG-operations#intersected]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/intersected.png | width=100px]] | <pre>intersected("hole", "not(hole)")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs intersection() between two object classes
-[[show|CSG-operations#show]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/show.png | width=100px]] | <pre>show("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | shows only objects of a given class
-[[hide|CSG-operations#hide]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hide.png | width=100px]] | <pre>hide("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | hides all objects of a given class
-[[colored]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/colored.png | width=100px]] | <pre>colored("red", "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
-[[scaled]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/scaled.png | width=100px]] | <pre>scaled(0.95, "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
-[[resized]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/resized.png | width=100px]] | <pre>resized([47,47,47], "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
-[[mirrored]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/mirrored.png | width=100px]] | <pre> mirrored(y) <br/> rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms bilaterally symmetric objects using the mirror() function 
-[[rotated]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/rotated.png | width=100px]] | <pre>rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms radially symmetric objects by repeated calls to rotate() 
-[[translated]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/translated.png | width=100px]] | <pre>translated(10*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms repeating patterns by repeated calls to translate() 
+[[differed\|CSG-operations#differed]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/differed.png \| width=100px]] | <pre>differed("hole","not(hole)") <br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole"); </pre> | performs difference() between two object classes
+[[hulled\|CSG-operations#hulled]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hulled.png \| width=100px]] | <pre>hulled("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs hull() on all objects of a class
+[[intersected\|CSG-operations#intersected]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/intersected.png \| width=100px]] | <pre>intersected("hole", "not(hole)")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | performs intersection() between two object classes
+[[show\|CSG-operations#show]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/show.png \| width=100px]] | <pre>show("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | shows only objects of a given class
+[[hide\|CSG-operations#hide]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/hide.png \| width=100px]] | <pre>hide("hole")<br/> ball(50)  <br/> orient([x,y,z])  <br/> rod(d=25, h=50, $class="hole");  </pre>   | hides all objects of a given class
+[[colored]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/colored.png \| width=100px]] | <pre>colored("red", "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+[[scaled]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/scaled.png \| width=100px]] | <pre>scaled(0.95, "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+[[resized]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/resized.png \| width=100px]] | <pre>resized([47,47,47], "hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  
+[[mirrored]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/mirrored.png \| width=100px]] | <pre> mirrored(y) <br/> rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms bilaterally symmetric objects using the mirror() function 
+[[rotated]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/rotated.png \| width=100px]] | <pre>rotated(22*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms radially symmetric objects by repeated calls to rotate() 
+[[translated]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/images/csg/translated.png \| width=100px]] | <pre>translated(10*z, class="hole") <br/> ball(50) <br/> orient([x,y,z]) <br/> rod(d=25, h=50, $class="hole"); </pre>  | forms repeating patterns by repeated calls to translate() 
 
 
-##Selectors
+## Selectors
 
 Selectors are the means through which CSG operations specify class. Selectors are strings whose format is meant to resemble a subset of [CSS selector syntax](http://www.w3schools.com/cssref/css_selectors.asp). 
 
@@ -239,9 +239,9 @@ Note that syntax shown above may be subject to change. This is particularly the 
 ### Demos
 Link | Render |  Description
 --- | --- | ---
-[[Tree]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/tree/7.png | width=200px]] | A fractal tree rendered using `parent()` and `mirrored()`
-[[Stepper Motor]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/motor/14.png | width=200px]]  | A high fidelity NEMA-17 stepper motor written in 50 lines of code
-[[Motor Mount]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/mount/2.png | width=200px]] | A stepper motor mount made easy with `attach()`
-[[Human Body]] | [[http://thingiverse-production-new.s3.amazonaws.com/renders/ad/09/2b/a0/8c/render_preview_featured.jpg | width=200px]] | A human body designed using techniques in classical figure drawing. Work in progress. Not for the faint-hearted.
-[[Flower | width=200px]] |  | 
-[[Centipede | width=200px]] |  | 
+[[Tree]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/tree/7.png \| width=200px]] | A fractal tree rendered using `parent()` and `mirrored()`
+[[Stepper Motor]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/motor/14.png \| width=200px]]  | A high fidelity NEMA-17 stepper motor written in 50 lines of code
+[[Motor Mount]] | [[https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/mount/2.png \| width=200px]] | A stepper motor mount made easy with `attach()`
+[[Human Body]] | [[http://thingiverse-production-new.s3.amazonaws.com/renders/ad/09/2b/a0/8c/render_preview_featured.jpg \| width=200px]] | A human body designed using techniques in classical figure drawing. Work in progress. Not for the faint-hearted.
+[[Flower \| width=200px]] |  | 
+[[Centipede \| width=200px]] |  | 
