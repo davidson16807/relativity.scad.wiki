@@ -1,4 +1,4 @@
-##Stepper Motor Demo
+## Stepper Motor Demo
 
 In this tutorial, we'll model a [NEMA 17 stepper motor](http://reprap.org/wiki/NEMA_Motor). The Nema motor is a de facto standard for the reprap project and modeling it is a first step towards designing your own printer parts. 
 
@@ -38,7 +38,7 @@ align(top)
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/motor/4.png)
 
-##Screw Heads
+## Screw Heads
 
 We now have a pretty functional model for most practical purposes. Well, that was easy. Feels like this tutorial should have gone on longer. For the hell of it, let's put some heads on our screws.
 
@@ -128,7 +128,7 @@ align(top)
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/motor/8.png)
 
-##Rotor
+## Rotor
 
 Still not enough detail? Let's flesh out the rotor. Shorten the cylinder we modeled for the gear clearance and add a 5mm rotor shaft. 
 
@@ -261,7 +261,7 @@ align(top)
 
 ![](https://raw.githubusercontent.com/davidson16807/relativity.scad/master/demos/motor/12.png)
 
-#Decorations
+# Decorations
 
 Some models have a shallow well around the rotor. Let's draw that!
 
